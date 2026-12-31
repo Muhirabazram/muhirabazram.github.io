@@ -1,5 +1,49 @@
 [
   {
+    "id": "siasma-stmik",
+    "title_en": "SIASMA — Student Letter Administration System",
+    "title_id": "SIASMA — Sistem Administrasi Surat Mahasiswa",
+    "desc_en": "Capstone full-stack web platform for STMIK Bandung that digitizes student letter requests, dynamic forms, approvals, and automatic document generation.",
+    "desc_id": "Platform web capstone untuk STMIK Bandung yang mendigitalkan pengajuan surat mahasiswa, formulir dinamis, verifikasi admin, dan pembuatan dokumen otomatis.",
+    "detailed_desc_en": "SIASMA (Sistem Administrasi Surat Mahasiswa) was built as a Capstone 2 campus project by a two-person team: Berlina Shobirah and Muhammad Irfan Abdul Aziz Ramdani. The system replaces manual letter administration at STMIK Bandung with a role-based web workflow for students and administrators.\n\nStudents choose a letter category, fill dynamic fields, upload requirements and a digital signature, then track status through a timeline and download letters once issued. Administrators manage student data and Excel imports, configure letter categories, variables, and templates, verify or reject requests, and generate numbered official .docx letters automatically.\n\nThe application pairs a Laravel REST API (Sanctum authentication, PHPWord, Maatwebsite Excel) with a React + Vite + Tailwind CSS frontend, and includes a manual book plus reusable .docx letter templates in the repository.",
+    "detailed_desc_id": "SIASMA (Sistem Administrasi Surat Mahasiswa) dikembangkan sebagai proyek kampus Capstone 2 oleh tim beranggotakan dua orang: Berlina Shobirah dan Muhammad Irfan Abdul Aziz Ramdani. Sistem ini menggantikan alur persuratan manual di STMIK Bandung dengan alur kerja web berbasis peran untuk mahasiswa dan administrator.\n\nMahasiswa memilih kategori surat, mengisi formulir dinamis, mengunggah berkas persyaratan dan tanda tangan digital, lalu memantau status melalui timeline serta mengunduh surat setelah diterbitkan. Administrator mengelola data mahasiswa dan impor Excel, mengatur kategori, variabel, dan template surat, memverifikasi atau menolak pengajuan, serta menghasilkan surat resmi .docx bernomor otomatis.\n\nAplikasi memadukan REST API Laravel (autentikasi Sanctum, PHPWord, Maatwebsite Excel) dengan frontend React + Vite + Tailwind CSS, serta dilengkapi manual book dan template surat .docx yang dapat dipakai ulang di repositori.",
+    "categories": [
+      "web"
+    ],
+    "tools": [
+      "Laravel",
+      "PHP",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "REST API",
+      "Sanctum",
+      "PHPWord",
+      "Maatwebsite Excel"
+    ],
+    "tags": [
+      "Capstone Project",
+      "Campus System",
+      "Letter Administration",
+      "Full-Stack",
+      "Role-Based Access",
+      "Document Generation"
+    ],
+    "date": "2026-09-03",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/capston-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/capston-large.webp",
+    "gallery": [
+      "assets/img/portfolio/capston-gallery-01.webp",
+      "assets/img/portfolio/capston-gallery-02.webp",
+      "assets/img/portfolio/capston-gallery-03.webp",
+      "assets/img/portfolio/capston-gallery-04.webp",
+      "assets/img/portfolio/capston-gallery-05.webp"
+    ],
+    "project_url": "https://github.com/Muhirabazram/CapstonProject2"
+  },
+  {
     "id": "camohunt",
     "title_en": "Camo Hunt! — Hidden Character Web Game",
     "title_id": "Camo Hunt! — Game Web Cari Karakter Tersembunyi",
