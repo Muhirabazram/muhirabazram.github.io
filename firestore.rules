@@ -1,0 +1,48 @@
+rules_version = '2';
+
+/*
+  Aturan keamanan untuk proyek Muhirabazram Portfolio.
+
+  - Pengunjung anonim hanya boleh membuat dokumen visitor_logs.
+  - Field dibatasi ketat sesuai assets/js/analytics.js.
+  - timestamp wajib memakai FieldValue.serverTimestamp() sehingga sama
+    dengan request.time dan tidak bisa dipalsukan klien.
+  - Tidak ada read/update/delete publik. Admin membaca lewat Firebase Auth.
+  - Semua path lain ditolak secara default karena tidak ada allow statement.
+*/
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /visitor_logs/{logId} {
+      allow create: if
+        request.auth == null &&
+        request.resource.data.keys().hasOnly([
+          'page',
+          'browser',
+          'os',
+          'referrer',
+          'timezone',
+          'localeRegion',
+          'language',
+          'isNew',
+          'timestamp'
+        ]) &&
+        request.resource.data.page is string &&
+        request.resource.data.page.size() <= 120 &&
+        request.resource.data.browser is string &&
+        request.resource.data.browser.size() <= 60 &&
+        request.resource.data.os is string &&
+        request.resource.data.os.size() <= 60 &&
+        request.resource.data.referrer is string &&
+        request.resource.data.referrer.size() <= 500 &&
+        request.resource.data.timezone is string &&
+        request.resource.data.timezone.size() <= 100 &&
+        request.resource.data.localeRegion is string &&
+        request.resource.data.localeRegion.size() <= 100 &&
+        request.resource.data.language in ['id', 'en'] &&
+        request.resource.data.isNew is bool &&
+        request.resource.data.timestamp == request.time;
+
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}

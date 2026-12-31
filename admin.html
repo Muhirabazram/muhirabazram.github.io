@@ -1,2440 +1,821 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Admin Dashboard - Portfolio Manager</title>
-  <meta content="Dynamic database manager for Muhirabazram Portfolio" name="description">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon2.png" rel="icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap CSS & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-dark: #030712;
-      --panel-dark: #0f172a;
-      --border-dark: #1e293b;
-      --accent: #12da34;
-      --accent-hover: #0fb92a;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-
-    .text-muted {
-      color: var(--text-muted) !important;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      padding-bottom: 60px;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-    }
-
-    .navbar {
-      background-color: var(--panel-dark);
-      border-bottom: 1px solid var(--border-dark);
-      padding: 15px 0;
-    }
-
-    .navbar-brand {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      color: var(--text-main) !important;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .navbar-brand span {
-      color: var(--accent);
-    }
-
-    .glass-card {
-      background-color: var(--panel-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      margin-bottom: 30px;
-    }
-
-    .form-label {
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--text-main);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .form-control, .form-select {
-      background-color: rgba(3, 7, 18, 0.5);
-      border: 1px solid var(--border-dark);
-      border-radius: 10px;
-      color: var(--text-main);
-      padding: 12px 16px;
-      transition: all 0.2s ease;
-    }
-
-    .form-control:focus, .form-select:focus {
-      background-color: rgba(3, 7, 18, 0.8);
-      border-color: var(--accent);
-      color: var(--text-main);
-      box-shadow: 0 0 0 3px rgba(18, 218, 52, 0.15);
-    }
-
-    .form-check-input {
-      background-color: rgba(3, 7, 18, 0.5);
-      border: 1px solid var(--border-dark);
-    }
-
-    .form-check-input:checked {
-      background-color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .btn-accent {
-      background-color: var(--accent);
-      color: #030712;
-      font-weight: 700;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 10px;
-      transition: all 0.2s ease;
-      font-family: 'Outfit', sans-serif;
-    }
-
-    .btn-accent:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(18, 218, 52, 0.3);
-      color: #030712;
-    }
-
-    .btn-outline-custom {
-      border: 1px solid var(--border-dark);
-      color: var(--text-main);
-      background-color: transparent;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .btn-outline-custom:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background-color: rgba(18, 218, 52, 0.05);
-    }
-
-    .nav-tabs {
-      border-bottom: 2px solid var(--border-dark);
-      margin-bottom: 30px;
-    }
-
-    .nav-tabs .nav-link {
-      color: var(--text-muted);
-      border: none;
-      font-weight: 600;
-      padding: 12px 20px;
-      background: transparent;
-      border-bottom: 3px solid transparent;
-      transition: all 0.2s ease;
-    }
-
-    .nav-tabs .nav-link:hover {
-      color: var(--text-main);
-      border-bottom-color: var(--border-dark);
-    }
-
-    .nav-tabs .nav-link.active {
-      color: var(--accent) !important;
-      background: transparent;
-      border-bottom: 3px solid var(--accent);
-    }
-
-    .badge-category {
-      background-color: rgba(18, 218, 52, 0.1);
-      color: var(--accent);
-      border: 1px solid rgba(18, 218, 52, 0.2);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 30px;
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-right: 5px;
-    }
-
-    .badge-tool {
-      background-color: rgba(148, 163, 184, 0.1);
-      color: var(--text-muted);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 30px;
-      font-weight: 600;
-      margin-right: 5px;
-    }
-
-    .project-card {
-      border: 1px solid var(--border-dark);
-      background-color: rgba(15, 23, 42, 0.4);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.2s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      background-color: rgba(15, 23, 42, 0.8);
-    }
-
-    pre {
-      background-color: #030712;
-      border: 1px solid var(--border-dark);
-      border-radius: 10px;
-      padding: 20px;
-      color: #38bdf8;
-      font-size: 13px;
-      max-height: 400px;
-      overflow-y: auto;
-    }
-
-    .alert-info-custom {
-      background-color: rgba(56, 189, 248, 0.1);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      border-radius: 10px;
-    }
-
-    .tooltip-icon {
-      cursor: help;
-      color: var(--text-muted);
-    }
-
-    .input-group-text {
-      background-color: rgba(3, 7, 18, 0.5);
-      border-color: var(--border-dark);
-      color: var(--text-muted);
-    }
-
-    /* Visitor Analytics styles */
-    .progress-bar-custom {
-      height: 8px;
-      border-radius: 4px;
-      background-color: var(--border-dark);
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .progress-fill {
-      height: 100%;
-      background-color: var(--accent);
-      border-radius: 4px;
-      transition: width 0.5s ease;
-    }
-    .device-stat-row {
-      margin-bottom: 14px;
-    }
-    .device-stat-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-    .table-dark {
-      --bs-table-bg: rgba(15, 23, 42, 0.4);
-      --bs-table-hover-bg: rgba(15, 23, 42, 0.8);
-      --bs-table-color: var(--text-main);
-      --bs-table-hover-color: var(--text-main);
-    }
-    .table-dark td, .table-dark th {
-      border-color: var(--border-dark);
-      padding: 12px 16px;
-      font-size: 14px;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Console — Admin Portofolio Muhirabazram</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#080b0a">
+  <link rel="icon" type="image/png" href="assets/img/favicon2.png">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
 </head>
+<body class="adm-body">
 
-<body>
+  <!-- ============ BOOT SPLASH ============ -->
+  <div id="bootScreen" class="boot-screen">
+    <div class="boot-mark" aria-hidden="true">M</div>
+    <div class="boot-bar" aria-hidden="true"><span></span></div>
+    <p>Menyiapkan Studio Console…</p>
+  </div>
 
-  <!-- Admin Page Wrapper -->
-  <div id="admin-content" style="display: none;">
-    <nav class="navbar navbar-expand-lg mb-5">
-      <div class="container">
-        <a class="navbar-brand" href="#">
-          <i class="bi bi-database-fill-gear text-success"></i> Muhirabazram <span>Dashboard</span>
+  <!-- ============ LOGIN SCREEN ============ -->
+  <div id="loginScreen" class="login-screen" hidden>
+    <section class="login-showcase" aria-hidden="true">
+      <div class="login-showcase-grid"></div>
+      <div class="login-showcase-inner">
+        <a class="adm-brand adm-brand--light" href="index.html" target="_blank" rel="noopener">
+          <span class="adm-brand-mark">M</span>
+          <span class="adm-brand-name">muhirabazram<span>.</span></span>
         </a>
-        <div class="d-flex align-items-center gap-3">
-          <span class="badge bg-success-subtle text-success py-2 px-3 rounded-pill border border-success-subtle d-none d-md-inline-block">
-            <i class="bi bi-shield-check"></i> Local Admin Console
+        <div class="login-showcase-copy">
+          <span class="adm-kicker"><i></i> Studio Console · v2</span>
+          <h1>Ruang kerja<br>di balik <em>karya.</em></h1>
+          <p>Kelola proyek, keahlian, dan analitik portofolio dalam satu panel editorial yang tenang, cepat, dan aman.</p>
+        </div>
+        <div class="login-showcase-foot">
+          <div><strong>28</strong><span>Proyek terkurasi</span></div>
+          <div><strong>5</strong><span>Disiplin kreatif</span></div>
+          <div><strong>1</strong><span>Publikasi atomik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="login-badge"><i class="bi bi-shield-lock-fill"></i></div>
+        <p class="adm-kicker">Akses terbatas</p>
+        <h2>Masuk ke Studio Console</h2>
+        <p class="login-lead">Gunakan akun administrator untuk mengelola konten portofolio dan melihat analitik kunjungan.</p>
+
+        <div id="loginFirebaseWarning" class="adm-alert adm-alert--warning" hidden>
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <div><strong>Modul autentikasi belum siap.</strong><span id="loginFirebaseWarningText">Periksa koneksi internet Anda lalu muat ulang halaman ini.</span></div>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="adm-field">
+            <label for="loginUsername">Username atau email admin</label>
+            <div class="adm-input-icon">
+              <i class="bi bi-person"></i>
+              <input type="text" id="loginUsername" class="adm-input" placeholder="Username admin" autocomplete="username" required>
+            </div>
+          </div>
+          <div class="adm-field">
+            <div class="adm-label-row">
+              <label for="loginPassword">Kata sandi</label>
+            </div>
+            <div class="adm-input-icon">
+              <i class="bi bi-key"></i>
+              <input type="password" id="loginPassword" class="adm-input" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+              <button type="button" class="adm-input-action" id="toggleLoginPassword" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="adm-alert adm-alert--danger" role="alert" hidden>
+            <i class="bi bi-exclamation-octagon-fill"></i>
+            <div><strong>Gagal masuk</strong><span id="loginErrorText"></span></div>
+          </div>
+
+          <button type="submit" class="adm-btn adm-btn--primary adm-btn--lg adm-btn--block" id="loginSubmit">
+            <span class="adm-btn-spinner" aria-hidden="true"></span>
+            <span id="loginSubmitLabel">Masuk ke Console</span>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="login-foot">
+          <span><i class="bi bi-lock-fill"></i> Kredensial diverifikasi oleh Firebase Authentication</span>
+          <a href="index.html" target="_blank" rel="noopener">Lihat situs <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ADMIN APP ============ -->
+  <div id="adminApp" class="adm-app" hidden>
+    <aside class="adm-sidebar" id="sidebar" aria-label="Navigasi admin">
+      <div class="adm-sidebar-head">
+        <a class="adm-brand" href="index.html" target="_blank" rel="noopener">
+          <span class="adm-brand-mark">M</span>
+          <span class="adm-brand-copy">
+            <span class="adm-brand-name">muhirabazram<span>.</span></span>
+            <small>Studio Console</small>
           </span>
-          <button id="btnLogout" class="btn btn-outline-danger btn-sm px-3 py-2 rounded-pill">
-            <i class="bi bi-box-arrow-left me-1"></i> Log Out
+        </a>
+      </div>
+
+      <nav class="adm-nav" aria-label="Menu utama">
+        <p class="adm-nav-label">Workspace</p>
+        <button type="button" class="adm-nav-link" data-tab="dashboard">
+          <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+        </button>
+        <button type="button" class="adm-nav-link" data-tab="projects">
+          <i class="bi bi-folder2-open"></i><span>Proyek</span>
+          <span class="adm-nav-count" id="navCountProjects">0</span>
+          <span class="adm-nav-dot" data-dirty-dot="projects" hidden></span>
+        </button>
+        <button type="button" class="adm-nav-link" data-tab="skills">
+          <i class="bi bi-bar-chart-line-fill"></i><span>Keahlian</span>
+          <span class="adm-nav-dot" data-dirty-dot="skills" hidden></span>
+        </button>
+        <button type="button" class="adm-nav-link" data-tab="analytics">
+          <i class="bi bi-graph-up-arrow"></i><span>Analitik</span>
+        </button>
+        <div class="adm-nav-sep"></div>
+        <p class="adm-nav-label">Sistem</p>
+        <button type="button" class="adm-nav-link" data-tab="settings">
+          <i class="bi bi-sliders"></i><span>Pengaturan</span>
+          <span class="adm-nav-dot" data-dirty-dot="settings" hidden></span>
+        </button>
+      </nav>
+
+      <div class="adm-sidebar-foot">
+        <a class="adm-side-link" href="index.html" target="_blank" rel="noopener">
+          <i class="bi bi-box-arrow-up-right"></i><span>Lihat situs</span>
+        </a>
+        <div class="adm-user">
+          <span class="adm-user-avatar"><i class="bi bi-person-badge-fill"></i></span>
+          <div class="adm-user-copy">
+            <strong>Administrator</strong>
+            <span id="userEmail">—</span>
+          </div>
+          <button type="button" class="adm-icon-btn" id="btnLogout" title="Keluar" aria-label="Keluar dari console">
+            <i class="bi bi-box-arrow-right"></i>
           </button>
         </div>
       </div>
-    </nav>
+    </aside>
 
-  <div class="container">
-    <div class="row">
-      
-      <!-- Instructions & Load panel -->
-      <div class="col-lg-12">
-        <div class="glass-card">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <h4 class="mb-0"><i class="bi bi-cloud-check-fill text-success"></i> Database & Sinkronisasi GitHub</h4>
-            <button class="btn btn-outline-custom btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#githubSettingsCollapse" aria-expanded="false" aria-controls="githubSettingsCollapse">
-              <i class="bi bi-gear-fill"></i> Pengaturan GitHub
-            </button>
+    <button type="button" class="adm-sidebar-backdrop" id="sidebarBackdrop" aria-label="Tutup menu" tabindex="-1"></button>
+
+    <div class="adm-main">
+      <header class="adm-topbar">
+        <div class="adm-topbar-left">
+          <button type="button" class="adm-icon-btn adm-menu-btn" id="sidebarToggle" aria-label="Buka menu" aria-expanded="false">
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="adm-topbar-title">
+            <span class="adm-topbar-kicker" id="pageKicker">Overview</span>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Ringkasan kondisi portofolio dan status publikasi.</p>
           </div>
-          
-          <!-- Collapse GitHub settings -->
-          <div class="collapse mb-3" id="githubSettingsCollapse">
-            <div class="p-3 rounded bg-dark border border-secondary">
-              <h6 class="mb-3 text-success"><i class="bi bi-github"></i> Konfigurasi API GitHub (Hanya Disimpan di Browser Anda)</h6>
-              <div class="row g-3">
-                <div class="col-md-4">
-                  <label for="githubUsername" class="form-label small">Username GitHub</label>
-                  <input type="text" id="githubUsername" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Username GitHub" value="Muhirabazram">
+        </div>
+        <div class="adm-topbar-actions">
+          <span class="adm-dirty-pill" id="dirtyPill" hidden>
+            <i class="bi bi-circle-fill"></i><span id="dirtyPillText">Perubahan belum dipublikasikan</span>
+          </span>
+          <button type="button" class="adm-btn adm-btn--primary" id="publishBtn">
+            <span class="adm-btn-spinner" aria-hidden="true"></span>
+            <i class="bi bi-cloud-arrow-up-fill"></i>
+            <span id="publishBtnLabel">Publikasikan</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="adm-content">
+
+        <!-- ============ DASHBOARD ============ -->
+        <section class="adm-panel" data-panel="dashboard" aria-label="Dashboard">
+          <div class="adm-stats" id="dashStats"></div>
+
+          <div class="adm-dash-grid">
+            <article class="adm-card adm-card--span2">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Aksi cepat</p>
+                  <h2>Langkah berikutnya</h2>
                 </div>
-                <div class="col-md-4">
-                  <label for="githubRepo" class="form-label small">Nama Repositori</label>
-                  <input type="text" id="githubRepo" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Nama Repositori" value="muhirabazram.github.io">
+              </div>
+              <div class="adm-quick-grid">
+                <button type="button" class="adm-quick" data-quick="new-project">
+                  <span class="adm-quick-icon"><i class="bi bi-plus-lg"></i></span>
+                  <span><strong>Tambah proyek</strong><small>Buat studi kasus atau karya baru</small></span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </button>
+                <button type="button" class="adm-quick" data-quick="skills">
+                  <span class="adm-quick-icon"><i class="bi bi-bar-chart-line-fill"></i></span>
+                  <span><strong>Kelola keahlian</strong><small>Atur kategori, alat, dan level</small></span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </button>
+                <button type="button" class="adm-quick" data-quick="analytics">
+                  <span class="adm-quick-icon"><i class="bi bi-graph-up-arrow"></i></span>
+                  <span><strong>Lihat analitik</strong><small>Pantau kunjungan secara privasi-safe</small></span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </button>
+                <button type="button" class="adm-quick" data-quick="backup">
+                  <span class="adm-quick-icon"><i class="bi bi-download"></i></span>
+                  <span><strong>Ekspor backup</strong><small>Unduh salinan JSON seluruh data</small></span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </button>
+              </div>
+            </article>
+
+            <article class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Status publikasi</p>
+                  <h2>GitHub &amp; situs live</h2>
                 </div>
-                <div class="col-md-4">
-                  <label for="githubBranch" class="form-label small">Branch</label>
-                  <input type="text" id="githubBranch" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="main" value="main">
+                <button type="button" class="adm-link-btn" data-goto="settings">Pengaturan <i class="bi bi-arrow-right"></i></button>
+              </div>
+              <div id="dashActivity"></div>
+            </article>
+
+            <article class="adm-card adm-card--span2">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Kualitas data</p>
+                  <h2>Pemeriksaan konten</h2>
                 </div>
-                <div class="col-12">
-                  <label for="githubToken" class="form-label small">GitHub Personal Access Token (PAT)</label>
-                  <div class="input-group input-group-sm">
-                    <input type="password" id="githubToken" class="form-control bg-dark text-white border-secondary" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxx">
-                    <button class="btn btn-outline-secondary" type="button" id="btnToggleTokenVisibility">
+                <span class="adm-chip" id="dashHealthBadge">—</span>
+              </div>
+              <div id="dashHealth"></div>
+            </article>
+
+            <article class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Proyek terbaru</p>
+                  <h2>Baru ditambahkan</h2>
+                </div>
+                <button type="button" class="adm-link-btn" data-goto="projects">Semua <i class="bi bi-arrow-right"></i></button>
+              </div>
+              <div id="dashRecent" class="adm-recent-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section class="adm-panel" data-panel="projects" aria-label="Manajemen proyek" hidden>
+          <div id="projectsListView">
+            <div class="adm-card">
+              <div class="adm-toolbar">
+                <div class="adm-search">
+                  <i class="bi bi-search"></i>
+                  <input type="search" id="projectListSearch" class="adm-input" placeholder="Cari judul, ID, atau alat…" aria-label="Cari proyek">
+                </div>
+                <div class="adm-toolbar-right">
+                  <select id="projectListCategory" class="adm-select" aria-label="Filter kategori">
+                    <option value="all">Semua kategori</option>
+                    <option value="design">Design</option>
+                    <option value="3ddesign">3D Design</option>
+                    <option value="web">Web</option>
+                    <option value="video">Video</option>
+                    <option value="photo">Photo</option>
+                  </select>
+                  <button type="button" class="adm-btn adm-btn--primary" id="btnAddProject">
+                    <i class="bi bi-plus-lg"></i><span>Tambah Proyek</span>
+                  </button>
+                </div>
+              </div>
+              <div class="adm-list-meta" id="projectListMeta"></div>
+              <div id="projectsList" class="adm-project-list"></div>
+            </div>
+          </div>
+
+          <div id="projectEditorView" hidden>
+            <div class="adm-editor-bar">
+              <div class="adm-editor-bar-left">
+                <button type="button" class="adm-icon-btn adm-icon-btn--solid" id="editorBackBtn" aria-label="Kembali ke daftar proyek" title="Kembali ke daftar proyek">
+                  <i class="bi bi-arrow-left"></i>
+                </button>
+                <div>
+                  <p class="adm-eyebrow" id="editorKicker">Editor proyek</p>
+                  <h2 id="editorHeading">Edit proyek</h2>
+                </div>
+                <span class="adm-editor-dirty" id="editorDirtyPill" hidden><i class="bi bi-circle-fill"></i> Belum disimpan</span>
+              </div>
+              <div class="adm-editor-bar-actions">
+                <button type="button" class="adm-btn adm-btn--ghost" id="editorResetBtn" title="Kembalikan formulir ke kondisi terakhir yang disimpan di draf">
+                  <i class="bi bi-arrow-counterclockwise"></i><span>Batalkan perubahan</span>
+                </button>
+                <button type="button" class="adm-btn adm-btn--outline" id="editorSaveBtn">
+                  <i class="bi bi-check2"></i><span>Simpan Draf</span>
+                </button>
+                <button type="button" class="adm-btn adm-btn--primary" id="editorSavePublishBtn">
+                  <i class="bi bi-cloud-arrow-up-fill"></i><span>Simpan &amp; Publikasikan</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="editorErrors" class="adm-alert adm-alert--danger adm-editor-errors" role="alert" hidden></div>
+
+            <div class="adm-editor-grid">
+              <form id="projectForm" class="adm-editor-form" novalidate autocomplete="off">
+                <fieldset class="adm-form-section">
+                  <legend><span class="adm-section-num">01</span> Informasi dasar</legend>
+                  <div class="adm-form-grid adm-form-grid--2">
+                    <div class="adm-field">
+                      <label for="pId">ID proyek (slug) <span class="req">*</span></label>
+                      <input type="text" id="pId" class="adm-input" placeholder="contoh: proyek-baru" maxlength="64" spellcheck="false">
+                      <small class="adm-hint" id="pIdHint">Huruf kecil, angka, dan tanda hubung. Digunakan untuk nama berkas dan tautan <code>#project/&lt;id&gt;</code>.</small>
+                    </div>
+                    <div class="adm-field">
+                      <label for="pDate">Tanggal proyek <span class="req">*</span></label>
+                      <input type="date" id="pDate" class="adm-input">
+                      <small class="adm-hint">Format ISO (YYYY-MM-DD). Digunakan untuk pengurutan “Terbaru”.</small>
+                    </div>
+                  </div>
+
+                  <div class="adm-field">
+                    <span class="adm-label">Kategori <span class="req">*</span></span>
+                    <div class="adm-check-chips" id="pCategoryChips" role="group" aria-label="Pilih kategori proyek">
+                      <label class="adm-check-chip"><input type="checkbox" value="design"><span><i class="bi bi-palette"></i> Design</span></label>
+                      <label class="adm-check-chip"><input type="checkbox" value="3ddesign"><span><i class="bi bi-box"></i> 3D Design</span></label>
+                      <label class="adm-check-chip"><input type="checkbox" value="web"><span><i class="bi bi-code-slash"></i> Web</span></label>
+                      <label class="adm-check-chip"><input type="checkbox" value="video"><span><i class="bi bi-camera-reels"></i> Video</span></label>
+                      <label class="adm-check-chip"><input type="checkbox" value="photo"><span><i class="bi bi-camera"></i> Photo</span></label>
+                    </div>
+                    <small class="adm-hint">Bisa lebih dari satu. Kategori pertama tampil sebagai label utama pada kartu hasil pencarian.</small>
+                  </div>
+
+                  <div class="adm-form-grid adm-form-grid--2">
+                    <div class="adm-field">
+                      <label for="pProjectUrl">Tautan proyek / hasil akhir</label>
+                      <div class="adm-input-icon">
+                        <i class="bi bi-link-45deg"></i>
+                        <input type="url" id="pProjectUrl" class="adm-input" placeholder="https://…">
+                      </div>
+                      <small class="adm-hint">Opsional. Tombol “Buka proyek” akan tampil di detail proyek.</small>
+                    </div>
+                    <div class="adm-field">
+                      <span class="adm-label">Proyek unggulan</span>
+                      <label class="adm-switch-row">
+                        <input type="checkbox" id="pFeatured" class="adm-switch-input">
+                        <span class="adm-switch" aria-hidden="true"></span>
+                        <span class="adm-switch-copy"><strong>Tampilkan sebagai unggulan</strong><small>Masuk ke bento “Karya pilihan” &amp; prioritas hero.</small></span>
+                      </label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="adm-form-section">
+                  <legend><span class="adm-section-num">02</span> Konten bilingual</legend>
+                  <div class="adm-lang-block">
+                    <div class="adm-lang-head"><span class="adm-lang-badge">EN</span><strong>English</strong></div>
+                    <div class="adm-field">
+                      <label for="pTitleEn">Judul proyek (English) <span class="req">*</span></label>
+                      <input type="text" id="pTitleEn" class="adm-input" maxlength="140">
+                    </div>
+                    <div class="adm-field">
+                      <label for="pDescEn">Deskripsi singkat (English) <span class="req">*</span></label>
+                      <textarea id="pDescEn" class="adm-input adm-textarea" rows="2" maxlength="260"></textarea>
+                      <small class="adm-hint">Tampil pada kartu, bento, dan ringkasan modal. Ideal 60–150 karakter.</small>
+                    </div>
+                    <div class="adm-field">
+                      <label for="pLongEn">Deskripsi panjang (English)</label>
+                      <textarea id="pLongEn" class="adm-input adm-textarea" rows="6"></textarea>
+                      <small class="adm-hint">Pisahkan paragraf dengan baris kosong.</small>
+                    </div>
+                  </div>
+
+                  <div class="adm-lang-block">
+                    <div class="adm-lang-head"><span class="adm-lang-badge adm-lang-badge--id">ID</span><strong>Bahasa Indonesia</strong></div>
+                    <div class="adm-field">
+                      <label for="pTitleId">Judul proyek (Indonesia) <span class="req">*</span></label>
+                      <input type="text" id="pTitleId" class="adm-input" maxlength="140">
+                    </div>
+                    <div class="adm-field">
+                      <label for="pDescId">Deskripsi singkat (Indonesia) <span class="req">*</span></label>
+                      <textarea id="pDescId" class="adm-input adm-textarea" rows="2" maxlength="260"></textarea>
+                    </div>
+                    <div class="adm-field">
+                      <label for="pLongId">Deskripsi panjang (Indonesia)</label>
+                      <textarea id="pLongId" class="adm-input adm-textarea" rows="6"></textarea>
+                      <small class="adm-hint">Pisahkan paragraf dengan baris kosong.</small>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="adm-form-section">
+                  <legend><span class="adm-section-num">03</span> Media &amp; aset</legend>
+                  <div class="adm-form-grid adm-form-grid--2">
+                    <div class="adm-field">
+                      <label for="pMediaType">Jenis media utama <span class="req">*</span></label>
+                      <select id="pMediaType" class="adm-select">
+                        <option value="image">Gambar lokal (galeri WebP)</option>
+                        <option value="video">Video lokal (MP4/WebM)</option>
+                        <option value="youtube">Embed YouTube</option>
+                        <option value="drive">Google Drive</option>
+                        <option value="instagram">Instagram (Reel / Post)</option>
+                      </select>
+                      <small class="adm-hint" id="pMediaTypeHint">Untuk proyek gambar, unggah media utama dan galeri di bawah.</small>
+                    </div>
+                    <div class="adm-field">
+                      <label for="pMediaUrl" id="pMediaUrlLabel">Media utama (large) <span class="req">*</span></label>
+                      <div class="adm-input-icon">
+                        <i class="bi bi-link-45deg"></i>
+                        <input type="text" id="pMediaUrl" class="adm-input" placeholder="assets/img/portfolio/…-large.webp" spellcheck="false">
+                      </div>
+                      <div class="adm-upload-inline" id="imageMediaTools">
+                        <button type="button" class="adm-btn adm-btn--sm adm-btn--soft" id="btnUploadMain">
+                          <i class="bi bi-upload"></i><span>Unggah gambar utama (WebP)</span>
+                        </button>
+                        <input type="file" id="mainFileInput" accept="image/*" hidden>
+                      </div>
+                      <small class="adm-hint" id="pMediaUrlHint">Dikompres otomatis ke WebP maks. 1600 px.</small>
+                    </div>
+                  </div>
+
+                  <div class="adm-asset-box">
+                    <div class="adm-asset-box-head">
+                      <div>
+                        <strong><i class="bi bi-image"></i> Thumbnail kartu <span class="req">*</span></strong>
+                        <small>Rasio 4:3 (800×600 px), crop tengah otomatis, WebP.</small>
+                      </div>
+                      <div class="adm-upload-inline">
+                        <button type="button" class="adm-btn adm-btn--sm adm-btn--soft" id="btnUploadThumb">
+                          <i class="bi bi-upload"></i><span>Unggah thumbnail</span>
+                        </button>
+                        <input type="file" id="thumbFileInput" accept="image/*" hidden>
+                      </div>
+                    </div>
+                    <div class="adm-asset-row">
+                      <div class="adm-asset-preview adm-asset-preview--thumb">
+                        <img id="thumbPreviewImg" alt="Pratinjau thumbnail" hidden>
+                        <span class="adm-asset-placeholder" id="thumbPreviewEmpty"><i class="bi bi-image"></i><small>Belum ada thumbnail</small></span>
+                      </div>
+                      <div class="adm-field adm-field--flush">
+                        <label for="pThumbnail">Path thumbnail</label>
+                        <input type="text" id="pThumbnail" class="adm-input" placeholder="assets/img/portfolio/&lt;slug&gt;-thumb.webp" spellcheck="false">
+                        <small class="adm-hint">Boleh juga menempelkan URL gambar publik (https://…).</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="adm-asset-box" id="gallerySection">
+                    <div class="adm-asset-box-head">
+                      <div>
+                        <strong><i class="bi bi-collection"></i> Galeri proyek</strong>
+                        <small>Opsional. Jika diisi, galeri tampil di detail dan lightbox. Maks. 1600 px, WebP.</small>
+                      </div>
+                      <div class="adm-upload-inline">
+                        <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" id="btnUseMainInGallery" title="Tambahkan path media utama sebagai item galeri">
+                          <i class="bi bi-plus-square"></i><span>Pakai media utama</span>
+                        </button>
+                        <button type="button" class="adm-btn adm-btn--sm adm-btn--soft" id="btnAddGallery">
+                          <i class="bi bi-upload"></i><span>Tambah gambar galeri</span>
+                        </button>
+                        <input type="file" id="galleryFileInput" accept="image/*" multiple hidden>
+                      </div>
+                    </div>
+                    <div id="galleryEditorList" class="adm-gallery-list"></div>
+                    <p class="adm-empty-inline" id="galleryEmptyNote"><i class="bi bi-info-circle"></i> Belum ada item galeri. Detail proyek akan menampilkan media utama saja.</p>
+                  </div>
+                </fieldset>
+
+                <fieldset class="adm-form-section">
+                  <legend><span class="adm-section-num">04</span> Taksonomi &amp; pencarian</legend>
+                  <div class="adm-form-grid adm-form-grid--2">
+                    <div class="adm-field">
+                      <label for="pTools">Tools / perangkat lunak</label>
+                      <input type="text" id="pTools" class="adm-input" placeholder="CapCut, Blender, Laravel">
+                      <small class="adm-hint">Pisahkan dengan koma. Tampil di kartu dan detail proyek.</small>
+                    </div>
+                    <div class="adm-field">
+                      <label for="pTags">Tag / kata kunci</label>
+                      <input type="text" id="pTags" class="adm-input" placeholder="Video Editing, 3D, Aftermovie">
+                      <small class="adm-hint">Pisahkan dengan koma. Membantu pencarian di halaman portofolio.</small>
+                    </div>
+                  </div>
+                </fieldset>
+              </form>
+
+              <aside class="adm-editor-preview" aria-label="Pratinjau langsung">
+                <div class="adm-preview-head">
+                  <div>
+                    <p class="adm-eyebrow">Live preview</p>
+                    <h3>Pratinjau tampilan</h3>
+                  </div>
+                  <div class="adm-preview-toggle" role="group" aria-label="Mode pratinjau">
+                    <button type="button" class="is-active" data-preview-mode="card">Kartu</button>
+                    <button type="button" data-preview-mode="detail">Detail</button>
+                  </div>
+                </div>
+                <div id="projectPreview" class="adm-preview-stage"></div>
+                <p class="adm-preview-note"><i class="bi bi-info-circle"></i> Pratinjau menggunakan komponen visual yang sama dengan situs. Perubahan bahasa di situs mengikuti isi EN/ID di samping.</p>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SKILLS ============ -->
+        <section class="adm-panel" data-panel="skills" aria-label="Manajemen keahlian" hidden>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <div>
+                <p class="adm-eyebrow">Panel keahlian</p>
+                <h2>Kategori &amp; level kemampuan</h2>
+                <p class="adm-card-desc" id="skillsMeta">—</p>
+              </div>
+              <button type="button" class="adm-btn adm-btn--primary" id="btnAddCategory">
+                <i class="bi bi-plus-lg"></i><span>Tambah Kategori</span>
+              </button>
+            </div>
+            <div id="skillsAdminGrid" class="adm-skills-grid"></div>
+          </div>
+        </section>
+
+        <!-- ============ ANALYTICS ============ -->
+        <section class="adm-panel" data-panel="analytics" aria-label="Analitik kunjungan" hidden>
+          <div class="adm-card">
+            <div class="adm-analytics-toolbar">
+              <div class="adm-range-group" role="group" aria-label="Rentang waktu">
+                <button type="button" class="adm-range-btn" data-range="7">7 hari</button>
+                <button type="button" class="adm-range-btn is-active" data-range="30">30 hari</button>
+                <button type="button" class="adm-range-btn" data-range="90">90 hari</button>
+                <button type="button" class="adm-range-btn" data-range="all">Semua</button>
+              </div>
+              <div class="adm-analytics-filters">
+                <select id="analyticsLang" class="adm-select adm-select--sm" aria-label="Filter bahasa situs">
+                  <option value="all">Semua bahasa</option>
+                  <option value="id">Bahasa Indonesia</option>
+                  <option value="en">English</option>
+                </select>
+                <button type="button" class="adm-btn adm-btn--soft adm-btn--sm" id="btnRefreshAnalytics">
+                  <span class="adm-btn-spinner" aria-hidden="true"></span>
+                  <i class="bi bi-arrow-clockwise"></i><span>Muat ulang</span>
+                </button>
+              </div>
+            </div>
+            <div class="adm-privacy-note">
+              <i class="bi bi-shield-check"></i>
+              <p><strong>Privasi terjaga.</strong> Hanya field agregat non-identitas yang dicatat: halaman, browser, OS, referrer, zona waktu, locale, bahasa, status kunjungan baru, dan waktu. Tidak ada alamat IP, kota, atau layanan pelacak pihak ketiga. Data hanya dapat dibaca oleh admin yang terautentikasi.</p>
+            </div>
+            <div id="analyticsContent" class="adm-analytics-content"></div>
+          </div>
+        </section>
+
+        <!-- ============ SETTINGS ============ -->
+        <section class="adm-panel" data-panel="settings" aria-label="Pengaturan" hidden>
+          <div class="adm-settings-grid">
+            <article class="adm-card adm-card--span2">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Publikasi atomik</p>
+                  <h2>Koneksi GitHub</h2>
+                  <p class="adm-card-desc">Perubahan dikirim sebagai satu commit melalui GitHub Git Data API. Jika branch berubah di tempat lain, publikasi dibatalkan otomatis agar tidak menimpa pekerjaan lain.</p>
+                </div>
+                <span class="adm-chip" id="ghStatusChip">Belum terhubung</span>
+              </div>
+
+              <form id="githubForm" novalidate autocomplete="off">
+                <div class="adm-form-grid adm-form-grid--3">
+                  <div class="adm-field">
+                    <label for="ghOwner">Pemilik repositori</label>
+                    <input type="text" id="ghOwner" class="adm-input" placeholder="Muhirabazram" spellcheck="false" required>
+                  </div>
+                  <div class="adm-field">
+                    <label for="ghRepo">Nama repositori</label>
+                    <input type="text" id="ghRepo" class="adm-input" placeholder="muhirabazram.github.io" spellcheck="false" required>
+                  </div>
+                  <div class="adm-field">
+                    <label for="ghBranch">Branch target</label>
+                    <input type="text" id="ghBranch" class="adm-input" placeholder="main" spellcheck="false" required>
+                  </div>
+                </div>
+
+                <div class="adm-field">
+                  <label for="ghToken">GitHub Personal Access Token (fine-grained)</label>
+                  <div class="adm-input-icon">
+                    <i class="bi bi-key-fill"></i>
+                    <input type="password" id="ghToken" class="adm-input" placeholder="github_pat_…" spellcheck="false" autocomplete="new-password">
+                    <button type="button" class="adm-input-action" id="toggleGhToken" aria-label="Tampilkan token" title="Tampilkan token">
                       <i class="bi bi-eye"></i>
                     </button>
                   </div>
-                  <div class="form-text text-muted small mt-1">
-                    Buat token dengan akses tulis file pada repositori Anda. Token disimpan secara lokal di browser Anda.
-                  </div>
+                  <small class="adm-hint">Butuh izin <strong>Contents: Read and write</strong> pada repositori ini saja. Token hanya dikirim ke <code>api.github.com</code> dan tidak pernah disimpan di server lain.</small>
                 </div>
-                <div class="col-12 text-end">
-                  <button id="btnSaveGithubSettings" class="btn btn-success btn-sm px-3">
-                    <i class="bi bi-save"></i> Simpan Konfigurasi
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          <p class="text-muted small">
-            Gunakan panel ini untuk mengunggah berkas basis data dari perangkat lokal Anda, mengambil data aktif dari GitHub, atau mereset basis data ke template bawaan.
-          </p>
-          <div class="row align-items-center gy-3 mt-1">
-            <div class="col-md-6">
-              <label for="jsonFileInput" class="form-label"><i class="bi bi-file-earmark-code"></i> Unggah portfolio-data.json lokal</label>
-              <input type="file" id="jsonFileInput" class="form-control" accept=".json">
-            </div>
-            <div class="col-md-6 text-md-end">
-              <button id="btnFetchLive" class="btn btn-outline-custom me-2">
-                <i class="bi bi-cloud-arrow-down"></i> Load Live Dari Repositori
-              </button>
-              <button id="btnReset" class="btn btn-outline-danger btn-sm text-white border-0 bg-transparent">
-                <i class="bi bi-arrow-counterclockwise"></i> Reset Database
-              </button>
-            </div>
-          </div>
-          <div id="dbStatusAlert" class="alert alert-info-custom mt-3 mb-0 d-flex align-items-center gap-2">
-            <i class="bi bi-info-circle-fill"></i>
-            <span>Tidak ada database kustom yang dimuat. Menampilkan item template (19 proyek).</span>
-          </div>
-        </div> <!-- closes glass-card -->
-      </div> <!-- closes col-lg-12 -->
+                <label class="adm-checkbox-row">
+                  <input type="checkbox" id="ghRemember">
+                  <span><strong>Ingat token di perangkat ini</strong><small>Disimpan di <code>localStorage</code> browser. Biarkan tidak dicentang agar token hilang saat tab ditutup (disimpan di <code>sessionStorage</code>).</small></span>
+                </label>
 
-      <!-- Navigation Tabs -->
-      <div class="col-lg-12">
-        <ul class="nav nav-tabs" id="adminTabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="form-tab" data-bs-toggle="tab" data-bs-target="#form-pane" type="button" role="tab" aria-selected="true">
-              <i class="bi bi-plus-circle-fill"></i> Add / Edit Portfolio Item
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="manage-tab" data-bs-toggle="tab" data-bs-target="#manage-pane" type="button" role="tab" aria-selected="false">
-              <i class="bi bi-layers-half"></i> Manage Existing Projects (<span id="projectCount">0</span>)
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="preview-tab" data-bs-toggle="tab" data-bs-target="#preview-pane" type="button" role="tab" aria-selected="false">
-              <i class="bi bi-code-square"></i> JSON Output & Download
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="analytics-tab" data-bs-toggle="tab" data-bs-target="#analytics-pane" type="button" role="tab" aria-selected="false">
-              <i class="bi bi-graph-up-arrow"></i> Visitor Analytics
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="skills-tab" data-bs-toggle="tab" data-bs-target="#skills-pane" type="button" role="tab" aria-selected="false">
-              <i class="bi bi-person-workspace"></i> Manage Skills
-            </button>
-          </li>
-        </ul>
-
-        <div class="tab-content" id="adminTabsContent">
-          
-          <!-- Pane 1: Form Add/Edit -->
-          <div class="tab-pane fade show active" id="form-pane" role="tabpanel" tabindex="0">
-            <div class="glass-card">
-              <h3 id="formTitle" class="mb-4 text-success"><i class="bi bi-plus-lg"></i> Add New Portfolio Proyek</h3>
-              <form id="projectForm">
-                
-                <!-- Hidden Edit ID field -->
-                <input type="hidden" id="editIndex" value="-1">
-
-                <div class="row g-4">
-                  <!-- ID Slug -->
-                  <div class="col-md-6">
-                    <label for="itemId" class="form-label">
-                      Unique ID (Slug)
-                      <i class="bi bi-question-circle-fill tooltip-icon" data-bs-toggle="tooltip" title="Unique ID used internally. e.g. 'bem-poster' (No spaces, use hyphens)"></i>
-                    </label>
-                    <input type="text" id="itemId" class="form-control" placeholder="e.g. kartini-poster" required>
-                  </div>
-
-                  <!-- Date -->
-                  <div class="col-md-6">
-                    <label for="itemDate" class="form-label">
-                      Project Date & Time
-                      <i class="bi bi-question-circle-fill tooltip-icon" data-bs-toggle="tooltip" title="Tanggal dan waktu penyelesaian proyek. Cukup pilih melalui picker tanggal dan waktu."></i>
-                    </label>
-                    <input type="datetime-local" id="itemDate" class="form-control" required>
-                  </div>
-
-                  <!-- Highlight Title (English) -->
-                  <div class="col-md-6">
-                    <label for="itemTitleEn" class="form-label">
-                      Highlight Title (English)
-                      <i class="bi bi-question-circle-fill tooltip-icon" data-bs-toggle="tooltip" title="Judul highlight utama proyek dalam bahasa Inggris. e.g. 'Short Hu Tao Animation'"></i>
-                    </label>
-                    <input type="text" id="itemTitleEn" class="form-control" placeholder="e.g. Short Hu Tao Animation" required>
-                  </div>
-
-                  <!-- Highlight Title (Indonesia) -->
-                  <div class="col-md-6">
-                    <label for="itemTitleId" class="form-label">
-                      Highlight Title (Indonesia)
-                      <i class="bi bi-question-circle-fill tooltip-icon" data-bs-toggle="tooltip" title="Judul highlight utama proyek dalam bahasa Indonesia. e.g. 'Animasi Pendek Hu Tao'"></i>
-                    </label>
-                    <input type="text" id="itemTitleId" class="form-control" placeholder="e.g. Animasi Pendek Hu Tao" required>
-                  </div>
-
-                  <!-- Tools -->
-                  <div class="col-md-6">
-                    <label for="itemTools" class="form-label">
-                      Tools & Technologies (Comma Separated)
-                      <i class="bi bi-question-circle-fill tooltip-icon" data-bs-toggle="tooltip" title="List of tags used in details modal. separated by commas. e.g. 'Blender, Photoshop, Capcut'"></i>
-                    </label>
-                    <input type="text" id="itemTools" class="form-control" placeholder="e.g. Blender, Mixamo" required>
-                  </div>
-
-                  <!-- Categories (Checkboxes) -->
-                  <div class="col-md-12">
-                    <label class="form-label"><i class="bi bi-tag-fill text-success"></i> Categories (Filter groups)</label>
-                    <div class="d-flex flex-wrap gap-4 border p-3 rounded bg-dark border-secondary-subtle">
-                      <div class="form-check">
-                        <input class="form-check-input cat-checkbox" type="checkbox" value="design" id="catDesign">
-                        <label class="form-check-label" for="catDesign">Graphic Design (design)</label>
-                      </div>
-                      <div class="form-check">
-                        <input class="form-check-input cat-checkbox" type="checkbox" value="3ddesign" id="cat3D">
-                        <label class="form-check-label" for="cat3D">3D Design (3ddesign)</label>
-                      </div>
-                      <div class="form-check">
-                        <input class="form-check-input cat-checkbox" type="checkbox" value="web" id="catWeb">
-                        <label class="form-check-label" for="catWeb">Web Development (web)</label>
-                      </div>
-                      <div class="form-check">
-                        <input class="form-check-input cat-checkbox" type="checkbox" value="video" id="catVideo">
-                        <label class="form-check-label" for="catVideo">Video & Animation (video)</label>
-                      </div>
-                      <div class="form-check">
-                        <input class="form-check-input cat-checkbox" type="checkbox" value="photo" id="catPhoto">
-                        <label class="form-check-label" for="catPhoto">Photography (photo)</label>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Short Description English -->
-                  <div class="col-md-6">
-                    <label for="itemDescEn" class="form-label">Short Description (English)</label>
-                    <input type="text" id="itemDescEn" class="form-control" placeholder="e.g. A 3D Isometric Gaming Room Design" required>
-                  </div>
-
-                  <!-- Short Description Indonesian -->
-                  <div class="col-md-6">
-                    <label for="itemDescId" class="form-label">Short Description (Indonesia)</label>
-                    <input type="text" id="itemDescId" class="form-control" placeholder="e.g. Desain Ruang Gaming Isometrik 3D" required>
-                  </div>
-
-                  <!-- Detailed Description English -->
-                  <div class="col-md-6">
-                    <label for="itemDetailedDescEn" class="form-label">Detailed Description (English)</label>
-                    <textarea id="itemDetailedDescEn" class="form-control" rows="4" placeholder="Detailed multi-line descriptions for modal popup..." required></textarea>
-                  </div>
-
-                  <!-- Detailed Description Indonesian -->
-                  <div class="col-md-6">
-                    <label for="itemDetailedDescId" class="form-label">Detailed Description (Indonesia)</label>
-                    <textarea id="itemDetailedDescId" class="form-control" rows="4" placeholder="Deskripsi lengkap beberapa baris untuk popup modal..." required></textarea>
-                  </div>
-
-                  <!-- Thumbnail Media Options -->
-                  <div class="col-md-6">
-                    <label class="form-label">
-                      Thumbnail Image Path/URL
-                      <i class="bi bi-question-circle-fill tooltip-icon" data-bs-toggle="tooltip" title="Thumbnail card image. Set local relative path or external link. Profile/common images should be local."></i>
-                    </label>
-                    <div class="input-group">
-                      <select id="itemThumbType" class="form-select bg-dark border-secondary-subtle" style="max-width: 130px;">
-                        <option value="local">Lokal (JSON)</option>
-                        <option value="external">Link URL</option>
-                      </select>
-                      <input type="text" id="itemThumbnail" class="form-control" placeholder="e.g. assets/img/portfolio/zombies.jpg or https://image-link.com" required>
-                    </div>
-                  </div>
-
-                  <!-- Project URL (External project links) -->
-                  <div class="col-md-6">
-                    <label for="itemProjectUrl" class="form-label">Project URL (GitHub, Behance, YouTube Link) - Optional</label>
-                    <input type="url" id="itemProjectUrl" class="form-control" placeholder="e.g. https://github.com/Muhirabazram/MyBioskop">
-                  </div>
-
-                  <!-- Media Display Type dropdown -->
-                  <div class="col-md-6">
-                    <label for="itemMediaType" class="form-label">
-                      Media Display Type (Zoom Popup Media)
-                      <i class="bi bi-question-circle-fill tooltip-icon" data-bs-toggle="tooltip" title="Pilih tipe pratonton media di modal. Mendukung Gambar, Video Lokal, Video Sosial (YouTube, Instagram Reels, TikTok, Vimeo), atau Google Drive."></i>
-                    </label>
-                    <select id="itemMediaType" class="form-select" required>
-                      <option value="image">Standard Image (Local or URL)</option>
-                      <option value="video">Direct local .mp4 Video</option>
-                      <option value="youtube">YouTube / Instagram Reels / TikTok / Vimeo Link</option>
-                      <option value="drive_video">Google Drive Video Frame Preview</option>
-                    </select>
-                  </div>
-
-                  <!-- Preview Media Path/URL -->
-                  <div class="col-md-6">
-                    <label for="itemMediaUrl" class="form-label">
-                      Zoom Media URL/Path
-                      <i class="bi bi-question-circle-fill tooltip-icon" data-bs-toggle="tooltip" title="Tempel URL video sosial biasa, path gambar, atau embed link Google Drive. Sistem akan mendeteksinya secara otomatis."></i>
-                    </label>
-                    <input type="text" id="itemMediaUrl" class="form-control" placeholder="e.g. https://www.instagram.com/reel/DYJKCqrST8U/ or https://youtu.be/VIDEO_ID" required>
-                  </div>
-
-                  <!-- Additional Slider Images -->
-                  <div class="col-lg-12">
-                    <div class="p-3 rounded bg-dark border border-secondary-subtle">
-                      <h5 class="text-success"><i class="bi bi-images"></i> Multi-Image Slider Carousel (Optional)</h5>
-                      <p class="text-muted small mb-3">
-                        If this project needs a swiper slider (like BEM STMIK), list image paths/links below (one path/link per line). Leave blank if you only want a single thumbnail display.
-                      </p>
-                      <textarea id="itemSliderImages" class="form-control" rows="3" placeholder="e.g.&#10;assets/img/portfolio/bem.jpeg&#10;assets/img/portfolio/bem1.jpeg&#10;assets/img/portfolio/bem2.jpeg"></textarea>
-                    </div>
-                  </div>
-
-                  <!-- Submit button -->
-                  <div class="col-lg-12 text-end mt-4">
-                    <button type="button" id="btnCancelEdit" class="btn btn-outline-custom me-2" style="display:none;">
-                      <i class="bi bi-x-circle"></i> Cancel Edit
-                    </button>
-                    <button type="submit" class="btn btn-accent">
-                      <i class="bi bi-check-circle-fill"></i> <span id="btnSubmitText">Save Project Item</span>
-                    </button>
-                  </div>
-                  
+                <div class="adm-form-actions">
+                  <button type="button" class="adm-btn adm-btn--primary" id="btnSaveGithub"><i class="bi bi-check2"></i><span>Simpan konfigurasi</span></button>
+                  <button type="button" class="adm-btn adm-btn--outline" id="btnTestGithub"><span class="adm-btn-spinner" aria-hidden="true"></span><i class="bi bi-plug"></i><span>Tes koneksi</span></button>
+                  <button type="button" class="adm-btn adm-btn--ghost adm-btn--danger-text" id="btnClearToken"><i class="bi bi-eraser"></i><span>Hapus token tersimpan</span></button>
                 </div>
               </form>
-            </div>
-          </div>
+              <div id="ghStatus" class="adm-gh-status" hidden></div>
+            </article>
 
-          <!-- Pane 2: Manage List -->
-          <div class="tab-pane fade" id="manage-pane" role="tabpanel" tabindex="0">
-            <div class="glass-card">
-              <div class="d-flex justify-content-between align-items-center mb-4">
-                <h3><i class="bi bi-layers-half text-success"></i> Existing Project Database</h3>
-                <input type="text" id="dbSearch" class="form-control w-25" placeholder="Filter locally...">
-              </div>
-              <div id="projectListContainer">
-                <!-- Project list items will render here dynamically -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Pane 3: JSON Output & Code -->
-          <div class="tab-pane fade" id="preview-pane" role="tabpanel" tabindex="0">
-            <div class="glass-card">
-              <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-                <h3><i class="bi bi-filetype-json text-success"></i> Berkas portfolio-data.json Hasil Kompilasi</h3>
+            <article class="adm-card">
+              <div class="adm-card-head">
                 <div>
-                  <button id="btnSyncGithub" class="btn btn-success btn-sm me-2">
-                    <i class="bi bi-cloud-arrow-up-fill"></i> Sinkronkan ke GitHub
-                  </button>
-                  <button id="btnCopyJson" class="btn btn-outline-custom btn-sm me-2">
-                    <i class="bi bi-copy"></i> Salin Kode JSON
-                  </button>
-                  <button id="btnDownloadJson" class="btn btn-accent btn-sm">
-                    <i class="bi bi-download"></i> Unduh portfolio-data.json
-                  </button>
+                  <p class="adm-eyebrow">Sinkronisasi</p>
+                  <h2>Siap dipublikasikan</h2>
                 </div>
               </div>
-              
-              <div class="alert alert-info-custom mb-3 small d-flex align-items-start gap-2">
-                <i class="bi bi-check2-all" style="font-size: 18px; margin-top:2px;"></i>
+              <div id="settingsPublishSummary" class="adm-publish-summary"></div>
+              <div class="adm-card-actions">
+                <button type="button" class="adm-btn adm-btn--primary" id="btnPublishSettings"><i class="bi bi-cloud-arrow-up-fill"></i><span>Publikasikan perubahan</span></button>
+                <button type="button" class="adm-btn adm-btn--ghost adm-btn--danger-text" id="btnDiscardChanges"><i class="bi bi-arrow-counterclockwise"></i><span>Batalkan semua perubahan</span></button>
+              </div>
+            </article>
+
+            <article class="adm-card">
+              <div class="adm-card-head">
                 <div>
-                  <strong>Cara Menerapkan Pembaruan:</strong><br>
-                  1. <strong>Metode Otomatis (Rekomendasi)</strong>: Konfigurasikan Token PAT Anda di bagian atas halaman ini, lalu klik tombol <strong>Sinkronkan ke GitHub</strong> untuk langsung menyimpan perubahan.<br>
-                  2. <strong>Metode Manual</strong>: Klik tombol <strong>Unduh portfolio-data.json</strong>, simpan di folder proyek Anda pada <code>D:\Pribadi\web portofolio\muhirabazram2026\data\portfolio-data.json</code> (gantikan berkas lama), lalu commit & push manual via Git.
+                  <p class="adm-eyebrow">Sumber data</p>
+                  <h2>Muat ulang &amp; info</h2>
                 </div>
               </div>
-
-              <pre><code id="jsonCodeView">Loading compilation...</code></pre>
-            </div>
-          </div>
-
-          <!-- Pane 4: Visitor Analytics -->
-          <div class="tab-pane fade" id="analytics-pane" role="tabpanel" tabindex="0">
-            <!-- Row for Stats Cards -->
-            <div class="row mb-4">
-              <div class="col-md-3 col-sm-6 mb-3">
-                <div class="glass-card text-center p-3 h-100 mb-0">
-                  <div class="text-muted small mb-1"><i class="bi bi-calendar-event"></i> Hari Ini</div>
-                  <h3 id="statsToday" class="text-success mb-0">0</h3>
-                </div>
+              <div id="settingsDataInfo" class="adm-data-info"></div>
+              <div class="adm-card-actions adm-card-actions--grid">
+                <button type="button" class="adm-btn adm-btn--soft adm-btn--sm" id="btnReloadLocal"><i class="bi bi-hdd"></i><span>Muat ulang berkas lokal</span></button>
+                <button type="button" class="adm-btn adm-btn--soft adm-btn--sm" id="btnLoadRemote"><i class="bi bi-github"></i><span>Muat data dari GitHub</span></button>
               </div>
-              <div class="col-md-3 col-sm-6 mb-3">
-                <div class="glass-card text-center p-3 h-100 mb-0">
-                  <div class="text-muted small mb-1"><i class="bi bi-calendar-range"></i> 7 Hari Terakhir</div>
-                  <h3 id="statsWeek" class="text-success mb-0">0</h3>
-                </div>
-              </div>
-              <div class="col-md-3 col-sm-6 mb-3">
-                <div class="glass-card text-center p-3 h-100 mb-0">
-                  <div class="text-muted small mb-1"><i class="bi bi-calendar-month"></i> 30 Hari Terakhir</div>
-                  <h3 id="statsMonth" class="text-success mb-0">0</h3>
-                </div>
-              </div>
-              <div class="col-md-3 col-sm-6 mb-3">
-                <div class="glass-card text-center p-3 h-100 mb-0">
-                  <div class="text-muted small mb-1"><i class="bi bi-people-fill"></i> Total Kunjungan</div>
-                  <h3 id="statsTotal" class="text-success mb-0">0</h3>
-                </div>
-              </div>
-            </div>
+              <p class="adm-hint" style="margin-top:12px">“Muat data dari GitHub” mengambil <code>data/portfolio-data.json</code> dan <code>data/skills-data.json</code> langsung dari branch target, lalu menjadikannya basis draf baru.</p>
+            </article>
 
-            <!-- Row for Chart and Distribution -->
-            <div class="row mb-4">
-              <!-- Line Chart for Trends -->
-              <div class="col-lg-8 mb-4">
-                <div class="glass-card h-100 mb-0">
-                  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                    <h5 class="mb-0"><i class="bi bi-graph-up text-success"></i> Grafik Kunjungan (7 Hari Terakhir)</h5>
-                    <div class="d-flex align-items-center gap-2">
-                      <select id="chartPeriodSelect" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto; border-radius: 8px; border-color: var(--border-dark); cursor: pointer;">
-                        <option value="7">7 Hari Terakhir</option>
-                        <option value="30">30 Hari Terakhir</option>
-                        <option value="all">Total Keseluruhan</option>
-                      </select>
-                      <button id="btnRefreshAnalytics" class="btn btn-outline-custom btn-sm">
-                        <i class="bi bi-arrow-clockwise"></i> Refresh
-                      </button>
-                    </div>
-                  </div>
-                  <div class="chart-container" style="position: relative; height:280px; width:100%">
-                    <canvas id="visitorChart"></canvas>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Distribution Lists (Browser & OS) -->
-              <div class="col-lg-4 mb-4">
-                <div class="glass-card h-100 mb-0">
-                  <h5 class="mb-3"><i class="bi bi-laptop-fill text-success"></i> Demografi Pengunjung</h5>
-                  
-                  <h6 class="text-muted small mb-2">Browser Terbanyak</h6>
-                  <div id="browserDistribution" class="mb-4">
-                    <div class="text-center py-4 text-muted small">Loading browser stats...</div>
-                  </div>
-
-                  <h6 class="text-muted small mb-2">Sistem Operasi</h6>
-                  <div id="osDistribution" class="mb-4">
-                    <div class="text-center py-4 text-muted small">Loading OS stats...</div>
-                  </div>
-
-                  <h6 class="text-muted small mb-2">Lokasi Terbanyak (Negara)</h6>
-                  <div id="locationDistribution" class="mb-4">
-                    <div class="text-center py-4 text-muted small">Loading location stats...</div>
-                  </div>
-
-                  <h6 class="text-muted small mb-2">Sumber Terbanyak</h6>
-                  <div id="referrerDistribution">
-                    <div class="text-center py-4 text-muted small">Loading source stats...</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Logs Table -->
-            <div class="glass-card">
-              <div class="d-flex justify-content-between align-items-center mb-4">
-                <h5 class="mb-0"><i class="bi bi-list-stars text-success"></i> Log Kunjungan Terbaru</h5>
-                <button id="btnExportCsv" class="btn btn-accent btn-sm">
-                  <i class="bi bi-file-earmark-spreadsheet-fill"></i> Ekspor ke CSV
-                </button>
-              </div>
-              <div class="table-responsive">
-                <table class="table table-dark table-hover align-middle mb-0" style="border: 1px solid var(--border-dark);">
-                  <thead>
-                    <tr>
-                      <th scope="col" style="border-bottom: 2px solid var(--border-dark); color: var(--text-muted); width: 180px;">Waktu</th>
-                      <th scope="col" style="border-bottom: 2px solid var(--border-dark); color: var(--text-muted);">Halaman</th>
-                      <th scope="col" style="border-bottom: 2px solid var(--border-dark); color: var(--text-muted);">Lokasi</th>
-                      <th scope="col" style="border-bottom: 2px solid var(--border-dark); color: var(--text-muted);">Sumber</th>
-                      <th scope="col" style="border-bottom: 2px solid var(--border-dark); color: var(--text-muted);">Browser</th>
-                      <th scope="col" style="border-bottom: 2px solid var(--border-dark); color: var(--text-muted);">Sistem Operasi</th>
-                      <th scope="col" style="border-bottom: 2px solid var(--border-dark); color: var(--text-muted); width: 20%;">User Agent</th>
-                    </tr>
-                  </thead>
-                  <tbody id="visitorLogsTableBody">
-                    <tr>
-                      <td colspan="7" class="text-center text-muted py-4">Memuat log kunjungan...</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pane 5: Manage Skills -->
-          <div class="tab-pane fade" id="skills-pane" role="tabpanel" tabindex="0">
-            <div class="glass-card mb-4">
-              <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <article class="adm-card adm-card--span2">
+              <div class="adm-card-head">
                 <div>
-                  <h3 class="mb-1 text-success"><i class="bi bi-person-workspace"></i> Skills Editor</h3>
-                  <p class="text-muted small mb-0">Kelola kategori dan item skill yang tampil pada halaman utama</p>
-                </div>
-                <div class="d-flex gap-2 flex-wrap">
-                  <button id="btnNewCategory" class="btn btn-accent btn-sm">
-                    <i class="bi bi-plus-circle"></i> Tambah Kategori
-                  </button>
-                  <button id="btnSyncSkillsGithub" class="btn btn-success btn-sm">
-                    <i class="bi bi-cloud-arrow-up-fill"></i> Sinkronkan ke GitHub
-                  </button>
-                  <button id="btnCopySkillsJson" class="btn btn-outline-custom btn-sm">
-                    <i class="bi bi-copy"></i> Salin JSON
-                  </button>
-                  <button id="btnDownloadSkillsJson" class="btn btn-accent btn-sm">
-                    <i class="bi bi-download"></i> Unduh skills-data.json
-                  </button>
+                  <p class="adm-eyebrow">Cadangan lokal</p>
+                  <h2>Backup, ekspor &amp; impor</h2>
+                  <p class="adm-card-desc">Selalu simpan cadangan sebelum perubahan besar. Berkas backup berisi seluruh data proyek dan keahlian dalam satu bundel JSON.</p>
                 </div>
               </div>
+              <div class="adm-backup-grid">
+                <div class="adm-backup-tile">
+                  <span class="adm-backup-icon"><i class="bi bi-archive-fill"></i></span>
+                  <div><strong>Backup lengkap</strong><small>Proyek + keahlian dalam satu berkas.</small></div>
+                  <button type="button" class="adm-btn adm-btn--primary adm-btn--sm" id="btnDownloadBackup"><i class="bi bi-download"></i><span>Unduh backup</span></button>
+                </div>
+                <div class="adm-backup-tile">
+                  <span class="adm-backup-icon"><i class="bi bi-filetype-json"></i></span>
+                  <div><strong>portfolio-data.json</strong><small>Hanya data proyek (skema v2).</small></div>
+                  <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" id="btnDownloadProjects"><i class="bi bi-download"></i><span>Unduh</span></button>
+                </div>
+                <div class="adm-backup-tile">
+                  <span class="adm-backup-icon"><i class="bi bi-filetype-json"></i></span>
+                  <div><strong>skills-data.json</strong><small>Hanya kategori &amp; level keahlian.</small></div>
+                  <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" id="btnDownloadSkills"><i class="bi bi-download"></i><span>Unduh</span></button>
+                </div>
+                <div class="adm-backup-tile">
+                  <span class="adm-backup-icon"><i class="bi bi-upload"></i></span>
+                  <div><strong>Impor data</strong><small>Bundel backup, array proyek, atau array keahlian.</small></div>
+                  <button type="button" class="adm-btn adm-btn--soft adm-btn--sm" id="btnImportBackup"><i class="bi bi-upload"></i><span>Pilih berkas…</span></button>
+                  <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+                </div>
+              </div>
+            </article>
 
-              <div class="alert alert-info-custom mt-3 small mb-0 d-flex align-items-start gap-2">
-                <i class="bi bi-info-circle-fill text-success" style="font-size: 18px; margin-top:2px;"></i>
+            <article class="adm-card adm-card--span2">
+              <div class="adm-card-head">
                 <div>
-                  <strong>Cara Menerapkan Pembaruan Skill:</strong><br>
-                  1. <strong>Metode Otomatis (Rekomendasi)</strong>: Konfigurasikan Token PAT Anda di bagian atas halaman ini, lalu klik tombol <strong>Sinkronkan ke GitHub</strong> untuk langsung menyimpan perubahan.<br>
-                  2. <strong>Metode Manual</strong>: Klik tombol <strong>Unduh skills-data.json</strong>, simpan di folder proyek Anda pada: <code>D:\Pribadi\web portofolio\muhirabazram2026\data\skills-data.json</code> (gantikan berkas lama), lalu commit & push manual via Git.
+                  <p class="adm-eyebrow">Keamanan</p>
+                  <h2>Catatan penting</h2>
                 </div>
               </div>
-            </div>
-
-            <!-- Skills Categories Grid -->
-            <div class="row g-4" id="skillsContainerAdmin">
-              <div class="col-12 text-center py-5 text-muted">
-                <div class="spinner-border text-success mb-3" role="status"></div>
-                <div>Memuat data keahlian...</div>
-              </div>
-            </div>
+              <ul class="adm-security-list">
+                <li><i class="bi bi-check2-circle"></i><span><strong>Token tidak pernah diminta oleh siapa pun.</strong> Jangan bagikan PAT Anda melalui chat, email, atau tangkapan layar.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span><strong>Gunakan fine-grained token</strong> yang dibatasi hanya untuk repositori ini dengan izin <em>Contents: Read and write</em>.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span><strong>Publikasi bersifat atomik.</strong> Data JSON dan aset gambar masuk dalam satu commit; kegagalan di tengah proses tidak meninggalkan repo setengah jadi.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span><strong>Analitik privasi-safe.</strong> Aturan Firestore hanya mengizinkan admin terautentikasi membaca data dan publik menulis field terbatas pada <code>visitor_logs</code>.</span></li>
+              </ul>
+            </article>
           </div>
+        </section>
 
-        </div>
-      </div>
-
+      </main>
     </div>
   </div>
 
-    <!-- Toast Notification System -->
-    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1050">
-      <div id="adminToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="d-flex">
-          <div class="toast-body" id="toastMessage">
-            Action performed successfully!
-          </div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-        </div>
+  <!-- ============ CONFIRM DIALOG ============ -->
+  <dialog id="confirmDialog" class="adm-dialog" aria-labelledby="confirmTitle">
+    <div class="adm-dialog-inner">
+      <div class="adm-dialog-icon" id="confirmIcon"><i class="bi bi-question-lg"></i></div>
+      <h2 id="confirmTitle">Konfirmasi</h2>
+      <div id="confirmMessage" class="adm-dialog-text"></div>
+      <div class="adm-dialog-actions">
+        <button type="button" class="adm-btn adm-btn--ghost" id="confirmCancelBtn">Batal</button>
+        <button type="button" class="adm-btn adm-btn--primary" id="confirmOkBtn">Lanjutkan</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Category Modal -->
-  <div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-card p-4" style="background: rgba(18, 18, 18, 0.95); border: 1px solid var(--border-dark); border-radius: 15px;">
-        <div class="modal-header border-0 p-0 mb-4">
-          <h5 class="modal-title text-success fw-bold" id="categoryModalLabel"><i class="bi bi-folder-plus"></i> Kategori Keahlian</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <form id="categoryForm">
-          <input type="hidden" id="categoryEditIndex" value="-1">
-          <div class="modal-body p-0">
-            <div class="mb-3">
-              <label for="catId" class="form-label">ID Kategori (Unique Slug)</label>
-              <input type="text" id="catId" class="form-control" placeholder="e.g. web-dev" required>
-            </div>
-            <div class="mb-3">
-              <label for="catTitleEn" class="form-label">Judul Kategori (English)</label>
-              <input type="text" id="catTitleEn" class="form-control" placeholder="e.g. Frontend & Web Dev" required>
-            </div>
-            <div class="mb-3">
-              <label for="catTitleId" class="form-label">Judul Kategori (Indonesian)</label>
-              <input type="text" id="catTitleId" class="form-control" placeholder="e.g. Pengembangan Web & Frontend" required>
-            </div>
-            <div class="mb-3">
-              <label for="catIcon" class="form-label">Icon Bootstrap (Class Name)</label>
-              <input type="text" id="catIcon" class="form-control" placeholder="e.g. bi-code-slash" required>
-              <div class="form-text text-muted small">Lihat ikon lengkap di <a href="https://icons.getbootstrap.com/" target="_blank" class="text-success">Bootstrap Icons</a></div>
-            </div>
-          </div>
-          <div class="modal-footer border-0 p-0 mt-4 d-flex gap-2">
-            <button type="button" class="btn btn-outline-custom flex-grow-1" data-bs-dismiss="modal">Batal</button>
-            <button type="submit" class="btn btn-accent flex-grow-1" id="btnSaveCategory">Simpan</button>
-          </div>
-        </form>
+  <!-- ============ PUBLISH DIALOG ============ -->
+  <dialog id="publishDialog" class="adm-dialog adm-dialog--wide" aria-labelledby="publishDialogTitle">
+    <div class="adm-dialog-inner">
+      <div class="adm-dialog-head">
+        <div class="adm-dialog-icon adm-dialog-icon--accent"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+        <button type="button" class="adm-icon-btn" data-close-dialog="publishDialog" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
       </div>
-    </div>
-  </div>
-
-  <!-- Skill Modal -->
-  <div class="modal fade" id="skillModal" tabindex="-1" aria-labelledby="skillModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-card p-4" style="background: rgba(18, 18, 18, 0.95); border: 1px solid var(--border-dark); border-radius: 15px;">
-        <div class="modal-header border-0 p-0 mb-4">
-          <h5 class="modal-title text-success fw-bold" id="skillModalLabel"><i class="bi bi-journal-plus"></i> Detail Keahlian</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <form id="skillForm">
-          <input type="hidden" id="skillCatIndex" value="-1">
-          <input type="hidden" id="skillEditIndex" value="-1">
-          <div class="modal-body p-0">
-            <div class="mb-3">
-              <label for="skillName" class="form-label">Nama Skill</label>
-              <input type="text" id="skillName" class="form-control" placeholder="e.g. React.js" required>
-            </div>
-            <div class="mb-3">
-              <label for="skillLevel" class="form-label">Tingkat Kemampuan / Persentase (%)</label>
-              <div class="d-flex align-items-center gap-3">
-                <input type="range" id="skillLevel" class="form-range flex-grow-1" min="0" max="100" value="80" oninput="this.nextElementSibling.value = this.value + '%'">
-                <output class="fw-bold text-success" style="min-width: 45px; text-align: right;">80%</output>
-              </div>
-            </div>
-          </div>
-          <div class="modal-footer border-0 p-0 mt-4 d-flex gap-2">
-            <button type="button" class="btn btn-outline-custom flex-grow-1" data-bs-dismiss="modal">Batal</button>
-            <button type="submit" class="btn btn-accent flex-grow-1" id="btnSaveSkill">Simpan</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Login Screen Overlay -->
-  <div id="login-container" class="d-flex align-items-center justify-content-center min-vh-100" style="display: none;">
-    <div class="glass-card text-center p-4 shadow login-card" style="max-width: 420px; width: 100%; margin: 15px; margin-bottom: 0;">
-      <div class="mb-4">
-        <i class="bi bi-shield-lock text-success" style="font-size: 3.5rem; filter: drop-shadow(0 0 10px rgba(18, 218, 52, 0.3));"></i>
-        <h3 class="mt-3 text-success fw-bold">Admin Console</h3>
-        <p class="text-muted small">Silakan log in untuk mengelola portofolio & analitik</p>
-      </div>
-      <form id="loginForm">
-        <div class="mb-3 text-start">
-          <label for="loginUsername" class="form-label"><i class="bi bi-person text-success"></i> Username</label>
-          <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan username" required autocomplete="username">
-        </div>
-        <div class="mb-4 text-start">
-          <label for="loginPassword" class="form-label"><i class="bi bi-key text-success"></i> Password</label>
-          <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
-        </div>
-        <div id="loginErrorMessage" class="alert alert-danger py-2 small d-none" role="alert" style="background-color: rgba(220, 53, 69, 0.1); color: #ea868f; border: 1px solid rgba(220, 53, 69, 0.2); border-radius: 10px;">
-          Username atau password salah!
-        </div>
-        <button type="submit" class="btn btn-accent w-100 py-2 fw-bold" id="btnLoginSubmit">
-          <i class="bi bi-box-arrow-in-right"></i> Log In
+      <h2 id="publishDialogTitle">Publikasikan ke GitHub</h2>
+      <div id="publishSummary" class="adm-dialog-text"></div>
+      <div class="adm-dialog-actions">
+        <button type="button" class="adm-btn adm-btn--ghost" id="publishCancelBtn">Batal</button>
+        <button type="button" class="adm-btn adm-btn--primary" id="publishConfirmBtn">
+          <span class="adm-btn-spinner" aria-hidden="true"></span>
+          <i class="bi bi-cloud-arrow-up-fill"></i><span id="publishConfirmLabel">Publikasikan Sekarang</span>
         </button>
-      </form>
+      </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Firebase SDKs & Chart.js -->
+  <!-- ============ CATEGORY DIALOG ============ -->
+  <dialog id="categoryDialog" class="adm-dialog" aria-labelledby="categoryDialogTitle">
+    <form id="categoryForm" class="adm-dialog-inner" novalidate>
+      <div class="adm-dialog-head">
+        <div>
+          <p class="adm-eyebrow">Keahlian</p>
+          <h2 id="categoryDialogTitle">Tambah kategori</h2>
+        </div>
+        <button type="button" class="adm-icon-btn" data-close-dialog="categoryDialog" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <input type="hidden" id="catEditIndex" value="-1">
+      <div class="adm-field">
+        <label for="catId">ID kategori (slug) <span class="req">*</span></label>
+        <input type="text" id="catId" class="adm-input" placeholder="contoh: web-dev" maxlength="40" spellcheck="false">
+        <small class="adm-hint">ID kategori bawaan situs: <code>web-dev</code>, <code>design-art</code>, <code>media-video</code>, <code>three-d-creative</code>. ID baru akan memakai ikon sparkles di situs.</small>
+      </div>
+      <div class="adm-form-grid adm-form-grid--2">
+        <div class="adm-field">
+          <label for="catTitleEn">Judul (English) <span class="req">*</span></label>
+          <input type="text" id="catTitleEn" class="adm-input" placeholder="Web Development">
+        </div>
+        <div class="adm-field">
+          <label for="catTitleId">Judul (Indonesia) <span class="req">*</span></label>
+          <input type="text" id="catTitleId" class="adm-input" placeholder="Pengembangan Web">
+        </div>
+      </div>
+      <div class="adm-field">
+        <label for="catIcon">Ikon Bootstrap Icons</label>
+        <div class="adm-icon-preview-row">
+          <span class="adm-icon-preview"><i class="bi bi-stars" id="catIconPreview"></i></span>
+          <input type="text" id="catIcon" class="adm-input" placeholder="bi-stars" list="iconSuggestions" spellcheck="false">
+        </div>
+        <datalist id="iconSuggestions">
+          <option value="bi-code-slash"></option>
+          <option value="bi-bezier2"></option>
+          <option value="bi-camera-reels"></option>
+          <option value="bi-vector-pen"></option>
+          <option value="bi-palette"></option>
+          <option value="bi-box"></option>
+          <option value="bi-lightning-charge"></option>
+          <option value="bi-stars"></option>
+          <option value="bi-phone"></option>
+          <option value="bi-pencil-square"></option>
+        </datalist>
+        <small class="adm-hint">Nama kelas ikon, mis. <code>bi-code-slash</code>. Lihat katalog di icons.getbootstrap.com.</small>
+      </div>
+      <div class="adm-dialog-actions">
+        <button type="button" class="adm-btn adm-btn--ghost" data-close-dialog="categoryDialog">Batal</button>
+        <button type="submit" class="adm-btn adm-btn--primary" id="catSubmitBtn"><i class="bi bi-check2"></i><span>Simpan kategori</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ SKILL ITEM DIALOG ============ -->
+  <dialog id="skillDialog" class="adm-dialog" aria-labelledby="skillDialogTitle">
+    <form id="skillForm" class="adm-dialog-inner" novalidate>
+      <div class="adm-dialog-head">
+        <div>
+          <p class="adm-eyebrow">Keahlian</p>
+          <h2 id="skillDialogTitle">Tambah keahlian</h2>
+          <p class="adm-dialog-sub" id="skillDialogSub"></p>
+        </div>
+        <button type="button" class="adm-icon-btn" data-close-dialog="skillDialog" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <input type="hidden" id="skillCatIndex" value="-1">
+      <input type="hidden" id="skillEditIndex" value="-1">
+      <div class="adm-field">
+        <label for="skillName">Nama alat / keahlian <span class="req">*</span></label>
+        <input type="text" id="skillName" class="adm-input" placeholder="contoh: Blender" maxlength="60">
+      </div>
+      <div class="adm-field">
+        <div class="adm-label-row">
+          <label for="skillLevel">Tingkat kemampuan</label>
+          <output id="skillLevelOutput" class="adm-level-output">80%</output>
+        </div>
+        <input type="range" id="skillLevel" class="adm-range" min="0" max="100" step="5" value="80">
+        <div class="adm-range-scale"><span>Pemula</span><span>Mahir</span><span>Ahli</span></div>
+      </div>
+      <div class="adm-dialog-actions">
+        <button type="button" class="adm-btn adm-btn--ghost" data-close-dialog="skillDialog">Batal</button>
+        <button type="submit" class="adm-btn adm-btn--primary"><i class="bi bi-check2"></i><span>Simpan keahlian</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toastRegion" class="adm-toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="adm-noscript">Studio Console membutuhkan JavaScript untuk berfungsi. Aktifkan JavaScript lalu muat ulang halaman ini.</div>
+  </noscript>
+
   <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-  <!-- Bootstrap JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    // Initialize Firebase at the very beginning
-    const firebaseConfig = {
-      apiKey: "AIzaSyD-gRc1DYHYnnWezRKLJwDx3Oxdg3LMHYk",
-      authDomain: "muhirabazram-portfolio.firebaseapp.com",
-      projectId: "muhirabazram-portfolio",
-      storageBucket: "muhirabazram-portfolio.firebasestorage.app",
-      messagingSenderId: "920807391822",
-      appId: "1:920807391822:web:a358e5a1bd65a0bd27b91f"
-    };
-
-    let db = null;
-    if (typeof firebase !== 'undefined') {
-      firebase.initializeApp(firebaseConfig);
-      db = firebase.firestore();
-    }
-
-    // Initial Default Data (19 items matched with database)
-    let defaultProjects = [];
-
-    // Working copy in memory
-    let projects = [];
-
-    // Initialize Tooltips
-    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    tooltipTriggerList.map(function (tooltipTriggerEl) {
-      return new bootstrap.Tooltip(tooltipTriggerEl);
-    });
-
-    // Toast show utility
-    function showToast(msg, bgClass = 'text-bg-success') {
-      const toastEl = document.getElementById('adminToast');
-      const toastMsg = document.getElementById('toastMessage');
-      toastEl.className = `toast align-items-center border-0 ${bgClass}`;
-      toastMsg.textContent = msg;
-      const toast = new bootstrap.Toast(toastEl);
-      toast.show();
-    }
-
-    // Helper: slugify a string
-    function slugify(text) {
-      return text.toString().toLowerCase()
-        .replace(/\s+/g, '-')           // Replace spaces with -
-        .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-        .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-        .replace(/^-+/, '')             // Trim - from start
-        .replace(/-+$/, '');            // Trim - from end
-    }
-
-    // Helper to parse Google Drive URLs into direct image render links
-    function getDirectImageUrl(url) {
-      if (!url) return '';
-      let cleanUrl = url.trim();
-      if (cleanUrl.includes('drive.google.com')) {
-        let fileId = '';
-        if (cleanUrl.includes('/file/d/')) {
-          fileId = cleanUrl.split('/file/d/')[1].split('/')[0].split('?')[0];
-        } else if (cleanUrl.includes('id=')) {
-          fileId = cleanUrl.split('id=')[1].split('&')[0];
-        }
-        if (fileId) {
-          return `https://drive.google.com/uc?export=view&id=${fileId}`;
-        }
-      }
-      return cleanUrl;
-    }
-
-    // Helper to convert any date format into YYYY-MM-DDTHH:mm for datetime-local input
-    function convertToDateTimeLocalValue(dateStr) {
-      if (!dateStr) return '';
-      // If it's already in the ISO format, return it (e.g. 2023-03-15T14:30)
-      if (dateStr.includes('-') && dateStr.includes('T')) {
-        return dateStr.slice(0, 16);
-      }
-      
-      // Otherwise, parse the text date (e.g. "15 Maret 2023")
-      const parts = dateStr.trim().split(/\s+/);
-      if (parts.length >= 3) {
-        const day = String(parseInt(parts[0])).padStart(2, '0');
-        const monthName = parts[1].toLowerCase();
-        const year = parts[2];
-        
-        const months = {
-          'januari': '01', 'january': '01',
-          'februari': '02', 'february': '02',
-          'maret': '03', 'march': '03',
-          'april': '04',
-          'mei': '05', 'may': '05',
-          'juni': '06', 'june': '06',
-          'juli': '07', 'july': '07',
-          'agustus': '08', 'august': '08',
-          'september': '09',
-          'oktober': '10', 'october': '10',
-          'november': '11',
-          'desember': '12', 'december': '12'
-        };
-        
-        const month = months[monthName] || '01';
-        
-        // Check time info
-        let time = '12:00';
-        if (parts.length >= 4) {
-          const rawTime = parts[3].replace('.', ':');
-          if (rawTime.includes(':')) {
-            time = rawTime;
-          }
-        }
-        
-        return `${year}-${month}-${day}T${time}`;
-      }
-      return '';
-    }
-
-    // Fetch existing live database or fallback to loading template items
-    function loadInitialDatabase() {
-      fetch('data/portfolio-data.json')
-        .then(res => {
-          if (!res.ok) throw new Error('File not found');
-          return res.json();
-        })
-        .then(data => {
-          defaultProjects = data;
-          projects = JSON.parse(JSON.stringify(defaultProjects)); // Deep clone
-          updateUIState("Live default database successfully fetched and loaded!");
-        })
-        .catch(err => {
-          console.log("Could not find local portfolio-data.json directly. Loading fallback templates...", err);
-          // Load standard fallback
-          loadFallbackLive();
-        });
-    }
-
-    function loadFallbackLive() {
-      // Direct remote fallback to ensure the admin has fallback if opened stand-alone
-      fetch('https://muhirabazram.github.io/data/portfolio-data.json')
-        .then(res => res.json())
-        .then(data => {
-          defaultProjects = data;
-          projects = JSON.parse(JSON.stringify(defaultProjects));
-          updateUIState("Live database fetched from muhirabazram.github.io!");
-        })
-        .catch(error => {
-          console.error("Fatal: failed fallback.", error);
-          showToast("No database loaded. Ready to start from scratch.", "text-bg-warning");
-        });
-    }
-
-    // Update numbers, codes, previews, lists across tabs
-    function updateUIState(msg = null) {
-      document.getElementById('projectCount').textContent = projects.length;
-      
-      const jsonCode = JSON.stringify(projects, null, 2);
-      document.getElementById('jsonCodeView').textContent = jsonCode;
-
-      // Update dbStatusAlert
-      const alertEl = document.getElementById('dbStatusAlert');
-      if (msg) {
-        alertEl.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> <span>${msg} (${projects.length} items active).</span>`;
-        showToast(msg);
-      } else {
-        alertEl.innerHTML = `<i class="bi bi-info-circle-fill text-info"></i> <span>In-memory database is active: ${projects.length} projects. Export JSON when ready.</span>`;
-      }
-
-      renderManageList();
-    }
-
-    // Render projects list in Manage tab
-    function renderManageList() {
-      const container = document.getElementById('projectListContainer');
-      const searchQuery = document.getElementById('dbSearch').value.toLowerCase();
-      container.innerHTML = '';
-
-      if (projects.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-5 text-muted">
-            <i class="bi bi-inbox" style="font-size: 40px;"></i>
-            <p class="mt-2">No projects found. Add your first item in the form tab!</p>
-          </div>
-        `;
-        return;
-      }
-
-      projects.forEach((proj, idx) => {
-        // Search filters
-        const searchStr = `${proj.id} ${proj.title || ''} ${proj.title_en || ''} ${proj.title_id || ''} ${proj.desc_en} ${proj.desc_id} ${proj.tools.join(' ')}`.toLowerCase();
-        if (searchQuery && !searchStr.includes(searchQuery)) return;
-
-        const cats = proj.categories.map(c => `<span class="badge-category">${c}</span>`).join('');
-        const tools = proj.tools.map(t => `<span class="badge-tool">${t}</span>`).join('');
-
-        const displayTitle = proj.title_id && proj.title_en ? `${proj.title_en} / ${proj.title_id}` : (proj.title || proj.title_en || proj.title_id || '');
-
-        const projDiv = document.createElement('div');
-        projDiv.className = 'project-card';
-        projDiv.innerHTML = `
-          <div class="d-flex align-items-center gap-3">
-            <img src="${getDirectImageUrl(proj.thumbnail)}" alt="" style="width: 55px; height: 55px; object-fit: cover; border-radius: 8px; border:1px solid var(--border-dark);">
-            <div>
-              <div class="d-flex align-items-center gap-2">
-                <h6 class="mb-0 text-white">${displayTitle}</h6>
-                <small class="text-muted">(${proj.id})</small>
-              </div>
-              <p class="text-muted small mb-1 mt-1">${proj.desc_en} / ${proj.desc_id}</p>
-              <div class="d-flex align-items-center mt-1">
-                ${cats}
-                <div class="vr mx-2 bg-secondary" style="height:12px;"></div>
-                ${tools}
-              </div>
-            </div>
-          </div>
-          <div class="text-end">
-            <button class="btn btn-outline-primary btn-sm border-0 text-primary me-2 bg-transparent" onclick="editProject(${idx})">
-              <i class="bi bi-pencil-square" style="font-size: 16px;"></i> Edit
-            </button>
-            <button class="btn btn-outline-danger btn-sm border-0 text-danger bg-transparent" onclick="deleteProject(${idx})">
-              <i class="bi bi-trash3-fill" style="font-size: 16px;"></i> Delete
-            </button>
-          </div>
-        `;
-        container.appendChild(projDiv);
-      });
-    }
-
-    // Handle Form Submit (Add or Edit)
-    document.getElementById('projectForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const editIdx = parseInt(document.getElementById('editIndex').value);
-      
-      // Grab category values
-      const categories = [];
-      document.querySelectorAll('.cat-checkbox:checked').forEach(cb => {
-        categories.push(cb.value);
-      });
-
-      if (categories.length === 0) {
-        showToast("Please check at least one category filter!", "text-bg-warning");
-        return;
-      }
-
-      // Grab slider images array
-      const sliderVal = document.getElementById('itemSliderImages').value.trim();
-      const slider_images = sliderVal ? sliderVal.split('\n').map(l => l.trim()).filter(l => l !== '') : [];
-
-      // Construct item object
-      const newItem = {
-        id: document.getElementById('itemId').value.trim(),
-        title: document.getElementById('itemTitleEn').value.trim(), // fallback
-        title_en: document.getElementById('itemTitleEn').value.trim(),
-        title_id: document.getElementById('itemTitleId').value.trim(),
-        categories: categories,
-        desc_en: document.getElementById('itemDescEn').value.trim(),
-        desc_id: document.getElementById('itemDescId').value.trim(),
-        detailed_desc_en: document.getElementById('itemDetailedDescEn').value.trim(),
-        detailed_desc_id: document.getElementById('itemDetailedDescId').value.trim(),
-        thumbnail: document.getElementById('itemThumbnail').value.trim(),
-        media_type: document.getElementById('itemMediaType').value,
-        media_url: document.getElementById('itemMediaUrl').value.trim(),
-        project_url: document.getElementById('itemProjectUrl').value.trim(),
-        date: document.getElementById('itemDate').value.trim(),
-        tools: document.getElementById('itemTools').value.split(',').map(t => t.trim()).filter(t => t !== ''),
-        slider_images: slider_images
-      };
-
-      if (editIdx >= 0) {
-        // Edit existing
-        projects[editIdx] = newItem;
-        updateUIState(`Project '${newItem.id}' successfully updated!`);
-        cancelEditing();
-      } else {
-        // Add new
-        // Check duplicates
-        if (projects.some(p => p.id === newItem.id)) {
-          showToast(`Error: Unique ID '${newItem.id}' already exists!`, "text-bg-danger");
-          return;
-        }
-        projects.push(newItem);
-        updateUIState(`Project '${newItem.id}' successfully created and added!`);
-      }
-
-      // Go to manage tab
-      const manageTabTrigger = document.querySelector('#manage-tab');
-      bootstrap.Tab.getInstance(manageTabTrigger).show();
-      document.getElementById('projectForm').reset();
-    });
-
-    // Populate Form for Editing
-    window.editProject = function(index) {
-      const proj = projects[index];
-      
-      document.getElementById('editIndex').value = index;
-      document.getElementById('itemId').value = proj.id;
-      document.getElementById('itemId').disabled = true; // Block editing ID to ensure uniqueness
-      document.getElementById('itemTitleEn').value = proj.title_en || proj.title || '';
-      document.getElementById('itemTitleId').value = proj.title_id || proj.title || '';
-      document.getElementById('itemDate').value = convertToDateTimeLocalValue(proj.date);
-      document.getElementById('itemTools').value = proj.tools.join(', ');
-      document.getElementById('itemDescEn').value = proj.desc_en;
-      document.getElementById('itemDescId').value = proj.desc_id;
-      document.getElementById('itemDetailedDescEn').value = proj.detailed_desc_en;
-      document.getElementById('itemDetailedDescId').value = proj.detailed_desc_id;
-      document.getElementById('itemThumbnail').value = proj.thumbnail;
-      document.getElementById('itemMediaType').value = proj.media_type;
-      document.getElementById('itemMediaUrl').value = proj.media_url;
-      document.getElementById('itemProjectUrl').value = proj.project_url || '';
-
-      // Thumbnail type helper dropdown
-      document.getElementById('itemThumbType').value = proj.thumbnail.startsWith('http') ? 'external' : 'local';
-
-      // Pop categories checkboxes
-      document.querySelectorAll('.cat-checkbox').forEach(cb => {
-        cb.checked = proj.categories.includes(cb.value);
-      });
-
-      // Populate slider text area
-      document.getElementById('itemSliderImages').value = proj.slider_images ? proj.slider_images.join('\n') : '';
-
-      // Edit visual indicators
-      document.getElementById('formTitle').innerHTML = `<i class="bi bi-pencil-square"></i> Edit Project: <span class="text-white">${proj.id}</span>`;
-      document.getElementById('btnSubmitText').textContent = "Save Changes";
-      document.getElementById('btnCancelEdit').style.display = "inline-flex";
-
-      // Jump to Form Tab
-      const formTabTrigger = document.querySelector('#form-tab');
-      bootstrap.Tab.getInstance(formTabTrigger).show();
-    };
-
-    // Cancel Editing State
-    function cancelEditing() {
-      document.getElementById('projectForm').reset();
-      document.getElementById('editIndex').value = "-1";
-      document.getElementById('itemId').disabled = false;
-      
-      document.getElementById('formTitle').innerHTML = `<i class="bi bi-plus-lg"></i> Add New Portfolio Item`;
-      document.getElementById('btnSubmitText').textContent = "Save Project Item";
-      document.getElementById('btnCancelEdit').style.display = "none";
-    }
-
-    document.getElementById('btnCancelEdit').addEventListener('click', cancelEditing);
-
-    // Delete project
-    window.deleteProject = function(index) {
-      const projId = projects[index].id;
-      if (confirm(`Are you sure you want to permanently delete project '${projId}'?`)) {
-        projects.splice(index, 1);
-        updateUIState(`Project '${projId}' successfully removed.`);
-      }
-    };
-
-    // Auto id slug generation as typing titles
-    document.getElementById('itemTitleEn').addEventListener('input', function(e) {
-      const editIdx = parseInt(document.getElementById('editIndex').value);
-      // Only auto-generate if not in edit mode
-      if (editIdx < 0) {
-        document.getElementById('itemId').value = slugify(e.target.value);
-      }
-    });
-
-    // Auto clean slug field as typing manually
-    document.getElementById('itemId').addEventListener('input', function(e) {
-      e.target.value = slugify(e.target.value);
-    });
-
-    // Upload JSON File Parser
-    document.getElementById('jsonFileInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        try {
-          const parsed = JSON.parse(evt.target.result);
-          if (Array.isArray(parsed)) {
-            projects = parsed;
-            updateUIState("Loaded custom portfolio-data.json successfully!");
-          } else {
-            alert("File structure invalid! The portfolio-data.json must be a JSON array [].");
-          }
-        } catch (err) {
-          alert("Error parsing file. Ensure it is a valid JSON document.");
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    // Fetch Live remote trigger
-    document.getElementById('btnFetchLive').addEventListener('click', loadInitialDatabase);
-
-    // Reset Database to templates
-    document.getElementById('btnReset').addEventListener('click', function() {
-      if (confirm("Reset current edits back to template (19 items)? All unsaved dashboard changes will be lost.")) {
-        projects = JSON.parse(JSON.stringify(defaultProjects));
-        cancelEditing();
-        updateUIState("Database successfully reset back to template configuration.");
-      }
-    });
-
-    // Copy JSON to clipboard
-    document.getElementById('btnCopyJson').addEventListener('click', function() {
-      const jsonCode = JSON.stringify(projects, null, 2);
-      navigator.clipboard.writeText(jsonCode)
-        .then(() => showToast("JSON string copied to clipboard successfully!"))
-        .catch(err => alert("Copy failed. Please manually select and copy."));
-    });
-
-    // Download compiled JSON file
-    document.getElementById('btnDownloadJson').addEventListener('click', function() {
-      const jsonCode = JSON.stringify(projects, null, 2);
-      const blob = new Blob([jsonCode], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'portfolio-data.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      
-      showToast("Download triggered! Save this as 'portfolio-data.json' inside 'data/' folder.");
-    });
-
-    // Real-time search inside database list
-    document.getElementById('dbSearch').addEventListener('input', renderManageList);
-
-    // Listen for tab focus changes to update manage view list
-    const manageTabTrigger = document.querySelector('#manage-tab');
-    manageTabTrigger.addEventListener('shown.bs.tab', renderManageList);
-
-    // ==========================================
-    // --- GitHub API Sync Integration ---
-    // ==========================================
-    
-    // Load config from localStorage on startup
-    document.addEventListener('DOMContentLoaded', function() {
-      const storedUser = localStorage.getItem('github_username') || 'Muhirabazram';
-      const storedRepo = localStorage.getItem('github_repo') || 'muhirabazram.github.io';
-      const storedBranch = localStorage.getItem('github_branch') || 'main';
-      const storedToken = localStorage.getItem('github_token') || '';
-
-      const uEl = document.getElementById('githubUsername');
-      const rEl = document.getElementById('githubRepo');
-      const bEl = document.getElementById('githubBranch');
-      const tEl = document.getElementById('githubToken');
-
-      if (uEl) uEl.value = storedUser;
-      if (rEl) rEl.value = storedRepo;
-      if (bEl) bEl.value = storedBranch;
-      if (tEl) tEl.value = storedToken;
-    });
-
-    // Save settings handler
-    const btnSaveGithub = document.getElementById('btnSaveGithubSettings');
-    if (btnSaveGithub) {
-      btnSaveGithub.addEventListener('click', function() {
-        const user = document.getElementById('githubUsername').value.trim();
-        const repo = document.getElementById('githubRepo').value.trim();
-        const branch = document.getElementById('githubBranch').value.trim();
-        const token = document.getElementById('githubToken').value.trim();
-
-        localStorage.setItem('github_username', user);
-        localStorage.setItem('github_repo', repo);
-        localStorage.setItem('github_branch', branch);
-        localStorage.setItem('github_token', token);
-
-        showToast("Konfigurasi GitHub berhasil disimpan!");
-        
-        // Hide collapse
-        const collapseEl = document.getElementById('githubSettingsCollapse');
-        if (collapseEl) {
-          const bsCollapse = bootstrap.Collapse.getInstance(collapseEl) || new bootstrap.Collapse(collapseEl);
-          bsCollapse.hide();
-        }
-      });
-    }
-
-    // Toggle token visibility
-    const btnToggleVis = document.getElementById('btnToggleTokenVisibility');
-    if (btnToggleVis) {
-      btnToggleVis.addEventListener('click', function() {
-        const tokenInput = document.getElementById('githubToken');
-        const icon = this.querySelector('i');
-        if (tokenInput) {
-          if (tokenInput.type === 'password') {
-            tokenInput.type = 'text';
-            icon.classList.replace('bi-eye', 'bi-eye-slash');
-          } else {
-            tokenInput.type = 'password';
-            icon.classList.replace('bi-eye-slash', 'bi-eye');
-          }
-        }
-      });
-    }
-
-    // Helper: Safe Base64 Encoding for UTF-8
-    function safeBtoa(str) {
-      return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {
-        return String.fromCharCode('0x' + p1);
-      }));
-    }
-
-    // Main function to push file to GitHub REST API
-    async function pushFileToGithub(path, contentString, commitMessage) {
-      const username = document.getElementById('githubUsername').value.trim();
-      const repo = document.getElementById('githubRepo').value.trim();
-      const branch = document.getElementById('githubBranch').value.trim();
-      const token = document.getElementById('githubToken').value.trim();
-
-      if (!username || !repo || !token) {
-        throw new Error('Konfigurasi GitHub belum lengkap. Buka "Pengaturan GitHub" di atas dan lengkapi username, repo, dan token PAT.');
-      }
-
-      const url = `https://api.github.com/repos/${username}/${repo}/contents/${path}?ref=${branch}&_=${Date.now()}`;
-      
-      let sha = null;
-      try {
-        const res = await fetch(url, {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github.v3+json'
-          }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          sha = data.sha;
-        } else if (res.status !== 404) {
-          throw new Error(`Gagal mendapatkan SHA file dari GitHub (Status: ${res.status})`);
-        }
-      } catch (err) {
-        console.error(`Error fetching SHA for ${path}:`, err);
-        throw err;
-      }
-
-      const payload = {
-        message: commitMessage,
-        content: safeBtoa(contentString),
-        branch: branch
-      };
-      if (sha) {
-        payload.sha = sha;
-      }
-
-      const putRes = await fetch(`https://api.github.com/repos/${username}/${repo}/contents/${path}`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Accept': 'application/vnd.github.v3+json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (!putRes.ok) {
-        const errorData = await putRes.json();
-        throw new Error(errorData.message || `Gagal mengunggah file ke GitHub (Status: ${putRes.status})`);
-      }
-
-      return await putRes.json();
-    }
-
-    // Trigger sync for both data files or individual target
-    async function syncDataToGithub(targetType) {
-      const btnSyncPort = document.getElementById('btnSyncGithub');
-      const btnSyncSkill = document.getElementById('btnSyncSkillsGithub');
-
-      const originalPortHtml = btnSyncPort ? btnSyncPort.innerHTML : '';
-      const originalSkillHtml = btnSyncSkill ? btnSyncSkill.innerHTML : '';
-
-      // Disable buttons and show loading
-      const setSpinner = (btn, text) => {
-        if (btn) {
-          btn.disabled = true;
-          btn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> ${text}`;
-        }
-      };
-
-      setSpinner(btnSyncPort, 'Menyinkronkan...');
-      setSpinner(btnSyncSkill, 'Menyinkronkan...');
-
-      try {
-        if (targetType === 'portfolio' || targetType === 'all') {
-          const jsonCode = JSON.stringify(projects, null, 2);
-          await pushFileToGithub('data/portfolio-data.json', jsonCode, 'update: portfolio data via admin panel');
-        }
-        if (targetType === 'skills' || targetType === 'all') {
-          const jsonCode = JSON.stringify(skillsData, null, 2);
-          await pushFileToGithub('data/skills-data.json', jsonCode, 'update: skills data via admin panel');
-        }
-
-        showToast("Data berhasil disinkronkan ke GitHub secara instan!");
-        
-        // Update database alert status
-        updateUIState("Database berhasil disinkronkan dan aktif di GitHub!");
-      } catch (err) {
-        console.error("Sync to GitHub failed:", err);
-        alert(`Gagal sinkronisasi ke GitHub: ${err.message}`);
-      } finally {
-        // Restore buttons
-        if (btnSyncPort) {
-          btnSyncPort.disabled = false;
-          btnSyncPort.innerHTML = originalPortHtml;
-        }
-        if (btnSyncSkill) {
-          btnSyncSkill.disabled = false;
-          btnSyncSkill.innerHTML = originalSkillHtml;
-        }
-      }
-    }
-
-    // Hook buttons to sync function
-    const btnSyncPort = document.getElementById('btnSyncGithub');
-    if (btnSyncPort) {
-      btnSyncPort.addEventListener('click', () => {
-        if (confirm("Apakah Anda yakin ingin menyimpan dan menyinkronkan seluruh data proyek portofolio langsung ke GitHub?")) {
-          syncDataToGithub('portfolio');
-        }
-      });
-    }
-
-    const btnSyncSkill = document.getElementById('btnSyncSkillsGithub');
-    if (btnSyncSkill) {
-      btnSyncSkill.addEventListener('click', () => {
-        if (confirm("Apakah Anda yakin ingin menyimpan dan menyinkronkan data kategori & tingkat keahlian langsung ke GitHub?")) {
-          syncDataToGithub('skills');
-        }
-      });
-    }
-
-    // ==========================================
-    // --- Skills Management Logic ---
-    // ==========================================
-    let skillsData = [];
-
-    // Load initial skills data from JSON with remote URL fallback
-    function loadInitialSkills() {
-      fetch('data/skills-data.json')
-        .then(res => {
-          if (!res.ok) throw new Error('File not found');
-          return res.json();
-        })
-        .then(data => {
-          skillsData = data;
-          renderSkillsAdmin();
-        })
-        .catch(err => {
-          console.warn("Could not load skills-data.json locally. Fetching remote live fallback...", err);
-          fetch('https://muhirabazram.github.io/data/skills-data.json')
-            .then(res => res.json())
-            .then(data => {
-              skillsData = data;
-              renderSkillsAdmin();
-            })
-            .catch(error => {
-              console.error("Fatal: failed to load skills-data.json from remote fallback too.", error);
-              skillsData = [
-                {
-                  "id": "web-dev",
-                  "title_en": "Frontend & Web Dev",
-                  "title_id": "Pengembangan Web & Frontend",
-                  "icon": "bi-code-slash",
-                  "items": []
-                }
-              ];
-              renderSkillsAdmin();
-            });
-        });
-    }
-
-    // Render skills editor categories and items
-    function renderSkillsAdmin() {
-      const container = document.getElementById('skillsContainerAdmin');
-      if (!container) return;
-
-      if (skillsData.length === 0) {
-        container.innerHTML = `
-          <div class="col-12 text-center py-5 text-muted">
-            <i class="bi bi-folder-x" style="font-size: 3rem;"></i>
-            <div class="mt-2">Belum ada kategori skill. Silakan tambah kategori baru.</div>
-          </div>
-        `;
-        return;
-      }
-
-      let html = '';
-      skillsData.forEach((category, catIdx) => {
-        html += `
-          <div class="col-xl-4 col-md-6">
-            <div class="glass-card h-100 d-flex flex-column mb-0" style="border: 1px solid var(--border-dark);">
-              
-              <!-- Card Header -->
-              <div class="d-flex justify-content-between align-items-start mb-3 pb-3" style="border-bottom: 1px solid var(--border-dark);">
-                <div class="d-flex align-items-center gap-2">
-                  <div class="text-success" style="font-size: 1.5rem;"><i class="bi ${category.icon || 'bi-bookmark'}"></i></div>
-                  <div>
-                    <h5 class="mb-0 text-white">${category.title_en}</h5>
-                    <span class="text-muted small">${category.title_id || category.title_en}</span>
-                  </div>
-                </div>
-                <div class="d-flex gap-1">
-                  <button class="btn btn-outline-custom btn-sm p-1" onclick="editCategory(${catIdx})" title="Edit Kategori">
-                    <i class="bi bi-pencil-square" style="font-size: 0.9rem;"></i>
-                  </button>
-                  <button class="btn btn-outline-danger btn-sm p-1" onclick="deleteCategory(${catIdx})" style="border-color: rgba(220, 53, 69, 0.3); color: #ea868f;" title="Hapus Kategori">
-                    <i class="bi bi-trash" style="font-size: 0.9rem;"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Card Body: Skills Items -->
-              <div class="flex-grow-1 mb-4">
-        `;
-
-        if (!category.items || category.items.length === 0) {
-          html += `
-            <div class="text-center py-4 text-muted small">
-              Tidak ada skill dalam kategori ini.
-            </div>
-          `;
-        } else {
-          category.items.forEach((skill, skillIdx) => {
-            html += `
-              <div class="mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <span class="fw-bold text-white small">${skill.name}</span>
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-success-subtle text-success" style="font-size: 0.75rem; background-color: rgba(18, 218, 52, 0.1) !important;">${skill.level}%</span>
-                    <button class="btn btn-link text-muted p-0 lh-1" onclick="editSkill(${catIdx}, ${skillIdx})" title="Edit Skill"><i class="bi bi-pencil" style="font-size: 0.8rem;"></i></button>
-                    <button class="btn btn-link text-danger p-0 lh-1" onclick="deleteSkill(${catIdx}, ${skillIdx})" title="Hapus Skill"><i class="bi bi-x" style="font-size: 0.95rem;"></i></button>
-                  </div>
-                </div>
-                <div class="progress" style="height: 6px; background-color: rgba(255, 255, 255, 0.05); border-radius: 3px; overflow: hidden;">
-                  <div class="progress-bar" role="progressbar" style="width: ${skill.level}%; background-color: var(--accent-color);" aria-valuenow="${skill.level}" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-            `;
-          });
-        }
-
-        html += `
-              </div>
-
-              <!-- Card Footer: Add Skill Button -->
-              <div class="mt-auto">
-                <button class="btn btn-outline-custom btn-sm w-100 py-1.5" onclick="addNewSkill(${catIdx})">
-                  <i class="bi bi-plus-lg"></i> Tambah Skill
-                </button>
-              </div>
-
-            </div>
-          </div>
-        `;
-      });
-
-      container.innerHTML = html;
-    }
-
-    // Modal instances
-    let categoryModal = null;
-    let skillModal = null;
-
-    document.addEventListener('DOMContentLoaded', () => {
-      // Instantiate Modals
-      categoryModal = new bootstrap.Modal(document.getElementById('categoryModal'));
-      skillModal = new bootstrap.Modal(document.getElementById('skillModal'));
-    });
-
-    // Add Category
-    document.getElementById('btnNewCategory').addEventListener('click', () => {
-      document.getElementById('categoryModalLabel').innerHTML = '<i class="bi bi-folder-plus"></i> Kategori Baru';
-      document.getElementById('categoryEditIndex').value = "-1";
-      document.getElementById('categoryForm').reset();
-      categoryModal.show();
-    });
-
-    // Edit Category
-    window.editCategory = function(index) {
-      const category = skillsData[index];
-      document.getElementById('categoryModalLabel').innerHTML = '<i class="bi bi-pencil-square"></i> Edit Kategori';
-      document.getElementById('categoryEditIndex').value = index;
-      document.getElementById('catId').value = category.id;
-      document.getElementById('catTitleEn').value = category.title_en;
-      document.getElementById('catTitleId').value = category.title_id || '';
-      document.getElementById('catIcon').value = category.icon || 'bi-bookmark';
-      categoryModal.show();
-    };
-
-    // Delete Category
-    window.deleteCategory = function(index) {
-      const category = skillsData[index];
-      if (confirm(`Apakah Anda yakin ingin menghapus kategori "${category.title_en}" beserta seluruh item skill di dalamnya?`)) {
-        skillsData.splice(index, 1);
-        renderSkillsAdmin();
-        showToast("Kategori berhasil dihapus!");
-      }
-    };
-
-    // Save Category Form Submit
-    document.getElementById('categoryForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const editIdx = parseInt(document.getElementById('categoryEditIndex').value);
-      const catIdValue = document.getElementById('catId').value.trim();
-      const catTitleEnValue = document.getElementById('catTitleEn').value.trim();
-      const catTitleIdValue = document.getElementById('catTitleId').value.trim();
-      const catIconValue = document.getElementById('catIcon').value.trim();
-
-      const newCat = {
-        id: catIdValue,
-        title_en: catTitleEnValue,
-        title_id: catTitleIdValue,
-        icon: catIconValue,
-        items: editIdx >= 0 ? (skillsData[editIdx].items || []) : []
-      };
-
-      if (editIdx >= 0) {
-        skillsData[editIdx] = newCat;
-        showToast("Kategori berhasil diperbarui!");
-      } else {
-        skillsData.push(newCat);
-        showToast("Kategori baru berhasil ditambahkan!");
-      }
-
-      categoryModal.hide();
-      renderSkillsAdmin();
-    });
-
-    // Add Skill Trigger
-    window.addNewSkill = function(catIdx) {
-      document.getElementById('skillModalLabel').innerHTML = `<i class="bi bi-journal-plus"></i> Tambah Keahlian ke "${skillsData[catIdx].title_en}"`;
-      document.getElementById('skillCatIndex').value = catIdx;
-      document.getElementById('skillEditIndex').value = "-1";
-      document.getElementById('skillForm').reset();
-      document.querySelector('#skillForm output').value = "80%";
-      skillModal.show();
-    };
-
-    // Edit Skill Trigger
-    window.editSkill = function(catIdx, skillIdx) {
-      const skill = skillsData[catIdx].items[skillIdx];
-      document.getElementById('skillModalLabel').innerHTML = `<i class="bi bi-pencil"></i> Edit Keahlian`;
-      document.getElementById('skillCatIndex').value = catIdx;
-      document.getElementById('skillEditIndex').value = skillIdx;
-      document.getElementById('skillName').value = skill.name;
-      document.getElementById('skillLevel').value = skill.level;
-      document.querySelector('#skillForm output').value = skill.level + "%";
-      skillModal.show();
-    };
-
-    // Delete Skill
-    window.deleteSkill = function(catIdx, skillIdx) {
-      const skill = skillsData[catIdx].items[skillIdx];
-      if (confirm(`Apakah Anda yakin ingin menghapus skill "${skill.name}"?`)) {
-        skillsData[catIdx].items.splice(skillIdx, 1);
-        renderSkillsAdmin();
-        showToast("Skill berhasil dihapus!");
-      }
-    };
-
-    // Save Skill Form Submit
-    document.getElementById('skillForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const catIdx = parseInt(document.getElementById('skillCatIndex').value);
-      const editIdx = parseInt(document.getElementById('skillEditIndex').value);
-      const skillNameValue = document.getElementById('skillName').value.trim();
-      const skillLevelValue = parseInt(document.getElementById('skillLevel').value);
-
-      const skillItem = {
-        name: skillNameValue,
-        level: skillLevelValue
-      };
-
-      if (editIdx >= 0) {
-        skillsData[catIdx].items[editIdx] = skillItem;
-        showToast("Skill berhasil diperbarui!");
-      } else {
-        if (!skillsData[catIdx].items) skillsData[catIdx].items = [];
-        skillsData[catIdx].items.push(skillItem);
-        showToast("Skill baru berhasil ditambahkan!");
-      }
-
-      skillModal.hide();
-      renderSkillsAdmin();
-    });
-
-    // Copy JSON Code
-    document.getElementById('btnCopySkillsJson').addEventListener('click', () => {
-      const jsonStr = JSON.stringify(skillsData, null, 2);
-      navigator.clipboard.writeText(jsonStr)
-        .then(() => showToast("JSON Keahlian disalin ke clipboard!"))
-        .catch(err => alert("Copy failed. Please manually select and copy."));
-    });
-
-    // Download JSON Code
-    document.getElementById('btnDownloadSkillsJson').addEventListener('click', () => {
-      const jsonStr = JSON.stringify(skillsData, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'skills-data.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      showToast("Download triggered! Simpan sebagai 'skills-data.json' di dalam folder 'data/'.");
-    });
-
-    // Listen for tab focus changes to update skills view list
-    const skillsTabTrigger = document.querySelector('#skills-tab');
-    if (skillsTabTrigger) {
-      skillsTabTrigger.addEventListener('shown.bs.tab', renderSkillsAdmin);
-    }
-
-    // --- Firebase Auth & Session Logic ---
-    // Session Timeout configuration: 1 Hour (3,600,000 milliseconds)
-    const SESSION_TIMEOUT_MS = 60 * 60 * 1000; 
-    let idleCheckInterval = null;
-    let activityListenersAdded = false;
-
-    // Update last activity timestamp in localStorage
-    function updateLastActivity() {
-      localStorage.setItem('adminLastActivity', Date.now().toString());
-    }
-
-    // Throttled function to update last activity (runs max once every 2 seconds to boost performance)
-    let lastUpdate = 0;
-    function updateLastActivityThrottled() {
-      const now = Date.now();
-      if (now - lastUpdate > 2000) {
-        updateLastActivity();
-        lastUpdate = now;
-      }
-    }
-
-    // Setup active listeners for rolling session
-    function setupActivityListeners() {
-      if (activityListenersAdded) return;
-      const events = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'];
-      events.forEach(evt => {
-        window.addEventListener(evt, updateLastActivityThrottled, { passive: true });
-      });
-      activityListenersAdded = true;
-    }
-
-    // Tear down active listeners when logged out
-    function removeActivityListeners() {
-      if (!activityListenersAdded) return;
-      const events = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'];
-      events.forEach(evt => {
-        window.removeEventListener(evt, updateLastActivityThrottled);
-      });
-      activityListenersAdded = false;
-    }
-
-    // Check if session has expired
-    function checkSessionTimeout() {
-      const lastActivity = localStorage.getItem('adminLastActivity');
-      if (!lastActivity) {
-        // No last activity recorded, set it now to prevent instant logout
-        updateLastActivity();
-        return;
-      }
-
-      const elapsed = Date.now() - parseInt(lastActivity, 10);
-      if (elapsed > SESSION_TIMEOUT_MS) {
-        console.log("Idle timeout reached. Logging out...");
-        firebase.auth().signOut().then(() => {
-          alert("Sesi Anda telah berakhir karena tidak ada aktivitas selama 1 jam. Silakan login kembali.");
-        });
-      }
-    }
-
-    // Login form submit handler
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const usernameInput = document.getElementById('loginUsername').value.trim();
-      const passwordInput = document.getElementById('loginPassword').value;
-      const errorMsg = document.getElementById('loginErrorMessage');
-      const submitBtn = document.getElementById('btnLoginSubmit');
-      
-      errorMsg.classList.add('d-none');
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Logging in...';
-      
-      // Map username 'Muhirabazram' to virtual email
-      let email = usernameInput;
-      if (usernameInput.toLowerCase() === 'muhirabazram') {
-        email = 'muhirabazram@admin.local';
-      } else if (!usernameInput.includes('@')) {
-        email = usernameInput + '@invalid.local';
-      }
-
-      // Safety timeout: reset button after 15 seconds if Firebase never responds
-      const loginTimeout = setTimeout(function() {
-        console.warn('Login request timed out after 15 seconds.');
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Log In';
-        errorMsg.classList.remove('d-none');
-        errorMsg.textContent = 'Koneksi ke server autentikasi timeout. Periksa koneksi internet Anda dan coba lagi.';
-      }, 15000);
-      
-      firebase.auth().signInWithEmailAndPassword(email, passwordInput)
-        .then(() => {
-          clearTimeout(loginTimeout);
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Log In';
-          document.getElementById('loginForm').reset();
-          // Initialize activity timestamp upon successful login
-          updateLastActivity();
-        })
-        .catch(err => {
-          clearTimeout(loginTimeout);
-          console.error('Login failed:', err.code, err.message);
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Log In';
-          errorMsg.classList.remove('d-none');
-          
-          if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
-            errorMsg.textContent = 'Username atau password salah!';
-          } else if (err.code === 'auth/too-many-requests') {
-            errorMsg.textContent = 'Terlalu banyak percobaan masuk yang gagal. Silakan coba lagi nanti.';
-          } else if (err.code === 'auth/network-request-failed') {
-            errorMsg.textContent = 'Gagal terhubung ke server. Periksa koneksi internet Anda.';
-          } else {
-            errorMsg.textContent = 'Gagal masuk: ' + (err.message || err.code || 'Unknown error');
-          }
-        });
-    });
-
-    // Logout button click handler
-    document.getElementById('btnLogout').addEventListener('click', function() {
-      if (confirm("Apakah Anda yakin ingin keluar dari halaman admin?")) {
-        firebase.auth().signOut().then(() => {
-          showToast("Berhasil logout!");
-        }).catch(err => {
-          alert("Gagal logout: " + err.message);
-        });
-      }
-    });
-
-    // Firebase Auth session listener
-    if (typeof firebase !== 'undefined') {
-      firebase.auth().onAuthStateChanged(user => {
-        const loginContainer = document.getElementById('login-container');
-        const adminContent = document.getElementById('admin-content');
-        
-        if (user) {
-          // Immediately check if existing session loaded is already expired
-          const lastActivity = localStorage.getItem('adminLastActivity');
-          if (lastActivity) {
-            const elapsed = Date.now() - parseInt(lastActivity, 10);
-            if (elapsed > SESSION_TIMEOUT_MS) {
-              console.log("Existing session expired on page load. Logging out...");
-              firebase.auth().signOut().then(() => {
-                alert("Sesi Anda telah kedaluwarsa. Silakan login kembali.");
-              });
-              return;
-            }
-          }
-
-          // User is signed in. Show admin pane and hide login screen
-          loginContainer.style.display = 'none';
-          adminContent.style.display = 'block';
-          
-          // Setup rolling session activity listeners and timers
-          updateLastActivity();
-          setupActivityListeners();
-          
-          if (idleCheckInterval) clearInterval(idleCheckInterval);
-          idleCheckInterval = setInterval(checkSessionTimeout, 10000); // Check every 10 seconds
-          
-          // Load database, skills, and logs
-          loadInitialDatabase();
-          loadInitialSkills();
-          
-          // Re-trigger active tab load if it's analytics
-          const activeTab = document.querySelector('.nav-tabs .active');
-          if (activeTab && activeTab.id === 'analytics-tab') {
-            initAnalytics();
-          }
-        } else {
-          // User is signed out. Hide admin pane and show login screen
-          adminContent.style.display = 'none';
-          loginContainer.style.display = 'flex';
-          
-          // Clean up activity listeners and intervals
-          removeActivityListeners();
-          if (idleCheckInterval) {
-            clearInterval(idleCheckInterval);
-            idleCheckInterval = null;
-          }
-          localStorage.removeItem('adminLastActivity');
-        }
-      });
-    } else {
-      console.error("Firebase SDK is not loaded.");
-    }
-
-    // --- Visitor Analytics Dashboard Logic ---
-    let myChart = null;
-
-    function initAnalytics() {
-      if (!db) {
-        console.error("Firestore database is not loaded.");
-        const container = document.getElementById('visitorLogsTableBody');
-        if (container) {
-          container.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4"><i class="bi bi-exclamation-triangle"></i> Gagal menghubungkan ke database Firebase. Silakan periksa koneksi Anda.</td></tr>`;
-        }
-        return;
-      }
-      
-      loadAnalyticsData();
-    }
-
-    async function loadAnalyticsData() {
-      const logsTableBody = document.getElementById('visitorLogsTableBody');
-      const browserDiv = document.getElementById('browserDistribution');
-      const osDiv = document.getElementById('osDistribution');
-      const locationDiv = document.getElementById('locationDistribution');
-      const referrerDiv = document.getElementById('referrerDistribution');
-      
-      if (logsTableBody) {
-        logsTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4"><span class="spinner-border spinner-border-sm me-2"></span>Memuat data analitik...</td></tr>`;
-      }
-      if (browserDiv) browserDiv.innerHTML = `<div class="text-center py-4 text-muted small"><span class="spinner-border spinner-border-sm me-2"></span>Memuat...</div>`;
-      if (osDiv) osDiv.innerHTML = `<div class="text-center py-4 text-muted small"><span class="spinner-border spinner-border-sm me-2"></span>Memuat...</div>`;
-      if (locationDiv) locationDiv.innerHTML = `<div class="text-center py-4 text-muted small"><span class="spinner-border spinner-border-sm me-2"></span>Memuat...</div>`;
-      if (referrerDiv) referrerDiv.innerHTML = `<div class="text-center py-4 text-muted small"><span class="spinner-border spinner-border-sm me-2"></span>Memuat...</div>`;
-
-      try {
-        const snapshot = await db.collection("visitor_logs")
-          .orderBy("timestamp", "desc")
-          .limit(1000)
-          .get();
-
-        const logs = [];
-        snapshot.forEach(doc => {
-          const data = doc.data();
-          let dateObj = null;
-          if (data.timestamp) {
-            dateObj = data.timestamp.toDate ? data.timestamp.toDate() : new Date(data.timestamp);
-          }
-          logs.push({
-            id: doc.id,
-            page: data.page || 'index.html',
-            browser: data.browser || 'Unknown',
-            os: data.os || 'Unknown',
-            timestamp: dateObj,
-            userAgent: data.userAgent || '-',
-            city: data.city || '',
-            country: data.country || '',
-            referrer: data.referrer || 'Direct Link',
-            timezone: data.timezone || 'Unknown',
-            isNew: data.isNew !== undefined ? data.isNew : true
-          });
-        });
-
-        renderAnalyticsDashboard(logs);
-      } catch (err) {
-        console.error("Error loading analytics data:", err);
-        if (logsTableBody) {
-          logsTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4"><i class="bi bi-exclamation-triangle"></i> Gagal mengambil data: ${err.message}</td></tr>`;
-        }
-      }
-    }
-
-    function renderAnalyticsDashboard(logs) {
-      const now = new Date();
-      
-      let totalVisits = logs.length;
-      let todayVisits = 0;
-      let weekVisits = 0;
-      let monthVisits = 0;
-
-      const oneDayMs = 24 * 60 * 60 * 1000;
-      const oneWeekMs = 7 * oneDayMs;
-      const oneMonthMs = 30 * oneDayMs;
-
-      logs.forEach(log => {
-        if (!log.timestamp) return;
-        const diffMs = now - log.timestamp;
-        
-        if (log.timestamp.toDateString() === now.toDateString()) {
-          todayVisits++;
-        }
-        if (diffMs <= oneWeekMs) {
-          weekVisits++;
-        }
-        if (diffMs <= oneMonthMs) {
-          monthVisits++;
-        }
-      });
-
-      document.getElementById('statsTotal').textContent = totalVisits;
-      document.getElementById('statsToday').textContent = todayVisits;
-      document.getElementById('statsWeek').textContent = weekVisits;
-      document.getElementById('statsMonth').textContent = monthVisits;
-
-      const logsTableBody = document.getElementById('visitorLogsTableBody');
-      if (logsTableBody) {
-        if (logs.length === 0) {
-          logsTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">Belum ada kunjungan yang tercatat.</td></tr>`;
-        } else {
-          logsTableBody.innerHTML = logs.map(log => {
-            const timeStr = log.timestamp 
-              ? log.timestamp.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })
-              : '-';
-            const pageBadge = log.page === 'index-id.html' 
-              ? '<span class="badge bg-primary-subtle text-primary border border-primary-subtle">ID</span>' 
-              : '<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">EN</span>';
-            
-            const isNewLog = log.isNew !== undefined ? log.isNew : true;
-            const statusBadge = `<span class="badge ${isNewLog ? 'bg-success-subtle text-success' : 'bg-primary-subtle text-primary'} border" style="font-size: 0.7rem; padding: 1px 5px; margin-top: 3px; display: inline-block;">${isNewLog ? 'Baru' : 'Lama'}</span>`;
-
-            let locationStr = '-';
-            if (log.city || log.country) {
-              locationStr = `<i class="bi bi-geo-alt-fill text-danger me-1"></i> `;
-              if (log.city && log.country) {
-                locationStr += `${log.city}, ${log.country}`;
-              } else {
-                locationStr += `${log.city || log.country}`;
-              }
-            } else if (log.timezone && log.timezone !== 'Unknown') {
-              locationStr = `<i class="bi bi-globe2 text-warning me-1"></i> <span class="text-muted small">${log.timezone}</span>`;
-            }
-
-            const referrerIcons = {
-              'LinkedIn': 'bi-linkedin text-info',
-              'GitHub': 'bi-github text-light',
-              'Google Search': 'bi-google text-danger',
-              'Twitter/X': 'bi-twitter-x text-light',
-              'Facebook': 'bi-facebook text-primary',
-              'Instagram': 'bi-instagram text-danger',
-              'YouTube': 'bi-youtube text-danger',
-              'Direct Link': 'bi-link-45deg text-success'
-            };
-            const refIcon = referrerIcons[log.referrer] || 'bi-box-arrow-up-right text-muted';
-            const refHtml = `<i class="bi ${refIcon} me-1"></i> ${log.referrer || 'Direct Link'}`;
-
-            return `
-              <tr>
-                <td>
-                  <div>${timeStr}</div>
-                  ${statusBadge}
-                </td>
-                <td>${pageBadge} ${log.page}</td>
-                <td class="small text-white">${locationStr}</td>
-                <td class="small text-white">${refHtml}</td>
-                <td><i class="bi bi-browser-chrome me-1 text-success"></i> ${log.browser}</td>
-                <td><i class="bi bi-laptop me-1 text-info"></i> ${log.os}</td>
-                <td class="text-truncate small text-muted" style="max-width: 150px;" title="${log.userAgent}">${log.userAgent}</td>
-              </tr>
-            `;
-          }).join('');
-        }
-      }
-
-      const browserCounts = {};
-      const osCounts = {};
-      const locationCounts = {};
-      const referrerCounts = {};
-
-      logs.forEach(log => {
-        browserCounts[log.browser] = (browserCounts[log.browser] || 0) + 1;
-        osCounts[log.os] = (osCounts[log.os] || 0) + 1;
-        
-        const country = log.country || 'Unknown';
-        locationCounts[country] = (locationCounts[country] || 0) + 1;
-
-        const ref = log.referrer || 'Direct Link';
-        referrerCounts[ref] = (referrerCounts[ref] || 0) + 1;
-      });
-
-      renderDistributionList('browserDistribution', browserCounts, totalVisits, 'bi-browser-chrome');
-      renderDistributionList('osDistribution', osCounts, totalVisits, 'bi-laptop');
-      renderDistributionList('locationDistribution', locationCounts, totalVisits, 'bi-geo-alt-fill');
-      renderDistributionList('referrerDistribution', referrerCounts, totalVisits, 'bi-link-45deg');
-
-      const periodSelect = document.getElementById('chartPeriodSelect');
-      const currentPeriod = periodSelect ? periodSelect.value : '7';
-      drawTrendsChart(logs, currentPeriod);
-      
-      window.loadedVisitorLogs = logs;
-    }
-
-    function renderDistributionList(containerId, counts, total, iconClass) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-
-      const sorted = Object.entries(counts)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 5);
-
-      if (sorted.length === 0) {
-        container.innerHTML = `<div class="text-center py-3 text-muted small">Tidak ada data.</div>`;
-        return;
-      }
-
-      container.innerHTML = sorted.map(([name, count]) => {
-        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-        return `
-          <div class="device-stat-row">
-            <div class="device-stat-header">
-              <span><i class="bi ${iconClass} me-1 text-success"></i> ${name}</span>
-              <span class="text-muted fw-semibold">${count} (${pct}%)</span>
-            </div>
-            <div class="progress-bar-custom">
-              <div class="progress-fill" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function drawTrendsChart(logs, period = '7') {
-      const ctx = document.getElementById('visitorChart');
-      if (!ctx) return;
-
-      let days = [];
-      let counts = [];
-      const localeOption = { month: 'short', day: 'numeric' };
-      let diffDays = 7;
-
-      if (period === '7' || period === '30') {
-        const numDays = period === '7' ? 7 : 30;
-        diffDays = numDays;
-        for (let i = numDays - 1; i >= 0; i--) {
-          const d = new Date();
-          d.setDate(d.getDate() - i);
-          days.push(d.toLocaleDateString('id-ID', localeOption));
-          
-          const dateStr = d.toDateString();
-          const dailyCount = logs.filter(log => log.timestamp && log.timestamp.toDateString() === dateStr).length;
-          counts.push(dailyCount);
-        }
-      } else if (period === 'all') {
-        if (logs.length === 0) {
-          days = [new Date().toLocaleDateString('id-ID', localeOption)];
-          counts = [0];
-        } else {
-          // Find the oldest log timestamp
-          let minDate = new Date();
-          logs.forEach(log => {
-            if (log.timestamp && log.timestamp < minDate) {
-              minDate = new Date(log.timestamp);
-            }
-          });
-          
-          minDate.setHours(0,0,0,0);
-          const today = new Date();
-          today.setHours(0,0,0,0);
-          
-          const diffTime = Math.abs(today - minDate);
-          diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
-          
-          if (diffDays <= 45) {
-            for (let i = diffDays - 1; i >= 0; i--) {
-              const d = new Date();
-              d.setDate(d.getDate() - i);
-              days.push(d.toLocaleDateString('id-ID', localeOption));
-              
-              const dateStr = d.toDateString();
-              const dailyCount = logs.filter(log => log.timestamp && log.timestamp.toDateString() === dateStr).length;
-              counts.push(dailyCount);
-            }
-          } else {
-            // Group by month
-            let current = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
-            const end = new Date(today.getFullYear(), today.getMonth(), 1);
-            
-            while (current <= end) {
-              const label = current.toLocaleDateString('id-ID', { year: 'numeric', month: 'short' });
-              days.push(label);
-              
-              const m = current.getMonth();
-              const y = current.getFullYear();
-              const monthlyCount = logs.filter(log => {
-                if (!log.timestamp) return false;
-                return log.timestamp.getMonth() === m && log.timestamp.getFullYear() === y;
-              }).length;
-              counts.push(monthlyCount);
-              
-              current.setMonth(current.getMonth() + 1);
-            }
-          }
-        }
-      }
-
-      if (myChart) {
-        myChart.destroy();
-      }
-
-      myChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: days,
-          datasets: [{
-            label: 'Jumlah Kunjungan',
-            data: counts,
-            borderColor: '#12da34',
-            backgroundColor: 'rgba(18, 218, 52, 0.1)',
-            borderWidth: 3,
-            tension: 0.3,
-            fill: true,
-            pointBackgroundColor: '#12da34',
-            pointBorderColor: '#030712',
-            pointBorderWidth: 2,
-            pointRadius: days.length > 15 ? 3 : 5,
-            pointHoverRadius: 7
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              display: false
-            },
-            tooltip: {
-              backgroundColor: '#0f172a',
-              titleColor: '#f8fafc',
-              bodyColor: '#12da34',
-              borderColor: '#1e293b',
-              borderWidth: 1,
-              padding: 10,
-              displayColors: false
-            }
-          },
-          scales: {
-            x: {
-              grid: {
-                color: 'rgba(30, 41, 59, 0.5)'
-              },
-              ticks: {
-                color: '#94a3b8',
-                font: {
-                  family: 'Plus Jakarta Sans'
-                },
-                maxTicksLimit: days.length > 15 ? 10 : 7
-              }
-            },
-            y: {
-              grid: {
-                color: 'rgba(30, 41, 59, 0.5)'
-              },
-              ticks: {
-                color: '#94a3b8',
-                font: {
-                  family: 'Plus Jakarta Sans'
-                },
-                stepSize: 1,
-                precision: 0
-              },
-              min: 0
-            }
-          }
-        }
-      });
-    }
-
-    function exportToCsv() {
-      const logs = window.loadedVisitorLogs;
-      if (!logs || logs.length === 0) {
-        alert("Tidak ada data log kunjungan untuk diekspor.");
-        return;
-      }
-
-      let csvContent = "data:text/csv;charset=utf-8,";
-      csvContent += "ID Dokumen,Waktu Kunjungan,Halaman,Kota,Negara,Zona Waktu,Sumber Kunjungan,Status Pengunjung,Browser,Sistem Operasi,User Agent\r\n";
-
-      logs.forEach(log => {
-        const id = log.id;
-        const time = log.timestamp ? log.timestamp.toISOString() : '';
-        const page = log.page;
-        const city = (log.city || '').replace(/"/g, '""');
-        const country = (log.country || '').replace(/"/g, '""');
-        const tz = (log.timezone || 'Unknown').replace(/"/g, '""');
-        const ref = (log.referrer || 'Direct Link').replace(/"/g, '""');
-        const isNewLog = log.isNew !== undefined ? log.isNew : true;
-        const status = isNewLog ? "Baru" : "Lama";
-        const browser = log.browser;
-        const os = log.os;
-        const ua = log.userAgent.replace(/"/g, '""');
-        csvContent += `"${id}","${time}","${page}","${city}","${country}","${tz}","${ref}","${status}","${browser}","${os}","${ua}"\r\n`;
-      });
-
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", "laporan-kunjungan-portofolio.csv");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast("Ekspor CSV berhasil diunduh!");
-    }
-
-    // Event listeners for analytics
-    const analyticsTabTrigger = document.querySelector('#analytics-tab');
-    if (analyticsTabTrigger) {
-      analyticsTabTrigger.addEventListener('shown.bs.tab', initAnalytics);
-    }
-    
-    const btnRefresh = document.getElementById('btnRefreshAnalytics');
-    if (btnRefresh) {
-      btnRefresh.addEventListener('click', loadAnalyticsData);
-    }
-
-    const chartPeriodSelect = document.getElementById('chartPeriodSelect');
-    if (chartPeriodSelect) {
-      chartPeriodSelect.addEventListener('change', function(e) {
-        const period = e.target.value;
-        const titleEl = document.querySelector('#analytics-pane h5.mb-0');
-        if (titleEl) {
-          let periodText = '7 Hari Terakhir';
-          if (period === '30') periodText = '30 Hari Terakhir';
-          if (period === 'all') periodText = 'Total Keseluruhan';
-          titleEl.innerHTML = `<i class="bi bi-graph-up text-success"></i> Grafik Kunjungan (${periodText})`;
-        }
-        if (window.loadedVisitorLogs) {
-          drawTrendsChart(window.loadedVisitorLogs, period);
-        }
-      });
-    }
-
-    const btnExport = document.getElementById('btnExportCsv');
-    if (btnExport) {
-      btnExport.addEventListener('click', exportToCsv);
-    }
-
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="assets/js/admin.js"></script>
 </body>
-
 </html>

@@ -38,7 +38,7 @@
         "level": 65
       },
       {
-        "name": "CorelDraw",
+        "name": "CorelDRAW",
         "level": 75
       },
       {
@@ -62,11 +62,11 @@
         "level": 65
       },
       {
-        "name": "After Effects",
+        "name": "Adobe After Effects",
         "level": 65
       },
       {
-        "name": "Capcut",
+        "name": "CapCut",
         "level": 100
       }
     ]
@@ -74,7 +74,7 @@
   {
     "id": "three-d-creative",
     "title_en": "3D & Creative",
-    "title_id": "3D & Creative",
+    "title_id": "3D & Kreatif",
     "icon": "bi-vector-pen",
     "items": [
       {

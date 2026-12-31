@@ -1,710 +1,825 @@
 [
   {
-    "id": "kartini-poster",
-    "title": "Hari Kartini National Poster Design",
-    "title_en": "Hari Kartini National Poster Design",
-    "title_id": "Hari Kartini National Poster Design",
-    "categories": [
-      "design"
-    ],
-    "desc_en": "Digital Infographic Design and Women Empowerment Visualization",
-    "desc_id": "Perancangan Infografis Digital dan Visualisasi Pemberdayaan Perempuan",
-    "detailed_desc_en": "This digital poster design project was specifically crafted for a social media design competition celebrating Hari Kartini (Kartini Day). The artwork aims to honor emancipation, empowerment, and the impactful contributions of Indonesian women across different eras and professional fields.\n\nDeveloped utilizing Canva, the creative process focused on digital collage techniques, typographic harmony, and complex layout management. By combining aesthetic visual elements with informative summaries of inspiring national figures, this poster is engineered to effectively deliver educational messages while remaining highly engaging for digital audiences.",
-    "detailed_desc_id": "Proyek desain poster digital ini dirancang khusus untuk mengikuti kompetisi desain media sosial dalam rangka memperingati Hari Kartini. Karya ini bertujuan untuk merayakan emansipasi, pemberdayaan, serta kontribusi nyata kaum perempuan Indonesia dari berbagai era dan bidang profesi.\n\nMenggunakan Canva sebagai platform eksekusi utama, proses kreatif berfokus pada teknik kolase digital (digital collage), harmonisasi tipografi, serta manajemen layout yang kompleks. Dengan memadukan elemen visual yang estetik dan potongan teks informatif mengenai tokoh-tokoh inspiratif nasional, poster ini dirancang agar mampu menyampaikan pesan edukatif secara efektif dan menarik bagi audiens media sosial.",
-    "thumbnail": "assets/img/portfolio/kartini.jpg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/kartini.jpg",
-    "project_url": "https://drive.google.com/file/d/1iwZ7N_txejUKFEzVhvO8mwq7n7GBjgNt/view?usp=drive_link",
-    "date": "2024-03-18T12:00",
-    "tools": [
-      "Canva"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "hu-tao-animation",
-    "title": "2D Character Animation: Short Hu Tao Project",
-    "title_en": "2D Character Animation: Short Hu Tao Project",
-    "title_id": "2D Character Animation: Short Hu Tao Project",
+    "id": "babakaran-sate",
+    "title_en": "Casual Gathering Aftermovie: Backyard BBQ Cinematic",
+    "title_id": "Aftermovie Kumpul Santai: Backyard BBQ Sinematik",
+    "desc_en": "Casual Video Editing Featuring Audio Beats-Sync Techniques and Creative Transitions",
+    "desc_id": "Penyuntingan Video Kasual dengan Teknik Audio Beats-Sync dan Transisi Kreatif",
+    "detailed_desc_en": "This video project is a casual aftermovie documenting a barbecue gathering with friends at a home backyard. The creative core of this piece focuses on exploring dynamic, high-energy visuals that align perfectly with modern social media content trends.\n\nUtilizing CapCut as the primary editing platform, the post-production workflow heavily emphasizes precise audio beats-syncing and the implementation of diverse, unique video transitions throughout the entire timeline. The creative direction was inspired by analyzing popular reference videos, which I then independently adapted and modified to craft a fresh, original editing style that effectively maximizes viewer engagement.",
+    "detailed_desc_id": "Proyek video ini merupakan sebuah aftermovie kasual yang mendokumentasikan momen kebersamaan dan aktivitas membakar sate bersama teman-teman di area rumah. Fokus utama dari proyek ini adalah mengeksplorasi estetika visual yang dinamis, seru, dan adaptif terhadap tren konten media sosial masa kini.\n\nMenggunakan CapCut sebagai alat penyuntingan utama, alur kerja pasca-produksi ditekankan pada ketepatan sinkronisasi antara potongan klip dengan ketukan musik (audio beats-sync), serta penerapan berbagai transisi video yang unik dan variatif dari awal hingga akhir acara. Proses kreatif proyek ini terinspirasi dari hasil analisis video referensi populer yang kemudian saya kembangkan dan modifikasi secara mandiri guna menciptakan gaya penyuntingan yang orisinal, segar, dan mampu mempertahankan ketertarikan audiens.",
     "categories": [
       "video"
     ],
-    "desc_en": "Implementation of Tradigital Animation Theory and Visual Asset Management",
-    "desc_id": "Implementasi Teori Animasi Tradigital dan Manajemen Aset Visual",
-    "detailed_desc_en": "This short 2D animation project was developed as part of an academic assignment at SMKN 11 Bandung, focusing on mastering keyframe animation techniques and character movement. The character Hu Tao from Genshin Impact was chosen as the main subject to explore expressive and dynamic motions.\n\nThroughout the development process, I independently reconstructed and redrew the visual assets using IbisPaint to ensure they were optimized for animation. The rigging and core animation workflow were fully executed in Adobe Animate, followed by a post-processing phase using CapCut to refine the final visual effects.",
-    "detailed_desc_id": "Proyek animasi 2D pendek ini dikembangkan sebagai bagian dari pemenuhan tugas akademik di SMKN 11 Bandung yang berfokus pada penguasaan teknik animasi keyframe dan tata gerak karakter. Karakter Hu Tao dari Genshin Impact dipilih sebagai subjek utama untuk mengeksplorasi ekspresi dan kedinamisan gerak.\n\nDalam proses pengembangannya, saya melakukan rekonstruksi visual (redraw) secara mandiri untuk menghasilkan aset gambar yang siap dianimasikan menggunakan IbisPaint. Proses rigging dan pengerjaan animasi utama (main animation) sepenuhnya dieksekusi melalui Adobe Animate, diikuti dengan tahap pasca-pemrosesan (post-processing) menggunakan CapCut untuk penyelarasan efek visual akhir.",
-    "thumbnail": "assets/img/portfolio/Short_Animation_Hu_Tao.jpg",
-    "media_type": "video",
-    "media_url": "assets/img/portfolio/Short_Animation_Hu_Tao.mp4",
-    "project_url": "https://www.instagram.com/p/Cp0AzT2Jz0w/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2023-03-15T12:00",
     "tools": [
-      "Adobe Animate",
-      "Capcut",
-      "IbisPaint"
+      "CapCut"
     ],
-    "slider_images": []
-  },
-  {
-    "id": "pocari-drawing",
-    "title": "Pocari Sweat: Bintang SMA 2022 Submission",
-    "title_en": "Pocari Sweat: Bintang SMA 2022 Submission",
-    "title_id": "Pocari Sweat: Bintang SMA 2022 Submission",
-    "categories": [
-      "design"
-    ],
-    "desc_en": "Digital Illustration Asset for National Creative Talent Competition",
-    "desc_id": "Aset Ilustrasi Digital untuk Kompetisi Bakat Kreatif Nasional",
-    "detailed_desc_en": "This digital illustration was specifically designed to represent my visual talent in the prestigious Bintang SMA 2022—a nationwide annual talent competition held by Pocari Sweat to showcase the creativity of high school students across Indonesia.\n\nDeveloped using IbisPaint, the project focuses on exploring digital drawing techniques and color compositions that capture the fresh, signature identity of Pocari Sweat. Through this submission, I challenged my capabilities on a national scale, expressing a deep passion for visual arts while independently honing my skills in digital asset management.",
-    "detailed_desc_id": "Karya ilustrasi digital ini dirancang khusus sebagai representasi bakat visual saya dalam ajang bergengsi Bintang SMA 2022—sebuah kompetisi unjuk bakat tingkat nasional tahunan yang diselenggarakan oleh Pocari Sweat untuk mewadahi kreativitas siswa SMA/SMK sederajat di seluruh Indonesia.\n\nMenggunakan IbisPaint sebagai media eksekusi, proyek ini berfokus pada eksplorasi teknik digital drawing dan komposisi warna yang menangkap identitas segar khas Pocari Sweat. Melalui proyek ini, saya menantang kemampuan diri untuk berkompetisi di skala nasional, mengekspresikan minat mendalam di bidang seni visual, sekaligus mengasah kemampuan manajemen aset ilustrasi digital secara mandiri.",
-    "thumbnail": "assets/img/portfolio/pocari.jpg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/pocari.jpg",
-    "project_url": "https://www.instagram.com/p/CjkmEwLJn8u/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2022-10-11T00:00",
-    "tools": [
-      "IbisPaint"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "zombies-3d-animation",
-    "title": "3D Cinematic Sequence: Zombie Outbreak",
-    "title_en": "3D Cinematic Sequence: Zombie Outbreak",
-    "title_id": "3D Cinematic Sequence: Zombie Outbreak",
-    "categories": [
-      "3ddesign",
-      "video"
-    ],
-    "desc_en": "Multi-Character Animation Development and Dramatic Mood Lighting Design",
-    "desc_id": "Pengembangan Animasi Karakter Multi-Objek dan Pengaturan Mood Lighting Dramatis",
-    "detailed_desc_en": "This short 3D animation project was developed to explore the creation of action-horror cinematic sequences. The core objective of this piece is to visualize the atmospheric panic of a zombie outbreak through dynamic and sequential character movements.\n\nThroughout the production pipeline, Mixamo was utilized for the characters' foundational motion systems, which were then seamlessly integrated and manually refined in Blender to ensure natural transitions. The main technical highlight of this project lies in engineering the grim environment design and implementing low-key, dramatic lighting techniques to emphasize stark shadow contrasts, effectively building tension and a suspenseful mood across the scene changes.",
-    "detailed_desc_id": "Proyek animasi 3D pendek ini dikembangkan untuk mengeksplorasi pembuatan sekuens sinematik bertema horor dan aksi (thriller sequence). Fokus utama proyek ini adalah memvisualisasikan atmosfer kepanikan saat serangan zombi terjadi melalui pergerakan karakter yang dinamis dan berkesinambungan.\n\nDalam proses produksinya, saya memanfaatkan Mixamo untuk sistem gerak dasar karakter zombi dan manusia, yang kemudian diintegrasikan dan disempurnakan secara manual di Blender agar transisi antar-gerakan terlihat natural. Tantangan teknis terbesar proyek ini terletak pada perancangan desain lingkungan (environment design) yang suram serta penerapan teknik pencahayaan dramatis (low-key & dramatic lighting) untuk mempertegas kontras bayangan, guna membangun eskalasi ketegangan dan mood mencekam di setiap pergantian scene.",
-    "thumbnail": "assets/img/portfolio/zombies.jpg",
-    "media_type": "drive_video",
-    "media_url": "https://drive.google.com/file/d/10RMkEq5tgudvmxpK5pqfI-aoGWl3jWGn/preview",
-    "project_url": "https://drive.google.com/file/d/10RMkEq5tgudvmxpK5pqfI-aoGWl3jWGn/preview",
-    "date": "2024-12-05T12:00",
-    "tools": [
-      "Blender",
-      "Mixamo",
-      "3D Animation",
-      "Cinematic Sequence",
-      "Dramatic Lighting",
-      "Character Motion"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "hima-if-banner",
-    "title": "HIMA IF Campus Gathering Banner Design",
-    "title_en": "HIMA IF Campus Gathering Banner Design",
-    "title_id": "HIMA IF Campus Gathering Banner Design",
-    "categories": [
-      "design"
-    ],
-    "desc_en": "Large-Scale Print Banner Design for Student Gathering Event",
-    "desc_id": "Perancangan Spanduk Cetak Skala Besar untuk Malam Keakraban Mahasiswa",
-    "detailed_desc_en": "This graphic design project involves the creation of the official printed banner used as the primary visual element for the Informatics Student Association (HIMA IF) Gathering Event in 2025. This large-scale print media was crafted to cultivate a strong event atmosphere while reinforcing the organization's communal identity.\n\nDeveloped utilizing Canva, the creative process focused on print layout management, integrating official institutional logos, and aligning the collective group photography of the association members. By combining dynamic typography with a textured background design, the banner was precisely engineered to ensure high text readability and aesthetic appeal when deployed as an on-site physical backdrop.",
-    "detailed_desc_id": "Proyek desain grafis ini merupakan perancangan spanduk (banner) resmi yang digunakan sebagai elemen visual utama pada acara Malam Keakraban Himpunan Mahasiswa Informatika (HIMA IF) periode 2025. Media cetak skala besar ini berfungsi untuk membangun atmosfer acara yang solid sekaligus memperkuat identitas komunal organisasi.\n\nMenggunakan Canva sebagai platform eksekusi utama, proses kreatif difokuskan pada manajemen layout cetak, pengintegrasian elemen logo resmi institusi, serta penyelarasan komposisi foto bersama anggota himpunan. Dengan mengombinasikan tipografi yang dinamis dan penataan latar belakang yang bertekstur, spanduk ini dirancang secara presisi untuk memastikan keterbacaan teks yang tinggi serta visual yang estetik saat diimplementasikan langsung di lokasi acara (on-site print media).",
-    "thumbnail": "assets/img/portfolio/hima2.jpeg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/hima2.jpeg",
-    "project_url": "https://drive.google.com/file/d/1ScmN7wXr198Q2asMvgUAqlLfdDrwoFbZ/view?usp=drive_link",
-    "date": "2024-11-18T12:00",
-    "tools": [
-      "Canva",
-      "Graphic Design",
-      "Print Media Design",
-      "Layout Management",
-      "Branding Identity"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "house-night-3d",
-    "title": "3D Night Scene: Low-Poly House Environment",
-    "title_en": "3D Night Scene: Low-Poly House Environment",
-    "title_id": "3D Night Scene: Low-Poly House Environment",
-    "categories": [
-      "3ddesign"
-    ],
-    "desc_en": "3D Modeling and 2D Digital Compositing Integration Using Blender & IbisPaint",
-    "desc_id": "Integrasi Pemodelan 3D dan Digital Compositing 2D Menggunakan Blender & IbisPaint",
-    "detailed_desc_en": "This personal project was developed as an independent exploration of low-poly environment modeling. The primary focus of this piece is to visualize a residential exterior mockup set under a calm, nocturnal atmosphere.\n\nThe production pipeline utilizes a creative mixed-media approach, seamlessly combining 3D and 2D workflows. All 3D assets—encompassing the house structure, stylized trees, and terrain layout—were fully modeled and lit in Blender. The pipeline then integrates a digital compositing phase in IbisPaint to craft a custom starry sky background and execute post-processing color grading, enhancing the overall visual harmony and atmospheric contrast of the night scene.",
-    "detailed_desc_id": "Proyek personal ini dikembangkan sebagai sarana eksplorasi mandiri dalam pemodelan lingkungan (environment modeling) bergaya low-poly. Fokus utama dari proyek ini adalah menciptakan visualisasi eksterior sebuah rumah tinggal yang nyaman di bawah atmosfer malam hari yang tenang.\n\nProses produksinya menerapkan pendekatan arsitektur campuran (mixed-media approach). Seluruh elemen arsitektur 3D—mencakup struktur bangunan rumah, tata vegetasi pohon, dan kontur tanah—dimodelkan serta diberi pencahayaan penuh di Blender. Tahap selanjutnya melibatkan teknik digital compositing menggunakan IbisPaint untuk merancang latar belakang langit berbintang secara kustom, sekaligus melakukan penyesuaian warna (color grading) pasca-render guna menghasilkan kontras visual malam hari yang estetik dan harmonis.",
-    "thumbnail": "assets/img/portfolio/house.png",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/house.png",
-    "project_url": "https://www.instagram.com/p/Cm-0Fxqrbfz/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2024-06-22T12:00",
-    "tools": [
-      "Blender",
-      "IbisPaint",
-      "3D Low-Poly",
-      "Environment Design",
-      "Digital Compositing"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "mybioskop-website",
-    "title": "MyBioskop: Front-End Movie Ticket Booking Platform",
-    "title_en": "MyBioskop: Front-End Movie Ticket Booking Platform",
-    "title_id": "MyBioskop: Front-End Movie Ticket Booking Platform",
-    "categories": [
-      "web"
-    ],
-    "desc_en": "Responsive Interface Design and Cinema Ticket Reservation Simulation",
-    "desc_id": "Perancangan Antarmuka Responsif dan Simulasi Alur Reservasi Tiket Bioskop",
-    "detailed_desc_en": "This web application project was developed as an early academic assignment to implement the core fundamentals of modern front-end web development. The project was executed within a 3-person team, where I served as the lead developer, driving the entire coding lifecycle and functionality from conception to completion.\n\n\"MyBioskop\" operates entirely on a front-end architecture leveraging HTML5, CSS3, and Vanilla JavaScript without any backend or database dependencies. The core programming logic heavily focuses on interactive DOM manipulation to deliver client-side features, including movie directory browsing, trailer video embeds, synopsis views, and dynamic seat-selection or ticket-booking simulations. The complete codebase is systematically managed and deployed via GitHub, showcasing a solid early foundation in clean, functional, and user-centric interface engineering.",
-    "detailed_desc_id": "Proyek aplikasi web ini dikembangkan sebagai bagian dari tugas akademik dasar untuk mengimplementasikan fundamental pengembangan front-end web modern. Proyek ini dieksekusi secara kolaboratif dalam tim beranggotakan 3 orang, di mana saya mengambil peran utama (lead developer) dalam merancang struktur kode dan logika fungsional sistem dari awal hingga selesai.\n\n\"MyBioskop\" dibangun sepenuhnya mengandalkan arsitektur front-end menggunakan HTML5, CSS3, dan JavaScript Vanilla tanpa ketergantungan database. Logika pemrograman difokuskan pada manipulasi DOM secara interaktif untuk menyajikan fitur penjelajahan jadwal film, pemutaran trailer, detail sinopsis, hingga simulasi pemilihan kursi (seat selection) dan kalkulasi harga tiket secara dinamis di sisi klien (client-side). Seluruh repositori proyek ini dikelola dan dipublikasikan secara publik melalui GitHub sebagai representasi kapabilitas awal saya dalam membangun antarmuka web yang fungsional dan intuitif.",
-    "thumbnail": "assets/img/portfolio/beranda.jpg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/beranda.jpg",
-    "project_url": "https://github.com/Muhirabazram/MyBioskop/tree/main",
-    "date": "2024-10-14T12:00",
-    "tools": [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Front-End Development",
-      "DOM Manipulation",
-      "GitHub"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "red-gaming-room",
-    "title": "3D Isometric Gaming Room: Red Neon Theme",
-    "title_en": "3D Isometric Gaming Room: Red Neon Theme",
-    "title_id": "3D Isometric Gaming Room: Red Neon Theme",
-    "categories": [
-      "3ddesign"
-    ],
-    "desc_en": "Futuristic Isometric Interior Design Utilizing Emissive Lighting Techniques",
-    "desc_id": "Desain Interior Isometrik Futuristik Menggunakan Teknik Emissive Lighting",
-    "detailed_desc_en": "This 3D modeling project was developed as part of an academic assignment at SMKN 11 Bandung, exploring thematic interior design. The project focuses on visualizing a modern gaming room with a low-poly style approach and a futuristic aesthetic.\n\nAll interior components—ranging from the workstation setup with curved monitors, an ergonomic gaming chair, a unique geometric wardrobe, to the wall decorations—were independently modeled from scratch in Blender. The core emphasis of this project lies in the application of red neon emissive lighting techniques to create dynamic shadow contrasts and build an immersive, cyberpunk-inspired atmosphere.",
-    "detailed_desc_id": "Proyek model 3D ini merupakan bagian dari tugas akademik di SMKN 11 Bandung yang mengeksplorasi pembuatan ruang interior tematik. Proyek ini berfokus pada visualisasi sebuah kamar gaming modern dengan pendekatan gaya low-poly dan estetika futuristik.\n\nSeluruh komponen interior—mulai dari stasiun kerja (gaming setup) dengan monitor melengkung, kursi ergonomis, lemari penyimpanan geometris, hingga dekorasi dinding—dimodelkan secara mandiri menggunakan Blender. Fokus utama pada proyek ini adalah penerapan teknik emissive lighting berwarna merah neon untuk menciptakan kontras bayangan yang dinamis serta membangun atmosfer ruangan yang imersif khas sub-kultur cyberpunk.",
-    "thumbnail": "assets/img/portfolio/red_gaming_room.jpg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/red_gaming_room.jpg",
-    "project_url": "https://www.instagram.com/p/CnA2M8aPt9n/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2022-11-29T12:00",
-    "tools": [
-      "Blender"
-    ],
-    "slider_images": [
-      "assets/img/portfolio/red_gaming_room.jpg",
-      "assets/img/portfolio/red_gaming_room2.jpg",
-      "assets/img/portfolio/red_gaming_room3.jpg",
-      "assets/img/portfolio/red_gaming_room4.jpg",
-      "assets/img/portfolio/red_gaming_room5.jpg",
-      "assets/img/portfolio/red_gaming_room6.jpg",
-      "assets/img/portfolio/red_gaming_room7.jpg"
-    ]
-  },
-  {
-    "id": "bem-stmik-bandung",
-    "title": "BEM STMIK Bandung Election Campaign Kit",
-    "title_en": "BEM STMIK Bandung Election Campaign Kit",
-    "title_id": "BEM STMIK Bandung Election Campaign Kit",
-    "categories": [
-      "design"
-    ],
-    "desc_en": "Visual Identity Design and Promotional Media for Campus Election 2025/2026",
-    "desc_id": "Perancangan Identitas Visual dan Media Promosi Pemilu Kampus 2025/2026",
-    "detailed_desc_en": "This project focuses on developing a comprehensive suite of official publication media and visual assets to support the Student Executive Board (BEM) presidential and vice-presidential election campaign at STMIK Bandung for the 2025/2026 period.\n\nDeveloped utilizing Canva, I designed a complete promotional ecosystem that includes informative posters, printed banners, and interactive campaign frames for social media use. The design approach emphasizes bold typography, high information readability, and a representative color palette to capture the spirit of campus democracy and professionalism, while effectively driving student engagement in the internal election.",
-    "detailed_desc_id": "Proyek ini berfokus pada penyusunan jajaran media publikasi dan aset visual resmi untuk mendukung rangkaian kampanye Pemilihan Ketua dan Wakil Ketua Badan Eksekutif Mahasiswa (BEM) STMIK Bandung periode 2025/2026.\n\nMenggunakan Canva sebagai platform eksekusi, saya merancang ekosistem media promosi yang komprehensif, mencakup poster informatif, spanduk cetak (banner), hingga bingkai foto kampanye (campaign frame/twibbon) untuk kebutuhan media sosial. Pendekatan desain ditekankan pada struktur tipografi yang tegas, keterbacaan informasi yang tinggi, serta pemilihan palet warna yang representatif guna mencerminkan semangat demokrasi, profesionalisme, sekaligus memicu partisipasi aktif mahasiswa dalam pemilu internal kampus.",
-    "thumbnail": "assets/img/portfolio/bem.jpeg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/bem.jpeg",
-    "project_url": "https://www.instagram.com/p/DGXcS7yyoLq/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2025-02-22T12:00",
-    "tools": [
-      "Canva"
-    ],
-    "slider_images": [
-      "assets/img/portfolio/bem.jpeg",
-      "assets/img/portfolio/bem1.jpeg",
-      "assets/img/portfolio/bem2.jpeg",
-      "assets/img/portfolio/bem3.jpeg",
-      "assets/img/portfolio/bem4.jpeg",
-      "assets/img/portfolio/bem5.jpeg"
-    ]
-  },
-  {
-    "id": "hu-tao-cosplay",
-    "title": "Photography, IbisPaint",
-    "categories": [
-      "photo"
-    ],
-    "desc_en": "Hu Tao Cosplayer - @syalvlf",
-    "desc_id": "Cosplayer Hu Tao - @syalvlf",
-    "detailed_desc_en": "Cosplay photography project featuring Hu Tao from Genshin Impact, modeled by @syalvlf. Post-processed and color graded in IbisPaint for magical highlights.",
-    "detailed_desc_id": "Proyek fotografi cosplay menampilkan karakter Hu Tao dari Genshin Impact, diperankan oleh @syalvlf. Diproses dan di-grading warna di IbisPaint untuk efek pencahayaan magis.",
-    "thumbnail": "assets/img/portfolio/HuTao.jpg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/HuTao.jpg",
-    "project_url": "",
-    "date": "12 September 2024",
-    "tools": [
-      "Photography",
-      "IbisPaint"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "isometric-room-3d",
-    "title": "3D Isometric Room Design",
-    "title_en": "3D Isometric Room Design",
-    "title_id": "3D Isometric Room Design",
-    "categories": [
-      "3ddesign"
-    ],
-    "desc_en": "Low-Poly Isometric Interior Modeling and Ambient Lighting Exploration",
-    "desc_id": "Pemodelan Interior Isometrik Low-Poly dan Eksplorasi Tata Cahaya",
-    "detailed_desc_en": "This 3D interior design project was developed as an academic assignment at SMKN 11 Bandung. Utilizing an orthographic/isometric perspective, this project focuses on independently creating a modular bedroom mockup from the initial modeling stage to the final render.\n\nAll furniture assets—including the bed, workstation, wardrobe, and decorative elements—were manually modeled from scratch in Blender using a clean low-poly approach. The main core of this project lies in experimenting with efficient interior layouts and implementing warm ambient lighting techniques to achieve a cozy, high-fidelity atmosphere.",
-    "detailed_desc_id": "Proyek desain interior 3D ini dikembangkan sebagai pemenuhan tugas akademik di SMKN 11 Bandung. Menggunakan sudut pandang ortografis/isometrik, proyek ini berfokus pada pembuatan replika kamar tidur modular secara mandiri dari tahap awal pemodelan hingga hasil akhir render.\n\nSeluruh aset furnitur—termasuk tempat tidur, meja kerja, lemari pakaian, hingga elemen dekoratif—dibuat secara manual menggunakan Blender dengan pendekatan low-poly modeling yang rapi. Fokus utama proyek ini terletak pada eksperimen tata letak interior yang efisien serta penerapan teknik warm ambient lighting untuk menciptakan atmosfer ruangan yang nyaman dan realistis.",
-    "thumbnail": "assets/img/portfolio/isometric_room.jpg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/isometric_room.jpg",
-    "project_url": "https://www.instagram.com/p/Cm5nAzFL_HN/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2022-10-16T12:00",
-    "tools": [
-      "Blender"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "violet-evergarden-cosplay",
-    "title": "Photography, IbisPaint",
-    "categories": [
-      "photo"
-    ],
-    "desc_en": "Violet Evergarden Cosplayer - @ssafirapl",
-    "desc_id": "Cosplayer Violet Evergarden - @ssafirapl",
-    "detailed_desc_en": "A scenic cosplay portrait of Violet Evergarden modeled by @ssafirapl. Enhanced lighting, wind effects, and detailed color balance using IbisPaint.",
-    "detailed_desc_id": "Potret cosplay dramatis dari Violet Evergarden yang diperankan oleh @ssafirapl. Peningkatan pencahayaan, efek angin, dan keseimbangan warna detail menggunakan IbisPaint.",
-    "thumbnail": "assets/img/portfolio/Violet.jpg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/Violet.jpg",
-    "project_url": "",
-    "date": "30 September 2024",
-    "tools": [
-      "Photography",
-      "IbisPaint"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "metaverse-smkn11",
-    "title": "Virtual Campus SMKN 11 Bandung: The Metaverse Project",
-    "title_en": "Virtual Campus SMKN 11 Bandung: The Metaverse Project",
-    "title_id": "Virtual Campus SMKN 11 Bandung: The Metaverse Project",
-    "categories": [
-      "3ddesign",
-      "video"
-    ],
-    "desc_en": "3D-Based Interactive Simulation & Academic Environment Visualization",
-    "desc_id": "Simulasi Interaktif & Visualisasi Lingkungan Akademik Berbasis 3D",
-    "detailed_desc_en": "A large-scale collaborative project developed in partnership with the SMKN 11 Bandung Metaverse Team. This project aims to reconstruct and visualize the entire institutional area—including the main buildings, learning facilities, and classrooms—into an immersive and futuristic 3D virtual environment.\n\nUtilizing Blender as the core engine for object modeling and environment layout, this project successfully delivers a detailed digital representation of the campus assets. Through this initiative, the team and I explored the potential of implementing metaverse technology in education as an interactive virtual tour medium.",
-    "detailed_desc_id": "Proyek kolaboratif berskala besar yang dikembangkan bersama Tim Metaverse SMKN 11 Bandung. Proyek ini bertujuan untuk merekonstruksi dan memvisualisasikan seluruh area institusi—mencakup gedung utama, fasilitas belajar, hingga ruang kelas—ke dalam lingkungan virtual 3D yang imersif dan futuristik.\n\nMenggunakan Blender sebagai core engine untuk pemodelan objek dan penataan lingkungan, proyek ini berhasil menghadirkan representasi digital aset kampus secara detail. Melalui proyek ini, saya bersama tim mengeksplorasi potensi implementasi teknologi metaverse dalam dunia pendidikan sebagai media tur virtual interaktif.",
-    "thumbnail": "assets/img/portfolio/metaverse.jpg",
-    "media_type": "youtube",
-    "media_url": "https://www.youtube.com/embed/b8pfBO7tDIo?si=zd8PkkrleHqnLNML",
-    "project_url": "https://youtu.be/b8pfBO7tDIo?si=trW_Fy8iFHsGBXp_",
-    "date": "2023-10-10T12:00",
-    "tools": [
-      "Blender"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "makima-cosplay",
-    "title": "Makima Cosplay: Conceptual Poster Design",
-    "title_en": "Makima Cosplay: Conceptual Poster Design",
-    "title_id": "Makima Cosplay: Conceptual Poster Design",
-    "categories": [
-      "photo"
-    ],
-    "desc_en": "Integration of On-Site Event Photography and Cinematic Digital Graphic Artwork",
-    "desc_id": "Integrasi Event Photography dan Digital Graphic Artwork Bertema Sinematik",
-    "detailed_desc_en": "This creative project seamlessly integrates on-site event photography with post-production digital graphic design. Captured live at a Japanese pop culture event, the project focuses on visualising the character Makima from Chainsaw Man into a high-impact, dramatic conceptual poster.\n\nUtilizing a mirrorless camera to capture the primary photographic asset, the production pipeline advanced into a digital compositing and manipulation phase using IbisPaint. The creative workflow heavily emphasized implementing a low-key, dark red cinematic color grading, constructing a customized grunge-themed background layout, and structuring stylized typography akin to official promotional prints. This project strongly demonstrates my capability to transform raw event photography into a polished, thematic, and high-fidelity visual asset.",
-    "detailed_desc_id": "Proyek kreatif ini memadukan disiplin ilmu fotografi lapangan (event photography) dengan seni desain grafis pasca-produksi (post-processing artwork). Diambil langsung pada sebuah acara pop kultur Jepang, proyek ini berfokus pada visualisasi karakter Makima dari Chainsaw Man ke dalam sebuah poster konseptual yang dramatis.\n\nMenggunakan kamera mirrorless untuk menangkap aset foto utama, proses pasca-produksi kemudian dieksekusi menggunakan IbisPaint untuk melakukan manipulasi gambar secara menyeluruh. Proses kreatif difokuskan pada penerapan teknik cinematic color grading bernuansa merah tua dan hitam, pembuatan latar belakang grafis bertema grunge, serta penyusunan tipografi bergaya poster promosi resmi. Proyek ini membuktikan kapabilitas saya dalam mengolah dokumentasi mentah menjadi sebuah produk desain visual yang matang, tematik, dan memiliki nilai estetika tinggi.",
-    "thumbnail": "assets/img/portfolio/makima.png",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/makima.png",
-    "project_url": "https://www.instagram.com/p/C2Uv5Z9JFKX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2024-01-20T12:00",
-    "tools": [
-      "Photography",
-      "IbisPaint",
-      "Digital Manipulation",
-      "Conceptual Poster",
-      "Event Photography",
-      "Color Grading"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "burger-ad-3d",
-    "title": "3D Animated Commercial: Food Product Showcase",
-    "title_en": "3D Animated Commercial: Food Product Showcase",
-    "title_id": "3D Animated Commercial: Food Product Showcase",
-    "categories": [
-      "3ddesign",
-      "video"
-    ],
-    "desc_en": "3D Narrative Animation Development and Character Integration Using Blender & Mixamo",
-    "desc_id": "Pengembangan Animasi Naratif 3D dan Integrasi Karakter Menggunakan Blender & Mixamo",
-    "detailed_desc_en": "This 3D animated commercial project was developed as part of a high school academic assignment to explore digital visual storytelling techniques. The project focuses on creating an interactive and engaging food product commercial through a structured narrative approach.\n\nThroughout the production pipeline, Blender was utilized to design the office environment, model custom prop assets, and manage the cinematography layout including lighting and camera angles. To optimize the animation workflow, I integrated character rigging with Mixamo motion assets, which were then manually refined to ensure natural character interaction while opening the briefcase and consuming the object. The project concludes with a \"breaking the fourth wall\" technique (character interacting with the camera) and a custom motion graphic frame at the end to showcase the product details systematically.",
-    "detailed_desc_id": "Proyek video komersial berbasis animasi 3D ini dikembangkan sebagai bagian dari tugas akademik di SMK untuk mengeksplorasi teknik penceritaan visual digital. Proyek ini berfokus pada pembuatan video promosi produk makanan (food commercial) dengan pendekatan naratif yang interaktif dan menarik.\n\nDalam proses produksinya, saya menggunakan Blender untuk merancang desain lingkungan kantor (environment design), pemodelan aset objek properti, serta pengaturan pencahayaan dan kamera (cinematography layout). Untuk efisiensi tata gerak, saya mengintegrasikan sistem rigging karakter dengan aset animasi dari Mixamo, yang kemudian disempurnakan secara manual agar interaksi karakter saat membuka koper dan memakan objek terlihat natural. Proyek ini diakhiri dengan implementasi teknik breaking the fourth wall (karakter berinteraksi dengan kamera) serta penambahan motion graphic frame di akhir video untuk menampilkan informasi produk secara informatif.",
-    "thumbnail": "assets/img/portfolio/burger.jpg",
-    "media_type": "drive_video",
-    "media_url": "https://drive.google.com/file/d/101TJ2JcZYB8jWMSI43qyPQa8FxLfsVgG/preview",
-    "project_url": "https://drive.google.com/file/d/101TJ2JcZYB8jWMSI43qyPQa8FxLfsVgG/view?usp=drive_link",
-    "date": "2024-12-18T12:00",
-    "tools": [
-      "Blender",
-      "Mixamo",
-      "3D Animation",
-      "Character Integration",
-      "Environment Design"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "ichika-cosplay",
-    "title": "Photography, IbisPaint",
-    "categories": [
-      "photo"
-    ],
-    "desc_en": "Ichika Cosplayer - @chaarell_",
-    "desc_id": "Cosplayer Ichika - @chaarell_",
-    "detailed_desc_en": "A bright, beautiful outdoor cosplay shoot of Ichika from The Quintessential Quintuplets. Post-processing done in IbisPaint for natural skin tones and vibrant atmosphere.",
-    "detailed_desc_id": "Pemotretan cosplay luar ruangan yang cerah dan indah dari Ichika (The Quintessential Quintuplets). Pasca-pemrosesan dilakukan di IbisPaint untuk warna kulit alami dan atmosfer cerah.",
-    "thumbnail": "assets/img/portfolio/Ichika+WM.png",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/Ichika+WM.png",
-    "project_url": "",
-    "date": "05 Agustus 2024",
-    "tools": [
-      "Photography",
-      "IbisPaint"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "mental-health-poster",
-    "title": "Workplace Mental Health Awareness Poster",
-    "title_en": "Workplace Mental Health Awareness Poster",
-    "title_id": "Workplace Mental Health Awareness Poster",
-    "categories": [
-      "design"
-    ],
-    "desc_en": "Collaborative Graphic Design and Corporate Mental Health Campaign Production",
-    "desc_id": "Kolaborasi Desain Grafis Tim dan Perancangan Kampanye Kesehatan Mental Korporat",
-    "detailed_desc_en": "This educational poster design project was crafted collaboratively within a 4-person team for a vocational high school social media design competition. From the various thematic options provided, our team strategically selected \"Maintaining Mental Health in the Workplace\" due to its high relevance in the modern professional landscape.\n\nThroughout this project, the team and I actively engaged in conceptual brainstorming to translate the abstract concept of well-being into communicative and persuasive visual elements. The design execution focused heavily on layout balance, empathetic supporting illustrations, and precise typographic alignment to deliver corporate mental health awareness messages effectively to digital audiences. This project strongly highlights my capability to operate productively within a creative team and successfully synthesize shared ideas into a unified artwork.",
-    "detailed_desc_id": "Proyek desain poster edukasi ini dirancang secara kolaboratif dalam sebuah tim beranggotakan 4 orang untuk mengikuti kompetisi desain media sosial tingkat SMK. Dari berbagai opsi tema yang disediakan penyelenggara, tim kami secara strategis memilih tema \"Menjaga Kesehatan Mental di Tempat Kerja\" karena relevansinya yang tinggi dengan dunia profesional modern.\n\nDalam proyek ini, saya bersama tim aktif melakukan brainstorming untuk menerjemahkan konsep abstrak mengenai well-being menjadi elemen visual yang komunikatif dan persuasif. Proses eksekusi ditekankan pada keseimbangan tata letak (layouting), ilustrasi pendukung yang empatik, serta penyelarasan tipografi agar pesan edukasi mengenai kesadaran kesehatan mental korporat dapat tersampaikan secara instan dan menarik kepada audiens digital. Proyek ini menjadi pembuktian kapabilitas saya dalam bekerja di dalam tim kreatif dan menyelaraskan ide konseptual bersama.",
-    "thumbnail": "assets/img/portfolio/poster_kesehatan_mental.jpeg",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/poster_kesehatan_mental.jpeg",
-    "project_url": "https://www.instagram.com/p/C7DwhRUpNAT/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2024-05-17T12:00",
-    "tools": [
-      "Canva",
-      "Graphic Design",
-      "Collaborative Project",
-      "Team Brainstorming",
-      "Workplace Well-being"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "itsuki-cosplay",
-    "title": "Photography, IbisPaint",
-    "categories": [
-      "photo"
-    ],
-    "desc_en": "Itsuki Cosplayer - @viandayoooo",
-    "desc_id": "Cosplayer Itsuki - @viandayoooo",
-    "detailed_desc_en": "Portrayal of Itsuki Nakano from The Quintessential Quintuplets by cosplayer @viandayoooo. Processed with warm studio-lighting grades in IbisPaint.",
-    "detailed_desc_id": "Penggambaran Itsuki Nakano dari The Quintessential Quintuplets oleh cosplayer @viandayoooo. Diproses dengan grading pencahayaan studio hangat di IbisPaint.",
-    "thumbnail": "assets/img/portfolio/Itsuki.png",
-    "media_type": "image",
-    "media_url": "assets/img/portfolio/Itsuki.png",
-    "project_url": "",
-    "date": "14 Oktober 2024",
-    "tools": [
-      "Photography",
-      "IbisPaint"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "baktikes-polda-jabar",
-    "title": "Baktikes Dokkes & RS Bhayangkara Polda Jabar 2025",
-    "title_en": "Baktikes Dokkes & RS Bhayangkara Polda Jabar 2025",
-    "title_id": "Baktikes Dokkes & RS Bhayangkara Polda Jabar 2025",
-    "categories": [
-      "video"
-    ],
-    "desc_en": "Official Documentary Video Editing and Institutional Event Reporting",
-    "desc_id": "Penyuntingan Video Dokumentasi Resmi dan Laporan Visual Kegiatan Sosial",
-    "detailed_desc_en": "This project involves the post-production process for the official documentary report video of the Health Mission (Baktikes), organized by Dokkes and RS Bhayangkara Polda Jawa Barat in 2025. The video serves as an accountable visual report as well as a public relations media showcasing the institution's social contributions.\n\nDeveloped utilizing CapCut, the creative editing workflow focused on chronological storytelling, dynamic pacing, audio balancing, and informative text overlays. Through a clean and professional editing approach, this project successfully transformed a series of medical and social events into a polished, engaging, and highly informative institutional video package.",
-    "detailed_desc_id": "Proyek ini melibatkan proses pasca-produksi untuk video laporan dokumentasi resmi kegiatan Bakti Kesehatan (Baktikes) yang diselenggarakan oleh Dokkes dan RS Bhayangkara Polda Jawa Barat pada tahun 2025. Video ini berfungsi sebagai media pelaporan visual yang akuntabel sekaligus publikasi humanis instansi kepada masyarakat.\n\nMenggunakan CapCut sebagai platform penyuntingan utama, proses kreatif difokuskan pada penyusunan alur kronologis kegiatan (storytelling timeline), pemotongan klip yang dinamis, penataan audio (sound engineering), serta penyelarasan teks informasi (overlay text). Melalui pendekatan editing yang rapi dan profesional, proyek ini berhasil mengemas rangkaian kegiatan medis dan sosial tersebut menjadi sebuah sajian visual yang informatif, khidmat, dan mudah dipahami.",
-    "thumbnail": "assets/img/portfolio/baktikes.jpg",
-    "media_type": "drive_video",
-    "media_url": "https://drive.google.com/file/d/1so9v2n6jPgDquLAgxULtYBNyQVQORnhs/preview",
-    "project_url": "https://drive.google.com/file/d/1so9v2n6jPgDquLAgxULtYBNyQVQORnhs/preview",
-    "date": "2025-01-24T12:00",
-    "tools": [
-      "Capcut"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "donor-darah",
-    "title": "BEM STMIK Bandung Blood Donation Aftermovie",
-    "title_en": "BEM STMIK Bandung Blood Donation Aftermovie",
-    "title_id": "BEM STMIK Bandung Blood Donation Aftermovie",
-    "categories": [
-      "video"
-    ],
-    "desc_en": "Interview-Driven Interactive Event Documentary Video Editing",
-    "desc_id": "Penyuntingan Video Dokumentasi Interaktif Berbasis Wawancara Lapangan",
-    "detailed_desc_en": "This project involves the post-production work for the official aftermovie of the Blood Donation social event organized by the Student Executive Board (BEM) at STMIK Bandung. The video was crafted to serve as an informative visual report and engaging digital content for the campus social media platform.\n\nServing as the video editor using CapCut, I was responsible for processing live on-site footage and seamlessly integrating interactive interview segments featuring students, committee members, and faculty members. The core emphasis of this post-production workflow lay in audio balancing, dynamic clip pacing to maintain an engaging atmosphere, and precise subtitle overlay management. This project highlights my capability in managing after-event video production, where storytelling flow and clear message delivery are highly essential.",
-    "detailed_desc_id": "Proyek ini merupakan pembuatan video dokumentasi resmi (aftermovie) untuk kegiatan sosial Donor Darah yang diselenggarakan oleh Badan Eksekutif Mahasiswa (BEM) STMIK Bandung. Video ini dirancang sebagai laporan visual yang informatif sekaligus media publikasi kegiatan sosial kampus di platform digital.\n\nBertindak sebagai editor video menggunakan CapCut, saya bertanggung jawab mengolah cuplikan langsung di lokasi (on-site footage) serta mengintegrasikan segmen wawancara interaktif bersama para mahasiswa, panitia, hingga jajaran dosen. Fokus utama dalam proses pasca-produksi ini adalah menyelaraskan audio hasil wawancara, pemotongan klip yang dinamis agar suasana acara tetap terasa hidup, serta penambahan teks penjelas (subtitle/overlay text). Proyek ini membuktikan kapabilitas saya dalam manajemen konten video pasca-acara (after-event content) yang menuntut ketelitian alur cerita dan kualitas penyampaian pesan yang jelas.",
-    "thumbnail": "assets/img/portfolio/donordarah.png",
-    "media_type": "youtube",
-    "media_url": "https://www.instagram.com/reel/DYJKCqrST8U/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "project_url": "https://www.instagram.com/reel/DYJKCqrST8U/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2026-05-07T12:00",
-    "tools": [
-      "CapCut",
+    "tags": [
       "Video Editing",
-      "Event Aftermovie",
-      "Interview-Driven",
-      "Content Production"
+      "Aftermovie",
+      "Beats-Sync",
+      "Creative Transitions",
+      "Cinematic"
     ],
-    "slider_images": []
+    "date": "2026-06-06",
+    "featured": true,
+    "thumbnail": "assets/img/portfolio/babakaran-sate-thumb.webp",
+    "media_type": "drive",
+    "media_url": "https://drive.google.com/file/d/1_8YYp42L6TafsSOyicpycQH1EcgoE7uk/view?usp=drive_link",
+    "gallery": [],
+    "project_url": "https://drive.google.com/file/d/1_8YYp42L6TafsSOyicpycQH1EcgoE7uk/view?usp=drive_link"
   },
   {
     "id": "jobportal",
-    "title": "JobPortal: Full-Stack Job Seeker Web Application",
     "title_en": "JobPortal: Full-Stack Job Seeker Web Application",
-    "title_id": "JobPortal: Full-Stack Job Seeker Web Application",
-    "categories": [
-      "web"
-    ],
+    "title_id": "JobPortal: Aplikasi Web Full-Stack Pencari Kerja",
     "desc_en": "API-Driven Backend Architecture Development and Distributed System Integration",
     "desc_id": "Pengembangan Arsitektur Backend Berbasis API dan Integrasi Sistem Terdistribusi",
     "detailed_desc_en": "This web-based application project was developed as part of an advanced academic assignment aimed at delivering a functional and dynamic job-seeking platform. The project was executed collaboratively within a two-person team with well-structured role distributions.\n\nMy primary focus in this initiative was to engineer and architect the complete backend system, including database modeling, efficient API routing, and secure authentication workflows using the Laravel framework. Beyond backend development, I actively contributed to the system integration phase, optimizing and refining the frontend structure to seamlessly connect with the established business logic. The entire ecosystem—encompassing the database, backend, and frontend—has been successfully deployed for public access and is systematically managed via a GitHub repository.",
     "detailed_desc_id": "Proyek aplikasi berbasis web ini dikembangkan sebagai pemenuhan tugas akademik tingkat lanjut untuk menghadirkan platform pencarian kerja (job seeker) yang fungsional dan dinamis. Proyek ini dieksekusi secara kolaboratif dalam tim yang terdiri dari dua orang dengan pembagian peran yang terstruktur.\n\nFokus utama saya dalam proyek ini adalah merancang dan membangun arsitektur backend secara menyeluruh, mencakup pemodelan database, pembuatan API routes yang efisien, dan penerapan sistem autentikasi menggunakan framework Laravel. Selain fokus pada backend, saya juga berkontribusi aktif dalam tahap integrasi sistem, melakukan optimasi serta perapihan pada sisi frontend agar selaras dengan logika bisnis yang telah dibangun. Seluruh sistem—baik database, backend, maupun frontend—telah berhasil dideploy secara publik dan dikelola secara terstruktur melalui repositori GitHub.",
-    "thumbnail": "assets/img/portfolio/jobportal.png",
-    "media_type": "image",
-    "media_url": "https://github.com/Muhirabazram/jobportal-backend",
-    "project_url": "https://github.com/Muhirabazram/jobportal-backend",
-    "date": "2026-05-14T12:00",
+    "categories": [
+      "web"
+    ],
     "tools": [
       "Laravel",
       "PHP",
       "PostgreSQL",
       "REST API",
       "Git",
-      "GitHub",
-      "Frontend Integration"
+      "GitHub"
     ],
-    "slider_images": [
-      "assets/img/portfolio/Beranda.png",
-      "assets/img/portfolio/CariKerja.png",
-      "assets/img/portfolio/DaftarHRD.png",
-      "assets/img/portfolio/DaftarPencari.png",
-      "assets/img/portfolio/dasboardhrd.png",
-      "assets/img/portfolio/dashboardpencari.png"
-    ]
+    "tags": [
+      "Full-Stack",
+      "Web Application",
+      "Backend",
+      "Job Portal"
+    ],
+    "date": "2026-05-14",
+    "featured": true,
+    "thumbnail": "assets/img/portfolio/jobportal-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/jobportal-large.webp",
+    "gallery": [
+      "assets/img/portfolio/jobportal-gallery-01.webp",
+      "assets/img/portfolio/jobportal-gallery-02.webp",
+      "assets/img/portfolio/jobportal-gallery-03.webp",
+      "assets/img/portfolio/jobportal-gallery-04.webp",
+      "assets/img/portfolio/jobportal-gallery-05.webp",
+      "assets/img/portfolio/jobportal-gallery-06.webp"
+    ],
+    "project_url": "https://github.com/Muhirabazram/jobportal-backend"
+  },
+  {
+    "id": "donor-darah",
+    "title_en": "BEM STMIK Bandung Blood Donation Aftermovie",
+    "title_id": "Aftermovie Donor Darah BEM STMIK Bandung",
+    "desc_en": "Interview-Driven Interactive Event Documentary Video Editing",
+    "desc_id": "Penyuntingan Video Dokumentasi Interaktif Berbasis Wawancara Lapangan",
+    "detailed_desc_en": "This project involves the post-production work for the official aftermovie of the Blood Donation social event organized by the Student Executive Board (BEM) at STMIK Bandung. The video was crafted to serve as an informative visual report and engaging digital content for the campus social media platform.\n\nServing as the video editor using CapCut, I was responsible for processing live on-site footage and seamlessly integrating interactive interview segments featuring students, committee members, and faculty members. The core emphasis of this post-production workflow lay in audio balancing, dynamic clip pacing to maintain an engaging atmosphere, and precise subtitle overlay management. This project highlights my capability in managing after-event video production, where storytelling flow and clear message delivery are highly essential.",
+    "detailed_desc_id": "Proyek ini merupakan pembuatan video dokumentasi resmi (aftermovie) untuk kegiatan sosial Donor Darah yang diselenggarakan oleh Badan Eksekutif Mahasiswa (BEM) STMIK Bandung. Video ini dirancang sebagai laporan visual yang informatif sekaligus media publikasi kegiatan sosial kampus di platform digital.\n\nBertindak sebagai editor video menggunakan CapCut, saya bertanggung jawab mengolah cuplikan langsung di lokasi (on-site footage) serta mengintegrasikan segmen wawancara interaktif bersama para mahasiswa, panitia, hingga jajaran dosen. Fokus utama dalam proses pasca-produksi ini adalah menyelaraskan audio hasil wawancara, pemotongan klip yang dinamis agar suasana acara tetap terasa hidup, serta penambahan teks penjelas (subtitle/overlay text). Proyek ini membuktikan kapabilitas saya dalam manajemen konten video pasca-acara (after-event content) yang menuntut ketelitian alur cerita dan kualitas penyampaian pesan yang jelas.",
+    "categories": [
+      "video"
+    ],
+    "tools": [
+      "CapCut"
+    ],
+    "tags": [
+      "Video Editing",
+      "Aftermovie",
+      "Interview",
+      "Event"
+    ],
+    "date": "2026-05-07",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/donor-darah-thumb.webp",
+    "media_type": "instagram",
+    "media_url": "https://www.instagram.com/reel/DYJKCqrST8U/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/reel/DYJKCqrST8U/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
   },
   {
     "id": "donor-darah-2",
-    "title": "BEM STMIK Bandung Blood Donation: Public Impressions",
-    "title_en": "BEM STMIK Bandung Blood Donation: Public Impressions",
-    "title_id": "BEM STMIK Bandung Blood Donation: Public Impressions",
-    "categories": [
-      "video"
-    ],
+    "title_en": "Blood Donation Public Impressions: Part 1",
+    "title_id": "Kesan Publik Donor Darah: Bagian 1",
     "desc_en": "Interview-Driven Vox Pop and Participant Perspective Video Editing",
     "desc_id": "Penyuntingan Video Fitur Wawancara dan Eksplorasi Perspektif Peserta",
     "detailed_desc_en": "This video project is a specialized feature from the BEM STMIK Bandung Blood Donation documentation, formatted as a Vox Pop and interview-driven content. Unlike the main event aftermovie, this piece focuses entirely on capturing the genuine perspectives, emotions, and live feedback of the participants—ranging from students and faculty to the general public.\n\nServing as the video editor using CapCut, my primary focus in the post-production phase was weaving an emotional narrative that highlights the donors' psychological journey, contrasting their feelings before and after donating. The editing workflow emphasized tight audio multi-cutting, empathetic pacing, and dynamic caption layout design to deliver a heartwarming and persuasive social awareness video tailored specifically for the BEM STMIK Bandung Instagram audience.",
     "detailed_desc_id": "Proyek video ini merupakan bagian khusus dari rangkaian dokumentasi Donor Darah BEM STMIK Bandung yang dikemas dalam format Vox Pop dan konten berbasis wawancara. Berbeda dengan dokumentasi utama, konten ini berfokus sepenuhnya pada penangkapan perspektif, emosi, dan tanggapan langsung dari berbagai elemen peserta—mulai dari mahasiswa, dosen, hingga masyarakat umum.\n\nSebagai editor video menggunakan CapCut, fokus utama saya dalam proses pasca-produksi adalah membangun narasi emosional (emotional storytelling) yang membandingkan impresi peserta sebelum dan sesudah mendonorkan darah. Alur kerja penyuntingan menitikberatkan pada pemotongan audio yang padat (tight audio cutting), pengaturan tempo (pacing) yang humanis, serta penerapan tipografi teks dinamis (dynamic captions) untuk menghasilkan video promosi sosial yang hangat, persuasif, dan adaptif dengan algoritma media sosial Instagram BEM.",
-    "thumbnail": "assets/img/portfolio/donordarah2.png",
-    "media_type": "youtube",
-    "media_url": "https://www.instagram.com/reel/DYJG70Hpbo8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "project_url": "https://www.instagram.com/reel/DYJG70Hpbo8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2026-05-07T12:00",
+    "categories": [
+      "video"
+    ],
     "tools": [
-      "CapCut",
+      "CapCut"
+    ],
+    "tags": [
       "Video Editing",
       "Vox Pop",
       "Storytelling",
-      "Social Media Content"
+      "Social Media"
     ],
-    "slider_images": []
+    "date": "2026-05-07",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/donor-darah-2-thumb.webp",
+    "media_type": "instagram",
+    "media_url": "https://www.instagram.com/reel/DYJG70Hpbo8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/reel/DYJG70Hpbo8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
   },
   {
     "id": "donor-darah-3",
-    "title": "BEM STMIK Bandung Blood Donation: Public Impressions",
-    "title_en": "BEM STMIK Bandung Blood Donation: Public Impressions",
-    "title_id": "BEM STMIK Bandung Blood Donation: Public Impressions",
-    "categories": [
-      "video"
-    ],
+    "title_en": "Blood Donation Public Impressions: Part 2",
+    "title_id": "Kesan Publik Donor Darah: Bagian 2",
     "desc_en": "Interview-Driven Vox Pop and Participant Perspective Video Editing",
     "desc_id": "Penyuntingan Video Fitur Wawancara dan Eksplorasi Perspektif Peserta",
     "detailed_desc_en": "This video project is a specialized feature from the BEM STMIK Bandung Blood Donation documentation, formatted as a Vox Pop and interview-driven content. Unlike the main event aftermovie, this piece focuses entirely on capturing the genuine perspectives, emotions, and live feedback of the participants—ranging from students and faculty to the general public.\n\nServing as the video editor using CapCut, my primary focus in the post-production phase was weaving an emotional narrative that highlights the donors' psychological journey, contrasting their feelings before and after donating. The editing workflow emphasized tight audio multi-cutting, empathetic pacing, and dynamic caption layout design to deliver a heartwarming and persuasive social awareness video tailored specifically for the BEM STMIK Bandung Instagram audience.",
     "detailed_desc_id": "Proyek video ini merupakan bagian khusus dari rangkaian dokumentasi Donor Darah BEM STMIK Bandung yang dikemas dalam format Vox Pop dan konten berbasis wawancara. Berbeda dengan dokumentasi utama, konten ini berfokus sepenuhnya pada penangkapan perspektif, emosi, dan tanggapan langsung dari berbagai elemen peserta—mulai dari mahasiswa, dosen, hingga masyarakat umum.\n\nSebagai editor video menggunakan CapCut, fokus utama saya dalam proses pasca-produksi adalah membangun narasi emosional (emotional storytelling) yang membandingkan impresi peserta sebelum dan sesudah mendonorkan darah. Alur kerja penyuntingan menitikberatkan pada pemotongan audio yang padat (tight audio cutting), pengaturan tempo (pacing) yang humanis, serta penerapan tipografi teks dinamis (dynamic captions) untuk menghasilkan video promosi sosial yang hangat, persuasif, dan adaptif dengan algoritma media sosial Instagram BEM.",
-    "thumbnail": "assets/img/portfolio/donordarah3.png",
-    "media_type": "youtube",
-    "media_url": "https://www.instagram.com/reel/DYJG4bVpoX_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "project_url": "https://www.instagram.com/reel/DYJG4bVpoX_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2026-05-07T12:00",
-    "tools": [
-      "CapCut",
-      "Video Editing",
-      "Vox Pop",
-      "Storytelling",
-      "Social Media Content"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "donor-darah-4",
-    "title": "BEM STMIK Bandung Blood Donation: Student Testimonials",
-    "title_en": "BEM STMIK Bandung Blood Donation: Student Testimonials",
-    "title_id": "BEM STMIK Bandung Blood Donation: Student Testimonials",
     "categories": [
       "video"
     ],
+    "tools": [
+      "CapCut"
+    ],
+    "tags": [
+      "Video Editing",
+      "Vox Pop",
+      "Storytelling",
+      "Social Media"
+    ],
+    "date": "2026-05-07",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/donor-darah-3-thumb.webp",
+    "media_type": "instagram",
+    "media_url": "https://www.instagram.com/reel/DYJG4bVpoX_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/reel/DYJG4bVpoX_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "donor-darah-4",
+    "title_en": "Blood Donation: Student Testimonials",
+    "title_id": "Donor Darah: Testimoni Mahasiswa",
     "desc_en": "Creative Comparative Video Editing on Participant Perspectives and Real Testimonials",
     "desc_id": "Penyuntingan Video Kreatif Berbasis Komparasi Perspektif dan Testimoni Nyata",
     "detailed_desc_en": "This social media video project was specifically crafted in a comparative Vox Pop format to capture the dual perspectives of committee members and students during the BEM STMIK Bandung Blood Donation event. The creative core focuses on juxtaposing testimonials between first-time donors and those who have successfully completed the process.\n\nMy role as the video editor using CapCut involved managing fast-paced multi-cutting to construct a dynamic emotional contrast—ranging from pre-donation anxiety to post-donation relief. Beyond narrative pacing, I optimized visual communication elements by implementing bold, dynamic on-screen captions to ensure the core message remains instantly engaging and interactive for the Instagram audience.",
     "detailed_desc_id": "Proyek video media sosial ini dirancang khusus dalam format komparasi Vox Pop untuk menangkap dualisme perspektif dari panitia dan mahasiswa dalam agenda Donor Darah BEM STMIK Bandung. Fokus kreatif konten ini berpusat pada penjajaran testimoni antara kelompok peserta yang baru pertama kali mendonorkan darah dengan mereka yang telah menyelesaikan proses donor.\n\nPeran saya sebagai video editor menggunakan CapCut melibatkan manajemen potongan klip yang padat (fast-paced multi-cutting) untuk membangun kontras emosi yang dinamis—mulai dari rasa tegang hingga ekspresi lega dari para peserta. Selain penataan alur narasi, saya juga mengoptimalkan elemen komunikasi visual melalui penempatan teks penjelas (bold dynamic captions) di tengah layar guna memastikan pesan utama tetap tersampaikan secara instan dan interaktif bagi audiens Instagram.",
-    "thumbnail": "assets/img/portfolio/donordarah4.png",
-    "media_type": "youtube",
-    "media_url": "https://www.instagram.com/reel/DYJGz3qpqVV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "project_url": "https://www.instagram.com/reel/DYJGz3qpqVV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2026-05-07T12:00",
-    "tools": [
-      "CapCut",
-      "Video Editing",
-      "Vox Pop Short",
-      "Comparative Storytelling",
-      "Social Media Engagement"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "donor-darah-5",
-    "title": "BEM STMIK Bandung Blood Donation: Institutional Interview",
-    "title_en": "BEM STMIK Bandung Blood Donation: Institutional Interview",
-    "title_id": "BEM STMIK Bandung Blood Donation: Institutional Interview",
     "categories": [
       "video"
     ],
+    "tools": [
+      "CapCut"
+    ],
+    "tags": [
+      "Video Editing",
+      "Testimonial",
+      "Comparative Storytelling",
+      "Vox Pop"
+    ],
+    "date": "2026-05-07",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/donor-darah-4-thumb.webp",
+    "media_type": "instagram",
+    "media_url": "https://www.instagram.com/reel/DYJGz3qpqVV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/reel/DYJGz3qpqVV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "donor-darah-5",
+    "title_en": "Blood Donation: Institutional Interview",
+    "title_id": "Donor Darah: Wawancara Institusi",
     "desc_en": "Executive Interview Video Editing and Campus Public Communication",
     "desc_id": "Penyuntingan Video Wawancara Eksklusif dan Komunikasi Publik Kampus",
     "detailed_desc_en": "This social media video project is an exclusive interview feature produced as an official publication for the BEM STMIK Bandung Blood Donation event. The content is explicitly tailored to showcase tactical insights and institutional support directly from Mr. Dani Pradana, M.T., the Vice Chairman 3 of Student Affairs & BEM Advisor at STMIK Bandung.\n\nServing as the video editor using CapCut, my role involved managing the after-event post-production phase with a formal yet engaging standard. The creative workflow focused on clean audio extraction, precise pacing, and structured text overlays to emphasize key institutional statements. This project highlights my capability to transform formal campus public communication into persuasive, credible, and polished digital assets optimized for social media engagement.",
     "detailed_desc_id": "Proyek video media sosial ini merupakan segmen wawancara eksklusif yang dirancang sebagai bagian dari publikasi resmi acara Donor Darah BEM STMIK Bandung. Konten ini difokuskan untuk menghadirkan sudut pandang taktis dan dukungan kelembagaan secara langsung dari Bapak Dani Pradana, M.T. selaku Wakil Ketua 3 Bidang Kemahasiswaan & Pembina BEM STMIK Bandung.\n\nPeran saya sebagai video editor menggunakan CapCut berfokus pada pengolahan video pasca-acara (after-event post-production) dengan standar formal yang tetap dinamis. Proses kreatif menitikberatkan pada penyuntingan audio yang jernih (clean audio extraction), pemotongan klip yang rapi (precise pacing), serta penyelarasan teks overlay terstruktur guna mempertegas pesan-pesan penting dari pihak manajemen kampus. Proyek ini membuktikan kapabilitas saya dalam mengemas komunikasi publik institusional menjadi konten digital yang persuasif dan kredibel bagi audiens media sosial.",
-    "thumbnail": "assets/img/portfolio/donordarah5.png",
-    "media_type": "youtube",
-    "media_url": "https://www.instagram.com/reel/DYJGzguJGdv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "project_url": "https://www.instagram.com/reel/DYJGzguJGdv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2026-05-07T00:00",
-    "tools": [
-      "CapCut",
-      "Video Editing",
-      "Executive Interview",
-      "Institutional Branding",
-      "Social Media Communication"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "donor-darah-6",
-    "title": "BEM STMIK Bandung Blood Donation: PMI Medical Interview",
-    "title_en": "BEM STMIK Bandung Blood Donation: PMI Medical Interview",
-    "title_id": "BEM STMIK Bandung Blood Donation: PMI Medical Interview",
     "categories": [
       "video"
     ],
+    "tools": [
+      "CapCut"
+    ],
+    "tags": [
+      "Video Editing",
+      "Executive Interview",
+      "Institutional Branding",
+      "Public Communication"
+    ],
+    "date": "2026-05-07",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/donor-darah-5-thumb.webp",
+    "media_type": "instagram",
+    "media_url": "https://www.instagram.com/reel/DYJGzguJGdv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/reel/DYJGzguJGdv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "donor-darah-6",
+    "title_en": "Blood Donation: PMI Medical Interview",
+    "title_id": "Donor Darah: Wawancara Medis PMI",
     "desc_en": "External Medical Interview Video Editing and Strategic Partnership Publication",
     "desc_id": "Penyuntingan Video Wawancara Eksternal dan Publikasi Kemitraan Strategis",
     "detailed_desc_en": "This social media video project features an exclusive interview segment with the Indonesian Red Cross (PMI) medical team, who served as the official partner for the BEM STMIK Bandung Blood Donation event. The content is explicitly tailored to showcase professional testimonials, impressions, and appreciation from external medical personnel regarding the collaboration and overall donor enthusiasm on campus.\n\nServing as the video editor using CapCut, I processed the after-event footage with a focus on maintaining the branding credibility of both organizations. The post-production workflow involved balancing on-site audio, precise clip pacing for the interview narrative, and implementing structured text overlays. Through this project, I successfully transformed partnership communication into a credible, educational, and engaging digital asset optimized for social media.",
     "detailed_desc_id": "Proyek video media sosial ini merupakan segmen wawancara eksklusif bersama tim medis Palang Merah Indonesia (PMI) selaku mitra pelaksana dalam agenda Donor Darah BEM STMIK Bandung. Konten ini dirancang khusus untuk menghadirkan testimoni profesional, impresi, serta apresiasi dari pihak tenaga medis eksternal mengenai jalannya kolaborasi dan antusiasme donor di lingkungan kampus.\n\nBertindak sebagai video editor menggunakan CapCut, saya mengolah aset video pasca-acara (after-event video assets) dengan fokus menjaga kredibilitas kedua belah organisasi. Proses pasca-produksi melibatkan penyelarasan audio di lokasi yang dinamis, pemotongan klip penuturan secara presisi, serta implementasi teks overlay yang informatif. Melalui proyek ini, saya berhasil mengemas komunikasi kemitraan (partnership communication) menjadi konten digital yang kredibel, edukatif, dan menarik bagi audiens media sosial.",
-    "thumbnail": "assets/img/portfolio/donordarah6.png",
-    "media_type": "youtube",
-    "media_url": "https://www.instagram.com/reel/DYJG11EJ6Gt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "project_url": "https://www.instagram.com/reel/DYJG11EJ6Gt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    "date": "2026-05-07T12:00",
-    "tools": [
-      "CapCut",
-      "Video Editing",
-      "Medical Interview",
-      "Partnership Branding",
-      "Social Media Publication"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "donor-darah-7",
-    "title": "BEM STMIK Bandung Blood Donation: Live Walkthrough Guide",
-    "title_en": "BEM STMIK Bandung Blood Donation: Live Walkthrough Guide",
-    "title_id": "BEM STMIK Bandung Blood Donation: Live Walkthrough Guide",
     "categories": [
       "video"
     ],
+    "tools": [
+      "CapCut"
+    ],
+    "tags": [
+      "Video Editing",
+      "Medical Interview",
+      "Partnership",
+      "Publication"
+    ],
+    "date": "2026-05-07",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/donor-darah-6-thumb.webp",
+    "media_type": "instagram",
+    "media_url": "https://www.instagram.com/reel/DYJG11EJ6Gt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/reel/DYJG11EJ6Gt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "donor-darah-7",
+    "title_en": "Blood Donation: Live Walkthrough Guide",
+    "title_id": "Donor Darah: Panduan Lokasi Langsung",
     "desc_en": "Real-Time Video Editing and Interactive Social Media Route Guide",
     "desc_id": "Penyuntingan Video Real-Time dan Panduan Rute Interaktif Media Sosial",
     "detailed_desc_en": "This social media video project was designed as a live walkthrough guide to assist participants—including students, faculty, medical teams, and the general public—navigating the workflow of the BEM STMIK Bandung Blood Donation event. The content delivers a visual step-by-step guide, mapping out the route from the parking area, registration desk, medical screening room, and blood donation station, up to the final snack distribution post.\n\nThe core highlight of this project is its real-time production workflow directly on-site. Working dynamically in a team, I was fully responsible as the editor using CapCut to instantly process raw footage, coordinate concise route directions, and rapidly deploy the assets into BEM's Instagram Stories and Highlights. This project demonstrates my capability in fast-paced content production under tight deadlines while maintaining high information clarity.",
     "detailed_desc_id": "Proyek video media sosial ini dirancang dalam format live walkthrough guide untuk memandu para peserta (mahasiswa, dosen, tim medis, dan masyarakat umum) mengenai alur dan rute pelaksanaan Donor Darah BEM STMIK Bandung. Konten ini memuat panduan langkah demi langkah secara visual, mulai dari area parkir, meja pendaftaran, ruang pemeriksaan kesehatan, lokasi donor darah, hingga pos pengambilan konsumsi akhir.\n\nTantangan utama dalam proyek ini adalah proses produksinya yang dilakukan secara real-time di lokasi acara. Bekerja sama secara dinamis dalam tim, saya bertanggung jawab penuh sebagai editor menggunakan CapCut untuk langsung mengolah materi mentah secara instan, menyelaraskan informasi rute yang ringkas, dan memublikasikannya secara cepat ke Instagram Stories dan sorotan (highlights) BEM. Proyek ini membuktikan kapabilitas saya dalam manajemen konten cepat (fast-paced content production) di bawah tenggat waktu yang ketat tanpa mengorbankan kejelasan informasi.",
-    "thumbnail": "assets/img/portfolio/donordarah7.png",
-    "media_type": "drive_video",
-    "media_url": "https://drive.google.com/file/d/1Ds26tPETOKgYOSZBoH5ddvliL9AN9Bks/view?usp=drive_link",
-    "project_url": "https://www.instagram.com/stories/highlights/18136044367527961/",
-    "date": "2026-05-07T12:00",
-    "tools": [
-      "CapCut",
-      "Real-Time Editing",
-      "Live Reporting",
-      "Event Walkthrough",
-      "Social Media Production"
-    ],
-    "slider_images": []
-  },
-  {
-    "id": "babakaran-sate",
-    "title": "Casual Gathering Aftermovie: Backyard BBQ Cinematic",
-    "title_en": "Casual Gathering Aftermovie: Backyard BBQ Cinematic",
-    "title_id": "Casual Gathering Aftermovie: Backyard BBQ Cinematic",
     "categories": [
       "video"
     ],
-    "desc_en": "Casual Video Editing Featuring Audio Beats-Sync Techniques and Creative Transitions",
-    "desc_id": "Penyuntingan Video Kasual dengan Teknik Audio Beats-Sync dan Transisi Kreatif",
-    "detailed_desc_en": "This video project is a casual aftermovie documenting a barbecue gathering with friends at a home backyard. The creative core of this piece focuses on exploring dynamic, high-energy visuals that align perfectly with modern social media content trends.\n\nUtilizing CapCut as the primary editing platform, the post-production workflow heavily emphasizes precise audio beats-syncing and the implementation of diverse, unique video transitions throughout the entire timeline. The creative direction was inspired by analyzing popular reference videos, which I then independently adapted and modified to craft a fresh, original editing style that effectively maximizes viewer engagement.",
-    "detailed_desc_id": "Proyek video ini merupakan sebuah aftermovie kasual yang mendokumentasikan momen kebersamaan dan aktivitas membakar sate bersama teman-teman di area rumah. Fokus utama dari proyek ini adalah mengeksplorasi estetika visual yang dinamis, seru, dan adaptif terhadap tren konten media sosial masa kini.\n\nMenggunakan CapCut sebagai alat penyuntingan utama, alur kerja pasca-produksi ditekankan pada ketepatan sinkronisasi antara potongan klip dengan ketukan musik (audio beats-sync), serta penerapan berbagai transisi video yang unik dan variatif dari awal hingga akhir acara. Proses kreatif proyek ini terinspirasi dari hasil analisis video referensi populer yang kemudian saya kembangkan dan modifikasi secara mandiri guna menciptakan gaya penyuntingan yang orisinal, segar, dan mampu mempertahankan ketertarikan audiens.",
-    "thumbnail": "assets/img/portfolio/babakaransate.png",
-    "media_type": "drive_video",
-    "media_url": "https://drive.google.com/file/d/1_8YYp42L6TafsSOyicpycQH1EcgoE7uk/view?usp=drive_link",
-    "project_url": "https://drive.google.com/file/d/1_8YYp42L6TafsSOyicpycQH1EcgoE7uk/view?usp=drive_link",
-    "date": "2026-06-06T21:00",
     "tools": [
-      "CapCut",
-      "Video Editing",
-      "Beats-Sync",
-      "Creative Transitions",
-      "Cinematic Aftermovie"
+      "CapCut"
     ],
-    "slider_images": []
+    "tags": [
+      "Video Editing",
+      "Real-Time Editing",
+      "Live Reporting",
+      "Walkthrough"
+    ],
+    "date": "2026-05-07",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/donor-darah-7-thumb.webp",
+    "media_type": "drive",
+    "media_url": "https://drive.google.com/file/d/1Ds26tPETOKgYOSZBoH5ddvliL9AN9Bks/view?usp=drive_link",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/stories/highlights/18136044367527961/"
+  },
+  {
+    "id": "bem-stmik-bandung",
+    "title_en": "BEM STMIK Bandung Election Campaign Kit",
+    "title_id": "Kit Kampanye Pemilihan BEM STMIK Bandung",
+    "desc_en": "Visual Identity Design and Promotional Media for Campus Election 2025/2026",
+    "desc_id": "Perancangan Identitas Visual dan Media Promosi Pemilu Kampus 2025/2026",
+    "detailed_desc_en": "This project focuses on developing a comprehensive suite of official publication media and visual assets to support the Student Executive Board (BEM) presidential and vice-presidential election campaign at STMIK Bandung for the 2025/2026 period.\n\nDeveloped utilizing Canva, I designed a complete promotional ecosystem that includes informative posters, printed banners, and interactive campaign frames for social media use. The design approach emphasizes bold typography, high information readability, and a representative color palette to capture the spirit of campus democracy and professionalism, while effectively driving student engagement in the internal election.",
+    "detailed_desc_id": "Proyek ini berfokus pada penyusunan jajaran media publikasi dan aset visual resmi untuk mendukung rangkaian kampanye Pemilihan Ketua dan Wakil Ketua Badan Eksekutif Mahasiswa (BEM) STMIK Bandung periode 2025/2026.\n\nMenggunakan Canva sebagai platform eksekusi, saya merancang ekosistem media promosi yang komprehensif, mencakup poster informatif, spanduk cetak (banner), hingga bingkai foto kampanye (campaign frame/twibbon) untuk kebutuhan media sosial. Pendekatan desain ditekankan pada struktur tipografi yang tegas, keterbacaan informasi yang tinggi, serta pemilihan palet warna yang representatif guna mencerminkan semangat demokrasi, profesionalisme, sekaligus memicu partisipasi aktif mahasiswa dalam pemilu internal kampus.",
+    "categories": [
+      "design"
+    ],
+    "tools": [
+      "Canva"
+    ],
+    "tags": [
+      "Visual Identity",
+      "Campaign",
+      "Print Design",
+      "Social Media"
+    ],
+    "date": "2025-02-22",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/bem-stmik-bandung-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/bem-stmik-bandung-large.webp",
+    "gallery": [
+      "assets/img/portfolio/bem-stmik-bandung-large.webp",
+      "assets/img/portfolio/bem-stmik-bandung-gallery-01.webp",
+      "assets/img/portfolio/bem-stmik-bandung-gallery-02.webp",
+      "assets/img/portfolio/bem-stmik-bandung-gallery-03.webp",
+      "assets/img/portfolio/bem-stmik-bandung-gallery-04.webp",
+      "assets/img/portfolio/bem-stmik-bandung-gallery-05.webp"
+    ],
+    "project_url": "https://www.instagram.com/p/DGXcS7yyoLq/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "baktikes-polda-jabar",
+    "title_en": "Baktikes Dokkes & RS Bhayangkara Polda Jabar 2025",
+    "title_id": "Baktikes Dokkes & RS Bhayangkara Polda Jabar 2025",
+    "desc_en": "Official Documentary Video Editing and Institutional Event Reporting",
+    "desc_id": "Penyuntingan Video Dokumentasi Resmi dan Laporan Visual Kegiatan Sosial",
+    "detailed_desc_en": "This project involves the post-production process for the official documentary report video of the Health Mission (Baktikes), organized by Dokkes and RS Bhayangkara Polda Jawa Barat in 2025. The video serves as an accountable visual report as well as a public relations media showcasing the institution's social contributions.\n\nDeveloped utilizing CapCut, the creative editing workflow focused on chronological storytelling, dynamic pacing, audio balancing, and informative text overlays. Through a clean and professional editing approach, this project successfully transformed a series of medical and social events into a polished, engaging, and highly informative institutional video package.",
+    "detailed_desc_id": "Proyek ini melibatkan proses pasca-produksi untuk video laporan dokumentasi resmi kegiatan Bakti Kesehatan (Baktikes) yang diselenggarakan oleh Dokkes dan RS Bhayangkara Polda Jawa Barat pada tahun 2025. Video ini berfungsi sebagai media pelaporan visual yang akuntabel sekaligus publikasi humanis instansi kepada masyarakat.\n\nMenggunakan CapCut sebagai platform penyuntingan utama, proses kreatif difokuskan pada penyusunan alur kronologis kegiatan (storytelling timeline), pemotongan klip yang dinamis, penataan audio (sound engineering), serta penyelarasan teks informasi (overlay text). Melalui pendekatan editing yang rapi dan profesional, proyek ini berhasil mengemas rangkaian kegiatan medis dan sosial tersebut menjadi sebuah sajian visual yang informatif, khidmat, dan mudah dipahami.",
+    "categories": [
+      "video"
+    ],
+    "tools": [
+      "CapCut"
+    ],
+    "tags": [
+      "Video Editing",
+      "Event Documentation",
+      "Institutional",
+      "Interview"
+    ],
+    "date": "2025-01-24",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/baktikes-polda-jabar-thumb.webp",
+    "media_type": "drive",
+    "media_url": "https://drive.google.com/file/d/1so9v2n6jPgDquLAgxULtYBNyQVQORnhs/preview",
+    "gallery": [],
+    "project_url": "https://drive.google.com/file/d/1so9v2n6jPgDquLAgxULtYBNyQVQORnhs/preview"
+  },
+  {
+    "id": "burger-ad-3d",
+    "title_en": "3D Animated Commercial: Food Product Showcase",
+    "title_id": "Iklan Animasi 3D: Showcase Produk Makanan",
+    "desc_en": "3D Narrative Animation Development and Character Integration Using Blender & Mixamo",
+    "desc_id": "Pengembangan Animasi Naratif 3D dan Integrasi Karakter Menggunakan Blender & Mixamo",
+    "detailed_desc_en": "This 3D animated commercial project was developed as part of a high school academic assignment to explore digital visual storytelling techniques. The project focuses on creating an interactive and engaging food product commercial through a structured narrative approach.\n\nThroughout the production pipeline, Blender was utilized to design the office environment, model custom prop assets, and manage the cinematography layout including lighting and camera angles. To optimize the animation workflow, I integrated character rigging with Mixamo motion assets, which were then manually refined to ensure natural character interaction while opening the briefcase and consuming the object. The project concludes with a \"breaking the fourth wall\" technique (character interacting with the camera) and a custom motion graphic frame at the end to showcase the product details systematically.",
+    "detailed_desc_id": "Proyek video komersial berbasis animasi 3D ini dikembangkan sebagai bagian dari tugas akademik di SMK untuk mengeksplorasi teknik penceritaan visual digital. Proyek ini berfokus pada pembuatan video promosi produk makanan (food commercial) dengan pendekatan naratif yang interaktif dan menarik.\n\nDalam proses produksinya, saya menggunakan Blender untuk merancang desain lingkungan kantor (environment design), pemodelan aset objek properti, serta pengaturan pencahayaan dan kamera (cinematography layout). Untuk efisiensi tata gerak, saya mengintegrasikan sistem rigging karakter dengan aset animasi dari Mixamo, yang kemudian disempurnakan secara manual agar interaksi karakter saat membuka koper dan memakan objek terlihat natural. Proyek ini diakhiri dengan implementasi teknik breaking the fourth wall (karakter berinteraksi dengan kamera) serta penambahan motion graphic frame di akhir video untuk menampilkan informasi produk secara informatif.",
+    "categories": [
+      "3ddesign",
+      "video"
+    ],
+    "tools": [
+      "Blender",
+      "Mixamo"
+    ],
+    "tags": [
+      "3D Animation",
+      "Advertising",
+      "Character Integration",
+      "Environment"
+    ],
+    "date": "2024-12-18",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/burger-ad-3d-thumb.webp",
+    "media_type": "drive",
+    "media_url": "https://drive.google.com/file/d/101TJ2JcZYB8jWMSI43qyPQa8FxLfsVgG/preview",
+    "gallery": [],
+    "project_url": "https://drive.google.com/file/d/101TJ2JcZYB8jWMSI43qyPQa8FxLfsVgG/view?usp=drive_link"
+  },
+  {
+    "id": "zombies-3d-animation",
+    "title_en": "3D Cinematic Sequence: Zombie Outbreak",
+    "title_id": "Sekuens Sinematik 3D: Wabah Zombie",
+    "desc_en": "Multi-Character Animation Development and Dramatic Mood Lighting Design",
+    "desc_id": "Pengembangan Animasi Karakter Multi-Objek dan Pengaturan Mood Lighting Dramatis",
+    "detailed_desc_en": "This short 3D animation project was developed to explore the creation of action-horror cinematic sequences. The core objective of this piece is to visualize the atmospheric panic of a zombie outbreak through dynamic and sequential character movements.\n\nThroughout the production pipeline, Mixamo was utilized for the characters' foundational motion systems, which were then seamlessly integrated and manually refined in Blender to ensure natural transitions. The main technical highlight of this project lies in engineering the grim environment design and implementing low-key, dramatic lighting techniques to emphasize stark shadow contrasts, effectively building tension and a suspenseful mood across the scene changes.",
+    "detailed_desc_id": "Proyek animasi 3D pendek ini dikembangkan untuk mengeksplorasi pembuatan sekuens sinematik bertema horor dan aksi (thriller sequence). Fokus utama proyek ini adalah memvisualisasikan atmosfer kepanikan saat serangan zombi terjadi melalui pergerakan karakter yang dinamis dan berkesinambungan.\n\nDalam proses produksinya, saya memanfaatkan Mixamo untuk sistem gerak dasar karakter zombi dan manusia, yang kemudian diintegrasikan dan disempurnakan secara manual di Blender agar transisi antar-gerakan terlihat natural. Tantangan teknis terbesar proyek ini terletak pada perancangan desain lingkungan (environment design) yang suram serta penerapan teknik pencahayaan dramatis (low-key & dramatic lighting) untuk mempertegas kontras bayangan, guna membangun eskalasi ketegangan dan mood mencekam di setiap pergantian scene.",
+    "categories": [
+      "3ddesign",
+      "video"
+    ],
+    "tools": [
+      "Blender",
+      "Mixamo"
+    ],
+    "tags": [
+      "3D Animation",
+      "Cinematic",
+      "Lighting",
+      "Character Motion"
+    ],
+    "date": "2024-12-05",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/zombies-3d-animation-thumb.webp",
+    "media_type": "drive",
+    "media_url": "https://drive.google.com/file/d/10RMkEq5tgudvmxpK5pqfI-aoGWl3jWGn/preview",
+    "gallery": [],
+    "project_url": "https://drive.google.com/file/d/10RMkEq5tgudvmxpK5pqfI-aoGWl3jWGn/preview"
+  },
+  {
+    "id": "hima-if-banner",
+    "title_en": "HIMA IF Campus Gathering Banner Design",
+    "title_id": "Desain Banner HIMA IF Campus Gathering",
+    "desc_en": "Large-Scale Print Banner Design for Student Gathering Event",
+    "desc_id": "Perancangan Spanduk Cetak Skala Besar untuk Malam Keakraban Mahasiswa",
+    "detailed_desc_en": "This graphic design project involves the creation of the official printed banner used as the primary visual element for the Informatics Student Association (HIMA IF) Gathering Event in 2025. This large-scale print media was crafted to cultivate a strong event atmosphere while reinforcing the organization's communal identity.\n\nDeveloped utilizing Canva, the creative process focused on print layout management, integrating official institutional logos, and aligning the collective group photography of the association members. By combining dynamic typography with a textured background design, the banner was precisely engineered to ensure high text readability and aesthetic appeal when deployed as an on-site physical backdrop.",
+    "detailed_desc_id": "Proyek desain grafis ini merupakan perancangan spanduk (banner) resmi yang digunakan sebagai elemen visual utama pada acara Malam Keakraban Himpunan Mahasiswa Informatika (HIMA IF) periode 2025. Media cetak skala besar ini berfungsi untuk membangun atmosfer acara yang solid sekaligus memperkuat identitas komunal organisasi.\n\nMenggunakan Canva sebagai platform eksekusi utama, proses kreatif difokuskan pada manajemen layout cetak, pengintegrasian elemen logo resmi institusi, serta penyelarasan komposisi foto bersama anggota himpunan. Dengan mengombinasikan tipografi yang dinamis dan penataan latar belakang yang bertekstur, spanduk ini dirancang secara presisi untuk memastikan keterbacaan teks yang tinggi serta visual yang estetik saat diimplementasikan langsung di lokasi acara (on-site print media).",
+    "categories": [
+      "design"
+    ],
+    "tools": [
+      "Canva"
+    ],
+    "tags": [
+      "Banner",
+      "Print Design",
+      "Event Branding"
+    ],
+    "date": "2024-11-18",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/hima-if-banner-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/hima-if-banner-large.webp",
+    "gallery": [],
+    "project_url": "https://drive.google.com/file/d/1ScmN7wXr198Q2asMvgUAqlLfdDrwoFbZ/view?usp=drive_link"
+  },
+  {
+    "id": "itsuki-cosplay",
+    "title_en": "Itsuki Nakano Cosplay Photography",
+    "title_id": "Fotografi Cosplay Itsuki Nakano",
+    "desc_en": "Itsuki Cosplayer - @viandayoooo",
+    "desc_id": "Cosplayer Itsuki - @viandayoooo",
+    "detailed_desc_en": "Portrayal of Itsuki Nakano from The Quintessential Quintuplets by cosplayer @viandayoooo. Processed with warm studio-lighting grades in IbisPaint.",
+    "detailed_desc_id": "Penggambaran Itsuki Nakano dari The Quintessential Quintuplets oleh cosplayer @viandayoooo. Diproses dengan grading pencahayaan studio hangat di IbisPaint.",
+    "categories": [
+      "photo"
+    ],
+    "tools": [
+      "IbisPaint"
+    ],
+    "tags": [
+      "Cosplay",
+      "Photography",
+      "Portrait",
+      "Photo Editing"
+    ],
+    "date": "2024-10-14",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/itsuki-cosplay-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/itsuki-cosplay-large.webp",
+    "gallery": [],
+    "project_url": ""
+  },
+  {
+    "id": "mybioskop-website",
+    "title_en": "MyBioskop: Front-End Movie Ticket Booking Platform",
+    "title_id": "MyBioskop: Platform Pemesanan Tiket Bioskop Front-End",
+    "desc_en": "Responsive Interface Design and Cinema Ticket Reservation Simulation",
+    "desc_id": "Perancangan Antarmuka Responsif dan Simulasi Alur Reservasi Tiket Bioskop",
+    "detailed_desc_en": "This web application project was developed as an early academic assignment to implement the core fundamentals of modern front-end web development. The project was executed within a 3-person team, where I served as the lead developer, driving the entire coding lifecycle and functionality from conception to completion.\n\n\"MyBioskop\" operates entirely on a front-end architecture leveraging HTML5, CSS3, and Vanilla JavaScript without any backend or database dependencies. The core programming logic heavily focuses on interactive DOM manipulation to deliver client-side features, including movie directory browsing, trailer video embeds, synopsis views, and dynamic seat-selection or ticket-booking simulations. The complete codebase is systematically managed and deployed via GitHub, showcasing a solid early foundation in clean, functional, and user-centric interface engineering.",
+    "detailed_desc_id": "Proyek aplikasi web ini dikembangkan sebagai bagian dari tugas akademik dasar untuk mengimplementasikan fundamental pengembangan front-end web modern. Proyek ini dieksekusi secara kolaboratif dalam tim beranggotakan 3 orang, di mana saya mengambil peran utama (lead developer) dalam merancang struktur kode dan logika fungsional sistem dari awal hingga selesai.\n\n\"MyBioskop\" dibangun sepenuhnya mengandalkan arsitektur front-end menggunakan HTML5, CSS3, dan JavaScript Vanilla tanpa ketergantungan database. Logika pemrograman difokuskan pada manipulasi DOM secara interaktif untuk menyajikan fitur penjelajahan jadwal film, pemutaran trailer, detail sinopsis, hingga simulasi pemilihan kursi (seat selection) dan kalkulasi harga tiket secara dinamis di sisi klien (client-side). Seluruh repositori proyek ini dikelola dan dipublikasikan secara publik melalui GitHub sebagai representasi kapabilitas awal saya dalam membangun antarmuka web yang fungsional dan intuitif.",
+    "categories": [
+      "web"
+    ],
+    "tools": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub"
+    ],
+    "tags": [
+      "Front-End",
+      "Web App",
+      "Responsive Design",
+      "DOM Manipulation"
+    ],
+    "date": "2024-10-14",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/mybioskop-website-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/mybioskop-website-large.webp",
+    "gallery": [],
+    "project_url": "https://github.com/Muhirabazram/MyBioskop/tree/main"
+  },
+  {
+    "id": "violet-evergarden-cosplay",
+    "title_en": "Violet Evergarden Cosplay Photography",
+    "title_id": "Fotografi Cosplay Violet Evergarden",
+    "desc_en": "Violet Evergarden Cosplayer - @ssafirapl",
+    "desc_id": "Cosplayer Violet Evergarden - @ssafirapl",
+    "detailed_desc_en": "A scenic cosplay portrait of Violet Evergarden modeled by @ssafirapl. Enhanced lighting, wind effects, and detailed color balance using IbisPaint.",
+    "detailed_desc_id": "Potret cosplay dramatis dari Violet Evergarden yang diperankan oleh @ssafirapl. Peningkatan pencahayaan, efek angin, dan keseimbangan warna detail menggunakan IbisPaint.",
+    "categories": [
+      "photo"
+    ],
+    "tools": [
+      "IbisPaint"
+    ],
+    "tags": [
+      "Cosplay",
+      "Photography",
+      "Portrait",
+      "Photo Editing"
+    ],
+    "date": "2024-09-30",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/violet-evergarden-cosplay-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/violet-evergarden-cosplay-large.webp",
+    "gallery": [],
+    "project_url": ""
+  },
+  {
+    "id": "hu-tao-cosplay",
+    "title_en": "Hu Tao Cosplay Photography",
+    "title_id": "Fotografi Cosplay Hu Tao",
+    "desc_en": "Hu Tao Cosplayer - @syalvlf",
+    "desc_id": "Cosplayer Hu Tao - @syalvlf",
+    "detailed_desc_en": "Cosplay photography project featuring Hu Tao from Genshin Impact, modeled by @syalvlf. Post-processed and color graded in IbisPaint for magical highlights.",
+    "detailed_desc_id": "Proyek fotografi cosplay menampilkan karakter Hu Tao dari Genshin Impact, diperankan oleh @syalvlf. Diproses dan di-grading warna di IbisPaint untuk efek pencahayaan magis.",
+    "categories": [
+      "photo"
+    ],
+    "tools": [
+      "IbisPaint"
+    ],
+    "tags": [
+      "Cosplay",
+      "Photography",
+      "Portrait",
+      "Photo Editing"
+    ],
+    "date": "2024-09-12",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/hu-tao-cosplay-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/hu-tao-cosplay-large.webp",
+    "gallery": [],
+    "project_url": ""
+  },
+  {
+    "id": "ichika-cosplay",
+    "title_en": "Ichika Nakano Cosplay Photography",
+    "title_id": "Fotografi Cosplay Ichika Nakano",
+    "desc_en": "Ichika Cosplayer - @chaarell_",
+    "desc_id": "Cosplayer Ichika - @chaarell_",
+    "detailed_desc_en": "A bright, beautiful outdoor cosplay shoot of Ichika from The Quintessential Quintuplets. Post-processing done in IbisPaint for natural skin tones and vibrant atmosphere.",
+    "detailed_desc_id": "Pemotretan cosplay luar ruangan yang cerah dan indah dari Ichika (The Quintessential Quintuplets). Pasca-pemrosesan dilakukan di IbisPaint untuk warna kulit alami dan atmosfer cerah.",
+    "categories": [
+      "photo"
+    ],
+    "tools": [
+      "IbisPaint"
+    ],
+    "tags": [
+      "Cosplay",
+      "Photography",
+      "Portrait",
+      "Photo Editing"
+    ],
+    "date": "2024-08-05",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/ichika-cosplay-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/ichika-cosplay-large.webp",
+    "gallery": [],
+    "project_url": ""
+  },
+  {
+    "id": "house-night-3d",
+    "title_en": "3D Night Scene: Low-Poly House Environment",
+    "title_id": "Adegan Malam 3D: Lingkungan Rumah Low-Poly",
+    "desc_en": "3D Modeling and 2D Digital Compositing Integration Using Blender & IbisPaint",
+    "desc_id": "Integrasi Pemodelan 3D dan Digital Compositing 2D Menggunakan Blender & IbisPaint",
+    "detailed_desc_en": "This personal project was developed as an independent exploration of low-poly environment modeling. The primary focus of this piece is to visualize a residential exterior mockup set under a calm, nocturnal atmosphere.\n\nThe production pipeline utilizes a creative mixed-media approach, seamlessly combining 3D and 2D workflows. All 3D assets—encompassing the house structure, stylized trees, and terrain layout—were fully modeled and lit in Blender. The pipeline then integrates a digital compositing phase in IbisPaint to craft a custom starry sky background and execute post-processing color grading, enhancing the overall visual harmony and atmospheric contrast of the night scene.",
+    "detailed_desc_id": "Proyek personal ini dikembangkan sebagai sarana eksplorasi mandiri dalam pemodelan lingkungan (environment modeling) bergaya low-poly. Fokus utama dari proyek ini adalah menciptakan visualisasi eksterior sebuah rumah tinggal yang nyaman di bawah atmosfer malam hari yang tenang.\n\nProses produksinya menerapkan pendekatan arsitektur campuran (mixed-media approach). Seluruh elemen arsitektur 3D—mencakup struktur bangunan rumah, tata vegetasi pohon, dan kontur tanah—dimodelkan serta diberi pencahayaan penuh di Blender. Tahap selanjutnya melibatkan teknik digital compositing menggunakan IbisPaint untuk merancang latar belakang langit berbintang secara kustom, sekaligus melakukan penyesuaian warna (color grading) pasca-render guna menghasilkan kontras visual malam hari yang estetik dan harmonis.",
+    "categories": [
+      "3ddesign"
+    ],
+    "tools": [
+      "Blender",
+      "IbisPaint"
+    ],
+    "tags": [
+      "3D Modeling",
+      "Low-Poly",
+      "Environment",
+      "Digital Compositing"
+    ],
+    "date": "2024-06-22",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/house-night-3d-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/house-night-3d-large.webp",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/p/Cm-0Fxqrbfz/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "mental-health-poster",
+    "title_en": "Workplace Mental Health Awareness Poster",
+    "title_id": "Poster Kampanye Kesehatan Mental di Tempat Kerja",
+    "desc_en": "Collaborative Graphic Design and Corporate Mental Health Campaign Production",
+    "desc_id": "Kolaborasi Desain Grafis Tim dan Perancangan Kampanye Kesehatan Mental Korporat",
+    "detailed_desc_en": "This educational poster design project was crafted collaboratively within a 4-person team for a vocational high school social media design competition. From the various thematic options provided, our team strategically selected \"Maintaining Mental Health in the Workplace\" due to its high relevance in the modern professional landscape.\n\nThroughout this project, the team and I actively engaged in conceptual brainstorming to translate the abstract concept of well-being into communicative and persuasive visual elements. The design execution focused heavily on layout balance, empathetic supporting illustrations, and precise typographic alignment to deliver corporate mental health awareness messages effectively to digital audiences. This project strongly highlights my capability to operate productively within a creative team and successfully synthesize shared ideas into a unified artwork.",
+    "detailed_desc_id": "Proyek desain poster edukasi ini dirancang secara kolaboratif dalam sebuah tim beranggotakan 4 orang untuk mengikuti kompetisi desain media sosial tingkat SMK. Dari berbagai opsi tema yang disediakan penyelenggara, tim kami secara strategis memilih tema \"Menjaga Kesehatan Mental di Tempat Kerja\" karena relevansinya yang tinggi dengan dunia profesional modern.\n\nDalam proyek ini, saya bersama tim aktif melakukan brainstorming untuk menerjemahkan konsep abstrak mengenai well-being menjadi elemen visual yang komunikatif dan persuasif. Proses eksekusi ditekankan pada keseimbangan tata letak (layouting), ilustrasi pendukung yang empatik, serta penyelarasan tipografi agar pesan edukasi mengenai kesadaran kesehatan mental korporat dapat tersampaikan secara instan dan menarik kepada audiens digital. Proyek ini menjadi pembuktian kapabilitas saya dalam bekerja di dalam tim kreatif dan menyelaraskan ide konseptual bersama.",
+    "categories": [
+      "design"
+    ],
+    "tools": [
+      "Canva"
+    ],
+    "tags": [
+      "Poster",
+      "Mental Health",
+      "Collaboration",
+      "Campaign"
+    ],
+    "date": "2024-05-17",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/mental-health-poster-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/mental-health-poster-large.webp",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/p/C7DwhRUpNAT/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "kartini-poster",
+    "title_en": "Hari Kartini National Poster Design",
+    "title_id": "Desain Poster Nasional Hari Kartini",
+    "desc_en": "Digital Infographic Design and Women Empowerment Visualization",
+    "desc_id": "Perancangan Infografis Digital dan Visualisasi Pemberdayaan Perempuan",
+    "detailed_desc_en": "This digital poster design project was specifically crafted for a social media design competition celebrating Hari Kartini (Kartini Day). The artwork aims to honor emancipation, empowerment, and the impactful contributions of Indonesian women across different eras and professional fields.\n\nDeveloped utilizing Canva, the creative process focused on digital collage techniques, typographic harmony, and complex layout management. By combining aesthetic visual elements with informative summaries of inspiring national figures, this poster is engineered to effectively deliver educational messages while remaining highly engaging for digital audiences.",
+    "detailed_desc_id": "Proyek desain poster digital ini dirancang khusus untuk mengikuti kompetisi desain media sosial dalam rangka memperingati Hari Kartini. Karya ini bertujuan untuk merayakan emansipasi, pemberdayaan, serta kontribusi nyata kaum perempuan Indonesia dari berbagai era dan bidang profesi.\n\nMenggunakan Canva sebagai platform eksekusi utama, proses kreatif berfokus pada teknik kolase digital (digital collage), harmonisasi tipografi, serta manajemen layout yang kompleks. Dengan memadukan elemen visual yang estetik dan potongan teks informatif mengenai tokoh-tokoh inspiratif nasional, poster ini dirancang agar mampu menyampaikan pesan edukatif secara efektif dan menarik bagi audiens media sosial.",
+    "categories": [
+      "design"
+    ],
+    "tools": [
+      "Canva"
+    ],
+    "tags": [
+      "Poster",
+      "Infographic",
+      "Women Empowerment",
+      "Competition"
+    ],
+    "date": "2024-03-18",
+    "featured": true,
+    "thumbnail": "assets/img/portfolio/kartini-poster-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/kartini-poster-large.webp",
+    "gallery": [],
+    "project_url": "https://drive.google.com/file/d/1iwZ7N_txejUKFEzVhvO8mwq7n7GBjgNt/view?usp=drive_link"
+  },
+  {
+    "id": "makima-cosplay",
+    "title_en": "Makima Cosplay: Conceptual Poster Design",
+    "title_id": "Cosplay Makima: Desain Poster Konseptual",
+    "desc_en": "Integration of On-Site Event Photography and Cinematic Digital Graphic Artwork",
+    "desc_id": "Integrasi Event Photography dan Digital Graphic Artwork Bertema Sinematik",
+    "detailed_desc_en": "This creative project seamlessly integrates on-site event photography with post-production digital graphic design. Captured live at a Japanese pop culture event, the project focuses on visualising the character Makima from Chainsaw Man into a high-impact, dramatic conceptual poster.\n\nUtilizing a mirrorless camera to capture the primary photographic asset, the production pipeline advanced into a digital compositing and manipulation phase using IbisPaint. The creative workflow heavily emphasized implementing a low-key, dark red cinematic color grading, constructing a customized grunge-themed background layout, and structuring stylized typography akin to official promotional prints. This project strongly demonstrates my capability to transform raw event photography into a polished, thematic, and high-fidelity visual asset.",
+    "detailed_desc_id": "Proyek kreatif ini memadukan disiplin ilmu fotografi lapangan (event photography) dengan seni desain grafis pasca-produksi (post-processing artwork). Diambil langsung pada sebuah acara pop kultur Jepang, proyek ini berfokus pada visualisasi karakter Makima dari Chainsaw Man ke dalam sebuah poster konseptual yang dramatis.\n\nMenggunakan kamera mirrorless untuk menangkap aset foto utama, proses pasca-produksi kemudian dieksekusi menggunakan IbisPaint untuk melakukan manipulasi gambar secara menyeluruh. Proses kreatif difokuskan pada penerapan teknik cinematic color grading bernuansa merah tua dan hitam, pembuatan latar belakang grafis bertema grunge, serta penyusunan tipografi bergaya poster promosi resmi. Proyek ini membuktikan kapabilitas saya dalam mengolah dokumentasi mentah menjadi sebuah produk desain visual yang matang, tematik, dan memiliki nilai estetika tinggi.",
+    "categories": [
+      "photo"
+    ],
+    "tools": [
+      "IbisPaint"
+    ],
+    "tags": [
+      "Cosplay",
+      "Photography",
+      "Digital Manipulation",
+      "Conceptual Poster",
+      "Color Grading"
+    ],
+    "date": "2024-01-20",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/makima-cosplay-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/makima-cosplay-large.webp",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/p/C2Uv5Z9JFKX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "metaverse-smkn11",
+    "title_en": "Virtual Campus SMKN 11 Bandung: The Metaverse Project",
+    "title_id": "Kampus Virtual SMKN 11 Bandung: Proyek Metaverse",
+    "desc_en": "3D-Based Interactive Simulation & Academic Environment Visualization",
+    "desc_id": "Simulasi Interaktif & Visualisasi Lingkungan Akademik Berbasis 3D",
+    "detailed_desc_en": "A large-scale collaborative project developed in partnership with the SMKN 11 Bandung Metaverse Team. This project aims to reconstruct and visualize the entire institutional area—including the main buildings, learning facilities, and classrooms—into an immersive and futuristic 3D virtual environment.\n\nUtilizing Blender as the core engine for object modeling and environment layout, this project successfully delivers a detailed digital representation of the campus assets. Through this initiative, the team and I explored the potential of implementing metaverse technology in education as an interactive virtual tour medium.",
+    "detailed_desc_id": "Proyek kolaboratif berskala besar yang dikembangkan bersama Tim Metaverse SMKN 11 Bandung. Proyek ini bertujuan untuk merekonstruksi dan memvisualisasikan seluruh area institusi—mencakup gedung utama, fasilitas belajar, hingga ruang kelas—ke dalam lingkungan virtual 3D yang imersif dan futuristik.\n\nMenggunakan Blender sebagai core engine untuk pemodelan objek dan penataan lingkungan, proyek ini berhasil menghadirkan representasi digital aset kampus secara detail. Melalui proyek ini, saya bersama tim mengeksplorasi potensi implementasi teknologi metaverse dalam dunia pendidikan sebagai media tur virtual interaktif.",
+    "categories": [
+      "3ddesign",
+      "video"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "tags": [
+      "3D Modeling",
+      "Virtual Environment",
+      "Metaverse",
+      "Video"
+    ],
+    "date": "2023-10-10",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/metaverse-smkn11-thumb.webp",
+    "media_type": "youtube",
+    "media_url": "https://www.youtube.com/watch?v=b8pfBO7tDIo",
+    "gallery": [],
+    "project_url": "https://youtu.be/b8pfBO7tDIo"
+  },
+  {
+    "id": "hu-tao-animation",
+    "title_en": "2D Character Animation: Short Hu Tao Project",
+    "title_id": "Animasi Karakter 2D: Proyek Pendek Hu Tao",
+    "desc_en": "Implementation of Tradigital Animation Theory and Visual Asset Management",
+    "desc_id": "Implementasi Teori Animasi Tradigital dan Manajemen Aset Visual",
+    "detailed_desc_en": "This short 2D animation project was developed as part of an academic assignment at SMKN 11 Bandung, focusing on mastering keyframe animation techniques and character movement. The character Hu Tao from Genshin Impact was chosen as the main subject to explore expressive and dynamic motions.\n\nThroughout the development process, I independently reconstructed and redrew the visual assets using IbisPaint to ensure they were optimized for animation. The rigging and core animation workflow were fully executed in Adobe Animate, followed by a post-processing phase using CapCut to refine the final visual effects.",
+    "detailed_desc_id": "Proyek animasi 2D pendek ini dikembangkan sebagai bagian dari pemenuhan tugas akademik di SMKN 11 Bandung yang berfokus pada penguasaan teknik animasi keyframe dan tata gerak karakter. Karakter Hu Tao dari Genshin Impact dipilih sebagai subjek utama untuk mengeksplorasi ekspresi dan kedinamisan gerak.\n\nDalam proses pengembangannya, saya melakukan rekonstruksi visual (redraw) secara mandiri untuk menghasilkan aset gambar yang siap dianimasikan menggunakan IbisPaint. Proses rigging dan pengerjaan animasi utama (main animation) sepenuhnya dieksekusi melalui Adobe Animate, diikuti dengan tahap pasca-pemrosesan (post-processing) menggunakan CapCut untuk penyelarasan efek visual akhir.",
+    "categories": [
+      "video"
+    ],
+    "tools": [
+      "Adobe Animate",
+      "CapCut",
+      "IbisPaint"
+    ],
+    "tags": [
+      "2D Animation",
+      "Character Animation",
+      "Keyframe",
+      "Academic Project"
+    ],
+    "date": "2023-03-15",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/hu-tao-animation-thumb.webp",
+    "media_type": "video",
+    "media_url": "assets/img/portfolio/Short_Animation_Hu_Tao.mp4",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/p/Cp0AzT2Jz0w/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "red-gaming-room",
+    "title_en": "3D Isometric Gaming Room: Red Neon Theme",
+    "title_id": "Kamar Gaming Isometrik 3D: Tema Neon Merah",
+    "desc_en": "Futuristic Isometric Interior Design Utilizing Emissive Lighting Techniques",
+    "desc_id": "Desain Interior Isometrik Futuristik Menggunakan Teknik Emissive Lighting",
+    "detailed_desc_en": "This 3D modeling project was developed as part of an academic assignment at SMKN 11 Bandung, exploring thematic interior design. The project focuses on visualizing a modern gaming room with a low-poly style approach and a futuristic aesthetic.\n\nAll interior components—ranging from the workstation setup with curved monitors, an ergonomic gaming chair, a unique geometric wardrobe, to the wall decorations—were independently modeled from scratch in Blender. The core emphasis of this project lies in the application of red neon emissive lighting techniques to create dynamic shadow contrasts and build an immersive, cyberpunk-inspired atmosphere.",
+    "detailed_desc_id": "Proyek model 3D ini merupakan bagian dari tugas akademik di SMKN 11 Bandung yang mengeksplorasi pembuatan ruang interior tematik. Proyek ini berfokus pada visualisasi sebuah kamar gaming modern dengan pendekatan gaya low-poly dan estetika futuristik.\n\nSeluruh komponen interior—mulai dari stasiun kerja (gaming setup) dengan monitor melengkung, kursi ergonomis, lemari penyimpanan geometris, hingga dekorasi dinding—dimodelkan secara mandiri menggunakan Blender. Fokus utama pada proyek ini adalah penerapan teknik emissive lighting berwarna merah neon untuk menciptakan kontras bayangan yang dinamis serta membangun atmosfer ruangan yang imersif khas sub-kultur cyberpunk.",
+    "categories": [
+      "3ddesign"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "tags": [
+      "3D Modeling",
+      "Isometric",
+      "Interior",
+      "Low-Poly",
+      "Neon Lighting"
+    ],
+    "date": "2022-11-29",
+    "featured": true,
+    "thumbnail": "assets/img/portfolio/red-gaming-room-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/red-gaming-room-large.webp",
+    "gallery": [
+      "assets/img/portfolio/red-gaming-room-large.webp",
+      "assets/img/portfolio/red-gaming-room-gallery-01.webp",
+      "assets/img/portfolio/red-gaming-room-gallery-02.webp",
+      "assets/img/portfolio/red-gaming-room-gallery-03.webp",
+      "assets/img/portfolio/red-gaming-room-gallery-04.webp",
+      "assets/img/portfolio/red-gaming-room-gallery-05.webp",
+      "assets/img/portfolio/red-gaming-room-gallery-06.webp"
+    ],
+    "project_url": "https://www.instagram.com/p/CnA2M8aPt9n/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "isometric-room-3d",
+    "title_en": "3D Isometric Room Design",
+    "title_id": "Desain Kamar Isometrik 3D",
+    "desc_en": "Low-Poly Isometric Interior Modeling and Ambient Lighting Exploration",
+    "desc_id": "Pemodelan Interior Isometrik Low-Poly dan Eksplorasi Tata Cahaya",
+    "detailed_desc_en": "This 3D interior design project was developed as an academic assignment at SMKN 11 Bandung. Utilizing an orthographic/isometric perspective, this project focuses on independently creating a modular bedroom mockup from the initial modeling stage to the final render.\n\nAll furniture assets—including the bed, workstation, wardrobe, and decorative elements—were manually modeled from scratch in Blender using a clean low-poly approach. The main core of this project lies in experimenting with efficient interior layouts and implementing warm ambient lighting techniques to achieve a cozy, high-fidelity atmosphere.",
+    "detailed_desc_id": "Proyek desain interior 3D ini dikembangkan sebagai pemenuhan tugas akademik di SMKN 11 Bandung. Menggunakan sudut pandang ortografis/isometrik, proyek ini berfokus pada pembuatan replika kamar tidur modular secara mandiri dari tahap awal pemodelan hingga hasil akhir render.\n\nSeluruh aset furnitur—termasuk tempat tidur, meja kerja, lemari pakaian, hingga elemen dekoratif—dibuat secara manual menggunakan Blender dengan pendekatan low-poly modeling yang rapi. Fokus utama proyek ini terletak pada eksperimen tata letak interior yang efisien serta penerapan teknik warm ambient lighting untuk menciptakan atmosfer ruangan yang nyaman dan realistis.",
+    "categories": [
+      "3ddesign"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "tags": [
+      "3D Modeling",
+      "Isometric",
+      "Interior",
+      "Low-Poly"
+    ],
+    "date": "2022-10-16",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/isometric-room-3d-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/isometric-room-3d-large.webp",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/p/Cm5nAzFL_HN/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    "id": "pocari-drawing",
+    "title_en": "Pocari Sweat: Bintang SMA 2022 Submission",
+    "title_id": "Pocari Sweat: Karya Bintang SMA 2022",
+    "desc_en": "Digital Illustration Asset for National Creative Talent Competition",
+    "desc_id": "Aset Ilustrasi Digital untuk Kompetisi Bakat Kreatif Nasional",
+    "detailed_desc_en": "This digital illustration was specifically designed to represent my visual talent in the prestigious Bintang SMA 2022—a nationwide annual talent competition held by Pocari Sweat to showcase the creativity of high school students across Indonesia.\n\nDeveloped using IbisPaint, the project focuses on exploring digital drawing techniques and color compositions that capture the fresh, signature identity of Pocari Sweat. Through this submission, I challenged my capabilities on a national scale, expressing a deep passion for visual arts while independently honing my skills in digital asset management.",
+    "detailed_desc_id": "Karya ilustrasi digital ini dirancang khusus sebagai representasi bakat visual saya dalam ajang bergengsi Bintang SMA 2022—sebuah kompetisi unjuk bakat tingkat nasional tahunan yang diselenggarakan oleh Pocari Sweat untuk mewadahi kreativitas siswa SMA/SMK sederajat di seluruh Indonesia.\n\nMenggunakan IbisPaint sebagai media eksekusi, proyek ini berfokus pada eksplorasi teknik digital drawing dan komposisi warna yang menangkap identitas segar khas Pocari Sweat. Melalui proyek ini, saya menantang kemampuan diri untuk berkompetisi di skala nasional, mengekspresikan minat mendalam di bidang seni visual, sekaligus mengasah kemampuan manajemen aset ilustrasi digital secara mandiri.",
+    "categories": [
+      "design"
+    ],
+    "tools": [
+      "IbisPaint"
+    ],
+    "tags": [
+      "Digital Illustration",
+      "Competition",
+      "Character Art"
+    ],
+    "date": "2022-10-11",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/pocari-drawing-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/pocari-drawing-large.webp",
+    "gallery": [],
+    "project_url": "https://www.instagram.com/p/CjkmEwLJn8u/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
   }
 ]
