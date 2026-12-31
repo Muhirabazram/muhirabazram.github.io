@@ -85,7 +85,7 @@ Tidak ada langkah `npm install` atau build untuk menjalankan situs.
 ├── sitemap.xml
 ├── firestore.rules             # Aturan Firestore untuk analytics
 ├── data/
-│   ├── portfolio-data.json     # 30 proyek, skema v2
+│   ├── portfolio-data.json     # 31 proyek, skema v2
 │   └── skills-data.json        # 4 kategori keahlian
 ├── assets/
 │   ├── css/
@@ -186,7 +186,7 @@ Aturan:
 
 - `id`: slug lowercase `a-z`, `0-9`, dan `-`; dipakai untuk URL hash dan nama aset.
 - `date`: `YYYY-MM-DD`.
-- `categories`: satu atau beberapa dari `design`, `3ddesign`, `web`, `video`, `photo`.
+- `categories`: satu atau beberapa dari `design`, `3ddesign`, `web`, `mobile`, `video`, `photo`.
 - `media_type`: `image`, `video`, `youtube`, `drive`, `instagram`.
 - `thumbnail`: sebaiknya `assets/img/portfolio/<slug>-thumb.webp`.
 - `media_url`:
@@ -292,7 +292,7 @@ Aturan mengizinkan pembuatan `visitor_logs` publik dengan field terbatas dan `ti
 
 - Validasi data/aset: `node scripts/validate-data.mjs`.
 - QA fungsional frontend dengan Playwright + Edge:
-  - 30 proyek,
+  - 31 proyek,
   - bento 4 kartu,
   - grid awal 9 + muat lebih,
   - hitungan filter dan pencarian,

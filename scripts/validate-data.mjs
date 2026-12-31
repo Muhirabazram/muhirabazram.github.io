@@ -74,7 +74,7 @@ function checkAssetReference(value, context) {
   if (!fs.existsSync(full)) fail(`${context}: aset tidak ditemukan: ${value}`);
 }
 
-const CATEGORIES = new Set(['design', '3ddesign', 'web', 'video', 'photo']);
+const CATEGORIES = new Set(['design', '3ddesign', 'web', 'mobile', 'video', 'photo']);
 const MEDIA_TYPES = new Set(['image', 'video', 'youtube', 'drive', 'instagram']);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;

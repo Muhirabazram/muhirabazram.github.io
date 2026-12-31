@@ -11,7 +11,7 @@
   const SKILLS_URL = 'data/skills-data.json';
   const EMAIL = 'muhammadirfanaar@gmail.com';
   const PAGE_SIZE = 9;
-  const CATEGORY_ORDER = ['design', '3ddesign', 'web', 'video', 'photo'];
+  const CATEGORY_ORDER = ['design', '3ddesign', 'web', 'mobile', 'video', 'photo'];
   const SKILL_ICONS = {
     'web-dev': 'code',
     'design-art': 'palette',

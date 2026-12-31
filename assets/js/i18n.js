@@ -29,7 +29,7 @@ window.PortfolioI18n = {
     },
     hero: {
       available: 'Available for freelance & collaborations',
-      roles: ['Web Developer', '3D Designer', 'Graphic Designer', 'Photographer', 'Video Editor'],
+      roles: ['Web Developer', '3D Designer', 'Mobile Developer', 'Graphic Designer', 'Photographer', 'Video Editor'],
       intro: 'I turn ideas into visual stories — from clean, functional websites and immersive 3D worlds to bold posters and cinematic videos. Based in Bandung, open to collaborating with brands, campuses, and creative teams.',
       ctaWork: 'Explore my work',
       ctaContact: 'Start a project',
@@ -105,6 +105,7 @@ window.PortfolioI18n = {
       design: 'Design',
       '3ddesign': '3D Design',
       web: 'Web',
+      mobile: 'Mobile',
       video: 'Video',
       photo: 'Photo',
     },
@@ -243,7 +244,7 @@ window.PortfolioI18n = {
     },
     hero: {
       available: 'Tersedia untuk proyek lepas & kolaborasi',
-      roles: ['Pengembang Web', 'Desainer 3D', 'Desainer Grafis', 'Fotografer', 'Editor Video'],
+      roles: ['Pengembang Web', 'Desainer 3D', 'Pengembang Mobile', 'Desainer Grafis', 'Fotografer', 'Editor Video'],
       intro: 'Saya mengubah ide menjadi cerita visual — mulai dari situs web yang rapi dan fungsional, dunia 3D yang imersif, hingga poster berani dan video sinematik. Berbasis di Bandung, terbuka untuk berkolaborasi dengan brand, kampus, dan tim kreatif.',
       ctaWork: 'Lihat karya saya',
       ctaContact: 'Mulai proyek',
@@ -319,6 +320,7 @@ window.PortfolioI18n = {
       design: 'Desain',
       '3ddesign': 'Desain 3D',
       web: 'Web',
+      mobile: 'Mobile',
       video: 'Video',
       photo: 'Foto',
     },

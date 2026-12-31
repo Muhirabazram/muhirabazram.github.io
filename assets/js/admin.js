@@ -25,8 +25,8 @@
     skills: 'data/skills-data.json'
   };
   const ASSET_DIR = 'assets/img/portfolio/';
-  const CATEGORY_ORDER = ['design', '3ddesign', 'web', 'video', 'photo'];
-  const CATEGORY_LABELS = { design: 'Design', '3ddesign': '3D Design', web: 'Web', video: 'Video', photo: 'Photo' };
+  const CATEGORY_ORDER = ['design', '3ddesign', 'web', 'mobile', 'video', 'photo'];
+  const CATEGORY_LABELS = { design: 'Design', '3ddesign': '3D Design', web: 'Web', mobile: 'Mobile', video: 'Video', photo: 'Photo' };
   const MEDIA_TYPES = ['image', 'video', 'youtube', 'drive', 'instagram'];
   const MEDIA_LABELS = { image: 'Gambar', video: 'Video lokal', youtube: 'YouTube', drive: 'Google Drive', instagram: 'Instagram' };
   const MEDIA_ICONS = { image: 'bi-image', video: 'bi-camera-reels', youtube: 'bi-youtube', drive: 'bi-google', instagram: 'bi-instagram' };
@@ -1046,8 +1046,8 @@
         <span class="adm-stat-icon"><i class="bi bi-grid-3x3-gap"></i></span>
         <div class="adm-stat-copy">
           <span class="adm-stat-label">Disiplin Terpakai</span>
-          <strong class="adm-stat-value">${usedCats.size}<span style="font-size:.6em;color:var(--text-soft);font-weight:500"> / 5</span></strong>
-          <span class="adm-stat-sub">Design, 3D, Web, Video, Photo</span>
+          <strong class="adm-stat-value">${usedCats.size}<span style="font-size:.6em;color:var(--text-soft);font-weight:500"> / 6</span></strong>
+          <span class="adm-stat-sub">Design, 3D, Web, Mobile, Video, Photo</span>
         </div>
       </article>
       <article class="adm-stat">
@@ -2755,7 +2755,7 @@
       else if (seen.has(p.id)) errors.push(`ID proyek ganda: ${p.id}.`);
       else seen.add(p.id);
       if (!Array.isArray(p.categories) || !p.categories.some((c) => CATEGORY_ORDER.includes(c))) {
-        errors.push(`Proyek ${label} tidak memiliki kategori valid (design, 3ddesign, web, video, photo).`);
+        errors.push(`Proyek ${label} tidak memiliki kategori valid (design, 3ddesign, web, mobile, video, photo).`);
       }
     });
     if (errors.length > 6) { const rest = errors.length - 6; errors.splice(6); errors.push(`…dan ${rest} masalah lain.`); }

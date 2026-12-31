@@ -1,5 +1,46 @@
 [
   {
+    "id": "kemasdulu",
+    "title_en": "KemasDulu — Outdoor Gear Rental Android App",
+    "title_id": "KemasDulu — Aplikasi Android Sewa Perlengkapan Outdoor",
+    "desc_en": "Kotlin Android app for renting camping and hiking gear, with product catalog, booking, checkout, order tracking, and an admin dashboard.",
+    "desc_id": "Aplikasi Android Kotlin untuk menyewakan perlengkapan camping dan hiking, lengkap dengan katalog, pemesanan, checkout, pelacakan, dan panel admin.",
+    "detailed_desc_en": "KemasDulu is a mobile app for renting camping and hiking equipment, built for the Mobile Programming course at STMIK Bandung. I developed it together with Arya Kusuma Dinata and Alexa Agmelia Rahayu as a three-person team.\n\nCustomers can browse 42 products across six categories, filter and search the catalog, save wishlists, choose rental dates, manage a cart, pick store pickup or simulated courier delivery, pay using demo methods, and track orders and returns. A separate admin panel manages products, orders, users, vouchers, banners, payment accounts, sales reports, and activity history.\n\nThe app uses Kotlin with XML Layout and Material Components, storing demo data locally via SharedPreferences and Gson. The UI supports Indonesian and English, and the repository includes a continuation checklist documenting remaining polish items.",
+    "detailed_desc_id": "KemasDulu adalah aplikasi Android untuk menyewakan perlengkapan camping dan hiking, dibuat untuk mata kuliah Pemrograman Mobile di STMIK Bandung. Saya mengembangkannya bersama Arya Kusuma Dinata dan Alexa Agmelia Rahayu dalam tim beranggotakan tiga orang.\n\nPelanggan dapat menjelajahi 42 produk dalam enam kategori, memfilter dan mencari katalog, menyimpan wishlist, memilih tanggal sewa, mengatur keranjang, memilih ambil di toko atau pengiriman simulasi, melakukan pembayaran mode demo, serta melacak pesanan dan pengembalian. Panel admin terpisah mengelola produk, pesanan, pengguna, voucher, banner, rekening pembayaran, laporan penjualan, dan riwayat aktivitas.\n\nAplikasi dibangun dengan Kotlin, XML Layout, dan Material Components, menyimpan data demo secara lokal lewat SharedPreferences dan Gson. Antarmuka mendukung Bahasa Indonesia dan English, serta repositori dilengkapi daftar rencana perbaikan lanjutan.",
+    "categories": [
+      "mobile"
+    ],
+    "tools": [
+      "Kotlin",
+      "XML Layout",
+      "Material Components",
+      "Gradle",
+      "SharedPreferences",
+      "Gson"
+    ],
+    "tags": [
+      "Android",
+      "Outdoor Rental",
+      "Camping",
+      "Mobile App",
+      "Kotlin",
+      "Student Project"
+    ],
+    "date": "2026-12-23",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/kemasdulu-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/kemasdulu-large.webp",
+    "gallery": [
+      "assets/img/portfolio/kemasdulu-gallery-01.webp",
+      "assets/img/portfolio/kemasdulu-gallery-02.webp",
+      "assets/img/portfolio/kemasdulu-gallery-03.webp",
+      "assets/img/portfolio/kemasdulu-gallery-04.webp",
+      "assets/img/portfolio/kemasdulu-gallery-05.webp"
+    ],
+    "project_url": "https://github.com/alexaagmeliaa/KemasDulu"
+  },
+  {
     "id": "siasma-stmik",
     "title_en": "SIASMA — Student Letter Administration System",
     "title_id": "SIASMA — Sistem Administrasi Surat Mahasiswa",
