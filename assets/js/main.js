@@ -39,6 +39,7 @@
     gridRenderedOnce: false,
     activeSkill: null,
     skillsVisible: false,
+    heroStatsAnimated: false,
     modalProjectId: null,
     modalHistoryOwned: false,
     galleryIndex: 0,
@@ -532,6 +533,24 @@
 
   /* ---------- Reveal on scroll ---------- */
   let revealObserver = null;
+  let revealFallbackFrame = 0;
+
+  function revealNodesNearViewport() {
+    revealFallbackFrame = 0;
+    // A slightly generous line also catches short last-section elements and
+    // fast scroll jumps that can skip an IntersectionObserver threshold.
+    const triggerLine = window.innerHeight * 1.06;
+    $$('.reveal:not(.is-visible)').forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < triggerLine) node.classList.add('is-visible');
+    });
+  }
+
+  function scheduleRevealFallback() {
+    if (prefersReducedMotion) return;
+    if (revealFallbackFrame) return;
+    revealFallbackFrame = window.requestAnimationFrame(revealNodesNearViewport);
+  }
 
   function initReveals() {
     if ('IntersectionObserver' in window && !prefersReducedMotion) {
@@ -543,6 +562,9 @@
           }
         });
       }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+      window.addEventListener('scroll', scheduleRevealFallback, { passive: true });
+      window.addEventListener('resize', scheduleRevealFallback, { passive: true });
+      window.setTimeout(scheduleRevealFallback, 350);
     } else {
       revealObserver = null;
     }
@@ -560,6 +582,40 @@
       node.dataset.revealBound = '1';
       revealObserver.observe(node);
     });
+    scheduleRevealFallback();
+  }
+
+  function initPointerSpotlight() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    const selector = '.work-card, .service-card, .contact-card, .skills-panel';
+    let frame = 0;
+    let pending = null;
+
+    document.addEventListener('pointermove', (event) => {
+      if (prefersReducedMotion || !event.target || !event.target.closest) return;
+      const card = event.target.closest(selector);
+      if (!card) return;
+      pending = { card, x: event.clientX, y: event.clientY };
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const item = pending;
+        pending = null;
+        if (!item) return;
+        const rect = item.card.getBoundingClientRect();
+        item.card.style.setProperty('--spot-x', `${item.x - rect.left}px`);
+        item.card.style.setProperty('--spot-y', `${item.y - rect.top}px`);
+        item.card.classList.add('is-spotlit');
+      });
+    }, { passive: true });
+
+    document.addEventListener('pointerout', (event) => {
+      if (!event.target || !event.target.closest) return;
+      const card = event.target.closest(selector);
+      if (card && (!event.relatedTarget || !card.contains(event.relatedTarget))) {
+        card.classList.remove('is-spotlit');
+      }
+    }, { passive: true });
   }
 
   /* ---------- Header, mobile menu, scroll UI ---------- */
@@ -749,6 +805,40 @@
   }
 
   /* ---------- Hero data ---------- */
+  function animateNumber(element, target, duration) {
+    if (!element) return;
+    const to = Number(target) || 0;
+    if (prefersReducedMotion || !('requestAnimationFrame' in window)) {
+      element.textContent = String(to);
+      return;
+    }
+    const start = performance.now();
+    const length = Math.max(520, duration || 1150);
+    function frame(now) {
+      const progress = clamp((now - start) / length, 0, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = String(Math.round(to * eased));
+      if (progress < 1) window.requestAnimationFrame(frame);
+      else element.textContent = String(to);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function animateHeroStats() {
+    if (state.heroStatsAnimated) return;
+    state.heroStatsAnimated = true;
+    const stats = [els.statProjects, els.statDisciplines].filter(Boolean);
+    stats.forEach((element, index) => {
+      const target = parseInt(element.textContent, 10) || 0;
+      if (prefersReducedMotion) {
+        element.textContent = String(target);
+        return;
+      }
+      element.textContent = '0';
+      window.setTimeout(() => animateNumber(element, target), 180 + index * 150);
+    });
+  }
+
   function sortByDateDesc(list) {
     return list.slice().sort((a, b) => {
       const dateCmp = String(b.date || '').localeCompare(String(a.date || ''));
@@ -783,6 +873,7 @@
       state.projects.forEach((p) => p.categories.forEach((c) => categories.add(c)));
       els.statDisciplines.textContent = String(categories.size);
     }
+    animateHeroStats();
   }
 
   /* ---------- Featured bento ---------- */
@@ -1227,36 +1318,28 @@
         '<span class="skills-panel-icon">' + icon(skillIconName(active)) + '</span>' +
         '<h3 class="skills-panel-title">' + escapeHTML(localSkillTitle(active)) + '</h3>' +
       '</div>' +
-      '<div class="skills-grid">' +
-        active.items.map((item) => (
-          '<div class="skill-item">' +
-            '<div class="skill-head">' +
-              '<span class="skill-name">' + escapeHTML(item.name) + '</span>' +
-              '<span class="skill-value">' + item.level + '%</span>' +
-            '</div>' +
-            '<div class="skill-bar" role="progressbar" aria-label="' + escapeHTML(item.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + item.level + '">' +
-              '<div class="skill-fill" data-level="' + item.level + '"></div>' +
-            '</div>' +
+      '<div class="skills-grid" aria-label="' + escapeHTML(localSkillTitle(active)) + '">' +
+        active.items.map((item, index) => (
+          '<div class="skill-chip" style="--i:' + index + '">' +
+            '<span class="skill-chip-icon" aria-hidden="true">' + icon('check') + '</span>' +
+            '<span class="skill-name">' + escapeHTML(item.name) + '</span>' +
           '</div>'
         )).join('') +
       '</div>';
   }
 
   function animateSkillBars() {
-    const fills = $$('.skill-fill', els.skillsContent);
-    if (!fills.length) return;
-    const apply = () => {
-      fills.forEach((fill, index) => {
-        const level = clamp(Number(fill.dataset.level) || 0, 0, 100);
-        fill.style.transitionDelay = prefersReducedMotion ? '0ms' : Math.min(index, 8) * 45 + 'ms';
-        fill.style.width = level + '%';
-      });
-    };
+    if (!els.skillsContent) return;
+    // Chip entrance is handled by CSS. This class keeps the animation replay
+    // explicit when a category becomes visible or changes via keyboard.
+    els.skillsContent.classList.remove('is-animated');
     if (prefersReducedMotion) {
-      apply();
-    } else {
-      window.requestAnimationFrame(() => window.requestAnimationFrame(apply));
+      els.skillsContent.classList.add('is-animated');
+      return;
     }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => els.skillsContent && els.skillsContent.classList.add('is-animated'));
+    });
   }
 
   function initSkillsEvents() {
@@ -1949,6 +2032,7 @@
     state.lang = root.dataset.lang === 'id' ? 'id' : 'en';
 
     initReveals();
+    initPointerSpotlight();
     initHeader();
     initHeroParallax();
     initFeaturedEvents();
@@ -1964,7 +2048,7 @@
     applyLanguage(state.lang, { persist: false, updateUrl: false });
     handleScroll();
 
-    loadProjects({ initial: true });
+    loadProjects({ initial: true }).catch(() => {}).finally(() => animateHeroStats());
     loadSkills();
 
     if (reduceMotionQuery && typeof reduceMotionQuery.addEventListener === 'function') {

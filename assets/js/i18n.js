@@ -167,9 +167,9 @@ window.PortfolioI18n = {
     skills: {
       label: '05 — Skills',
       title: 'Tools I use to get things done.',
-      desc: 'A snapshot of my technical proficiency and creative toolkit. Select a category to explore the tools I work with most.',
+      desc: 'The apps, tools, and creative software I use to take ideas from brief to finished work. Select a category to browse the toolkit.',
       tabsLabel: 'Skill categories',
-      categoryPanelLabel: 'Skill levels',
+      categoryPanelLabel: 'Tools in this category',
       level: '{value}% proficiency',
     },
     contact: {
@@ -377,9 +377,9 @@ window.PortfolioI18n = {
     skills: {
       label: '05 — Keahlian',
       title: 'Alat yang saya gunakan untuk menyelesaikan pekerjaan.',
-      desc: 'Gambaran singkat kemampuan teknis dan perangkat kreatif saya. Pilih kategori untuk melihat alat yang paling sering saya gunakan.',
+      desc: 'Aplikasi, perangkat lunak, dan alat kreatif yang saya gunakan untuk mengubah ide menjadi karya. Pilih kategori untuk melihat daftar tools.',
       tabsLabel: 'Kategori keahlian',
-      categoryPanelLabel: 'Tingkat keahlian',
+      categoryPanelLabel: 'Alat dalam kategori ini',
       level: '{value}% penguasaan',
     },
     contact: {
