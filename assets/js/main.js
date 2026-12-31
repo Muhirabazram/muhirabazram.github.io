@@ -21,7 +21,9 @@
 
   const root = document.documentElement;
   const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  let prefersReducedMotion = Boolean(reduceMotionQuery && reduceMotionQuery.matches);
+  let prefersReducedMotion = root.dataset.motion
+    ? root.dataset.motion === 'reduced'
+    : Boolean(reduceMotionQuery && reduceMotionQuery.matches);
 
   const state = {
     lang: root.dataset.lang === 'id' ? 'id' : 'en',
@@ -374,6 +376,7 @@
     }
 
     updateThemeUI();
+    updateMotionUI();
 
     // Re-render dynamic sections in the new language
     if (state.projectsLoaded || state.loadError) {
@@ -418,6 +421,27 @@
     updateThemeUI();
   }
 
+  function updateMotionUI() {
+    if (!els.motionToggle) return;
+    const motionEnabled = root.dataset.motion !== 'reduced';
+    const label = motionEnabled ? t('a11y.motionOff') : t('a11y.motionOn');
+    els.motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+    els.motionToggle.setAttribute('aria-label', label);
+    els.motionToggle.setAttribute('title', label);
+    els.motionToggle.classList.toggle('is-off', !motionEnabled);
+  }
+
+  function initMotionToggle() {
+    updateMotionUI();
+    if (!els.motionToggle) return;
+    els.motionToggle.addEventListener('click', () => {
+      const next = root.dataset.motion === 'reduced' ? 'full' : 'reduced';
+      try { localStorage.setItem('mira_motion', next); } catch (err) { /* ignore */ }
+      root.dataset.motion = next;
+      window.location.reload();
+    });
+  }
+
   /* ---------- Role ticker ---------- */
   function initRoleTicker() {
     window.clearInterval(state.roleTimer);
@@ -455,6 +479,7 @@
     els.mobileNav = document.getElementById('mobileNav');
     els.mobileBackdrop = document.getElementById('mobileBackdrop');
     els.themeToggle = document.getElementById('themeToggle');
+    els.motionToggle = document.getElementById('motionToggle');
     els.backToTop = document.getElementById('backToTop');
     els.toastRegion = document.getElementById('toastRegion');
     els.heroStage = document.getElementById('heroStage');
@@ -654,6 +679,7 @@
     if (els.themeToggle) {
       els.themeToggle.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark', true));
     }
+    initMotionToggle();
     $$('[data-lang-btn]').forEach((btn) => {
       btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
     });

@@ -29,7 +29,7 @@ Situs live: <https://muhirabazram.github.io/>
   - navigasi proyek sebelumnya/berikutnya,
   - deep link `#project/<id>`,
   - salin tautan proyek.
-- Animasi ringan berbasis IntersectionObserver dan menghormati `prefers-reduced-motion`.
+- Animasi ringan berbasis IntersectionObserver, marquee, dan scroll-driven enhancement; tersedia tombol kontrol animasi yang menyimpan preferensi `mira_motion`.
 - Kontak langsung lewat email/LinkedIn, salin email, toast, dan fallback gambar rusak.
 - SEO lengkap: canonical, Open Graph, Twitter Card, JSON-LD, `robots.txt`, dan `sitemap.xml`.
 - Halaman 404 mandiri yang tetap bergaya situs.

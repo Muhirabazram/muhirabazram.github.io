@@ -601,6 +601,30 @@ html[data-theme='light'] .theme-toggle .icon-sun {
   display: none;
 }
 
+.motion-toggle {
+  position: relative;
+}
+
+.motion-toggle.is-off {
+  color: var(--text-soft);
+  border-style: dashed;
+}
+
+.motion-toggle.is-off .icon {
+  opacity: 0.62;
+}
+
+.motion-toggle.is-off::after {
+  content: '';
+  position: absolute;
+  width: 21px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-42deg);
+  pointer-events: none;
+}
+
 .menu-toggle {
   display: none;
 }
@@ -4037,13 +4061,14 @@ dialog::backdrop {
 
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
-  html {
+
+  html:not([data-motion="full"]) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion="full"]) *,
+html:not([data-motion="full"]) *::before,
+html:not([data-motion="full"]) *::after {
     animation-duration: 0.001ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
@@ -4052,43 +4077,44 @@ dialog::backdrop {
     scroll-behavior: auto !important;
   }
 
-  .js .reveal {
+  html:not([data-motion="full"]) .js .reveal {
     opacity: 1 !important;
     transform: none !important;
   }
 
-  .js .skill-chip {
+  html:not([data-motion="full"]) .js .skill-chip {
     opacity: 1 !important;
     animation: none !important;
   }
 
-  .marquee {
+  html:not([data-motion="full"]) .marquee {
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-  .marquee-track {
+  html:not([data-motion="full"]) .marquee-track {
     width: auto;
     flex-wrap: wrap;
     justify-content: center;
     animation: none;
   }
 
-  .marquee-group {
+  html:not([data-motion="full"]) .marquee-group {
     flex-wrap: wrap;
     justify-content: center;
     row-gap: 10px;
     padding: 0 16px;
   }
 
-  .marquee-group[aria-hidden='true'] {
+  html:not([data-motion="full"]) .marquee-group[aria-hidden='true'] {
     display: none;
   }
 
-  .hero-card,
-  .hero-float {
+  html:not([data-motion="full"]) .hero-card,
+html:not([data-motion="full"]) .hero-float {
     transform: rotate(var(--rot, 0deg));
   }
+
 }
 
 /* ==========================================================================
@@ -4280,21 +4306,23 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-card img,
-  .hero-orbit,
-  .hero-orb--one,
-  .hero-orb--two,
-  .hero-visual.is-visible .hero-float {
+
+  html:not([data-motion="full"]) .hero-card img,
+html:not([data-motion="full"]) .hero-orbit,
+html:not([data-motion="full"]) .hero-orb--one,
+html:not([data-motion="full"]) .hero-orb--two,
+html:not([data-motion="full"]) .hero-visual.is-visible .hero-float {
     animation: none !important;
   }
-  .hero-visual.is-visible .hero-card,
-  .js .hero-title.is-visible .hero-title-line,
-  .contact-cards.is-visible .contact-card,
-  .contact-socials.is-visible .social-link,
-  .about-facts.is-visible .about-fact,
-  .skills-panel.is-visible .skills-tab {
+  html:not([data-motion="full"]) .hero-visual.is-visible .hero-card,
+html:not([data-motion="full"]) .js .hero-title.is-visible .hero-title-line,
+html:not([data-motion="full"]) .contact-cards.is-visible .contact-card,
+html:not([data-motion="full"]) .contact-socials.is-visible .social-link,
+html:not([data-motion="full"]) .about-facts.is-visible .about-fact,
+html:not([data-motion="full"]) .skills-panel.is-visible .skills-tab {
     animation: none !important;
   }
+
 }
 
 /* ==========================================================================
@@ -4366,10 +4394,12 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-facts.is-visible .about-fact,
-  .skills-panel.is-visible .skills-tab,
-  .js .section-title.reveal,
-  .about-frame img {
+
+  html:not([data-motion="full"]) .about-facts.is-visible .about-fact,
+html:not([data-motion="full"]) .skills-panel.is-visible .skills-tab,
+html:not([data-motion="full"]) .js .section-title.reveal,
+html:not([data-motion="full"]) .about-frame img {
     animation: none !important;
   }
+
 }
