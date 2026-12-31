@@ -1,5 +1,47 @@
 [
   {
+    "id": "camohunt",
+    "title_en": "Camo Hunt! — Hidden Character Web Game",
+    "title_id": "Camo Hunt! — Game Web Cari Karakter Tersembunyi",
+    "desc_en": "A hide-and-seek browser game where players spot camouflaged chameleons across illustrated scenes, with levels, timer, hints, and leaderboards.",
+    "desc_id": "Game browser petualangan mencari karakter berkamuflase di balik ilustrasi, lengkap dengan level, timer, petunjuk, dan papan peringkat.",
+    "detailed_desc_en": "Camo Hunt! is a fan-made hidden-object web game inspired by Meccha Chameleon. Players search 10 themed levels — from a playroom and kitchen to a forest — for camouflaged chameleons blended into illustrated scenes.\n\nThe game combines 50 stages with lives, countdown timers, scoring, hints, zoom/pan controls, and a five-stage flow per level. I built the game logic, UI interactions, audio feedback, Firebase Authentication, player progress, leaderboard, and room-based multiplayer features so progress and scores persist across sessions.\n\nPlayable demo: https://muhirabazram.github.io/CamoHunt/ — Source: https://github.com/Muhirabazram/CamoHunt",
+    "detailed_desc_id": "Camo Hunt! adalah game web hidden-object buatan penggemar yang terinspirasi dari Meccha Chameleon. Pemain menjelajahi 10 level bertema — dari ruang bermain dan dapur hingga hutan — untuk menemukan karakter berkamuflase yang menyatu dengan ilustrasi.\n\nGame ini menghadirkan 50 tahap dengan sistem nyawa, timer mundur, skor, petunjuk, kontrol zoom/pan, serta lima tahap per level. Saya membangun logika permainan, interaksi antarmuka, efek audio, Firebase Authentication, progres pemain, leaderboard, dan fitur room agar progres serta skor tersimpan antar sesi.\n\nDemo langsung: https://muhirabazram.github.io/CamoHunt/ — Kode sumber: https://github.com/Muhirabazram/CamoHunt",
+    "categories": [
+      "web"
+    ],
+    "tools": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "Web Audio API",
+      "JSON"
+    ],
+    "tags": [
+      "Web Game",
+      "Hidden Object",
+      "Camouflage",
+      "Interactive UI",
+      "Firebase",
+      "Leaderboard"
+    ],
+    "date": "2026-07-19",
+    "featured": false,
+    "thumbnail": "assets/img/portfolio/camohunt-thumb.webp",
+    "media_type": "image",
+    "media_url": "assets/img/portfolio/camohunt-large.webp",
+    "gallery": [
+      "assets/img/portfolio/camohunt-gallery-01.webp",
+      "assets/img/portfolio/camohunt-gallery-02.webp",
+      "assets/img/portfolio/camohunt-gallery-03.webp",
+      "assets/img/portfolio/camohunt-gallery-04.webp",
+      "assets/img/portfolio/camohunt-gallery-05.webp"
+    ],
+    "project_url": "https://github.com/Muhirabazram/CamoHunt"
+  },
+  {
     "id": "babakaran-sate",
     "title_en": "Casual Gathering Aftermovie: Backyard BBQ Cinematic",
     "title_id": "Aftermovie Kumpul Santai: Backyard BBQ Sinematik",
