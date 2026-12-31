@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/admin.css?v=2.2.0">
 </head>
 <body class="adm-body">
 
@@ -199,7 +199,7 @@
                 </button>
                 <button type="button" class="adm-quick" data-quick="skills">
                   <span class="adm-quick-icon"><i class="bi bi-bar-chart-line-fill"></i></span>
-                  <span><strong>Kelola keahlian</strong><small>Atur kategori, alat, dan level</small></span>
+                  <span><strong>Kelola keahlian</strong><small>Atur kategori dan daftar alat</small></span>
                   <i class="bi bi-arrow-up-right"></i>
                 </button>
                 <button type="button" class="adm-quick" data-quick="analytics">
@@ -510,7 +510,7 @@
             <div class="adm-card-head">
               <div>
                 <p class="adm-eyebrow">Panel keahlian</p>
-                <h2>Kategori &amp; level kemampuan</h2>
+                <h2>Kategori &amp; daftar alat</h2>
                 <p class="adm-card-desc" id="skillsMeta">—</p>
               </div>
               <button type="button" class="adm-btn adm-btn--primary" id="btnAddCategory">
@@ -537,6 +537,9 @@
                   <option value="id">Bahasa Indonesia</option>
                   <option value="en">English</option>
                 </select>
+                <button type="button" class="adm-btn adm-btn--soft adm-btn--sm" id="btnExportAnalyticsCsv" title="Ekspor log sesuai rentang dan bahasa aktif">
+                  <i class="bi bi-filetype-csv"></i><span>Ekspor CSV</span>
+                </button>
                 <button type="button" class="adm-btn adm-btn--soft adm-btn--sm" id="btnRefreshAnalytics">
                   <span class="adm-btn-spinner" aria-hidden="true"></span>
                   <i class="bi bi-arrow-clockwise"></i><span>Muat ulang</span>
@@ -656,7 +659,7 @@
                 </div>
                 <div class="adm-backup-tile">
                   <span class="adm-backup-icon"><i class="bi bi-filetype-json"></i></span>
-                  <div><strong>skills-data.json</strong><small>Hanya kategori &amp; level keahlian.</small></div>
+                  <div><strong>skills-data.json</strong><small>Hanya kategori &amp; daftar keahlian.</small></div>
                   <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" id="btnDownloadSkills"><i class="bi bi-download"></i><span>Unduh</span></button>
                 </div>
                 <div class="adm-backup-tile">
@@ -790,14 +793,7 @@
       <div class="adm-field">
         <label for="skillName">Nama alat / keahlian <span class="req">*</span></label>
         <input type="text" id="skillName" class="adm-input" placeholder="contoh: Blender" maxlength="60">
-      </div>
-      <div class="adm-field">
-        <div class="adm-label-row">
-          <label for="skillLevel">Tingkat kemampuan</label>
-          <output id="skillLevelOutput" class="adm-level-output">80%</output>
-        </div>
-        <input type="range" id="skillLevel" class="adm-range" min="0" max="100" step="5" value="80">
-        <div class="adm-range-scale"><span>Pemula</span><span>Mahir</span><span>Ahli</span></div>
+        <small class="adm-hint">Cukup tuliskan nama aplikasi, alat, atau keahlian. Persentase tidak ditampilkan di situs.</small>
       </div>
       <div class="adm-dialog-actions">
         <button type="button" class="adm-btn adm-btn--ghost" data-close-dialog="skillDialog">Batal</button>
@@ -816,6 +812,6 @@
   <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/admin.js?v=2.2.0"></script>
 </body>
 </html>

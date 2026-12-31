@@ -64,8 +64,8 @@ Admin memiliki lima tab utama:
 
 1. **Dashboard** — ringkasan jumlah proyek, kategori, keahlian, status draf, kesehatan data, proyek terbaru, dan riwayat publikasi.
 2. **Proyek** — daftar, pencarian, filter kategori, tambah, edit, duplikat, hapus, dan tandai unggulan.
-3. **Keahlian** — kelola kategori skill, item, dan level 0–100.
-4. **Analitik** — grafik dan tabel kunjungan privasi-safe.
+3. **Keahlian** — kelola kategori skill dan daftar nama alat/kemampuan.
+4. **Analitik** — grafik, tabel, dan ekspor CSV kunjungan privasi-safe.
 5. **Pengaturan** — koneksi GitHub, publikasi, sinkronisasi remote, backup, ekspor, dan impor.
 
 Di layar kecil, gunakan tombol menu di kiri atas untuk membuka sidebar.
@@ -312,12 +312,12 @@ Setiap kategori memiliki:
 - ID,
 - judul EN/ID,
 - ikon Bootstrap Icons,
-- daftar item dengan nama dan level.
+- daftar item berupa nama alat/kemampuan.
 
 Operasi:
 
 - **Tambah kategori:** isi ID, judul EN/ID, dan kelas ikon seperti `bi-code-slash`.
-- **Tambah item:** isi nama skill dan geser level 0–100.
+- **Tambah item:** cukup isi nama skill/alat; persentase tidak dipakai.
 - **Edit item/kategori:** ubah lalu simpan dialog.
 - **Hapus item/kategori:** ada konfirmasi.
 
@@ -343,6 +343,7 @@ Filter:
 - Rentang: **7 hari**, **30 hari**, **90 hari**, atau **Semua**.
 - Bahasa: semua, Indonesia, atau English.
 - **Muat ulang** mengambil ulang data Firestore.
+- **Ekspor CSV** mengunduh seluruh log pada rentang dan bahasa yang sedang aktif (bukan hanya 30 baris tabel), dengan BOM UTF-8 agar rapi dibuka di Excel.
 
 Jika Firestore menolak akses, panel menampilkan pesan Indonesia dan tombol **Coba lagi**. Tabel dan grafik tidak akan membuat halaman admin blank.
 

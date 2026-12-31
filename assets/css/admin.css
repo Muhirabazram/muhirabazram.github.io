@@ -989,14 +989,12 @@ button.adm-recent-item { width: 100%; text-align: left; color: inherit; }
 .adm-skill-title span { color: var(--text-soft); font-size: 0.72rem; overflow-wrap: anywhere; }
 .adm-skill-title code { width: fit-content; font-size: 0.62rem; margin-top: 2px; }
 .adm-skill-actions { display: flex; gap: 2px; flex: none; }
-.adm-skill-list { display: flex; flex-direction: column; gap: 11px; flex: 1; }
-.adm-skill-row { display: flex; flex-direction: column; gap: 5px; }
-.adm-skill-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.adm-skill-row-name { font-size: 0.78rem; font-weight: 600; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.adm-skill-list { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.adm-skill-row { display: flex; align-items: center; min-width: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.018); transition: border-color .2s, background-color .2s; }
+.adm-skill-row:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.03); }
+.adm-skill-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }
+.adm-skill-row-name { font-size: 0.8rem; font-weight: 650; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
 .adm-skill-row-side { display: flex; align-items: center; gap: 5px; flex: none; }
-.adm-level-badge { font-size: 0.68rem; font-weight: 700; color: var(--accent-text); background: var(--accent-soft); padding: 1px 7px; border-radius: 99px; border: 1px solid rgba(200, 255, 77, 0.2); }
-.adm-skill-bar { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-.adm-skill-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a6e62c, var(--accent)); }
 .adm-skill-empty { padding: 16px 10px; text-align: center; color: var(--text-soft); font-size: 0.75rem; border: 1px dashed var(--border); border-radius: 11px; }
 .adm-skill-foot { padding-top: 2px; }
 

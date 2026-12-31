@@ -175,7 +175,9 @@ window.PortfolioI18n = {
     contact: {
       label: '06 — Contact',
       title: "Have a project in mind? Let's build something.",
-      lead: 'Whether you need a website, a 3D scene, a visual identity, or a video edit — send me a short brief and I usually reply within 1–2 days.',
+      lead: 'Whether you need a website, a 3D scene, a visual identity, or a video edit — send me a short brief by email and I usually reply within 1–2 days.',
+      emailCta: 'Email me directly',
+      linkedinCta: 'Message on LinkedIn',
       emailLabel: 'Email',
       locationLabel: 'Based in',
       locationValue: 'Bandung, West Java, Indonesia',
@@ -385,7 +387,9 @@ window.PortfolioI18n = {
     contact: {
       label: '06 — Kontak',
       title: 'Punya ide proyek? Mari kita wujudkan bersama.',
-      lead: 'Baik Anda membutuhkan situs web, adegan 3D, identitas visual, maupun editing video — kirimkan brief singkat dan saya biasanya membalas dalam 1–2 hari.',
+      lead: 'Baik Anda membutuhkan situs web, adegan 3D, identitas visual, maupun editing video — kirimkan brief singkat lewat email dan saya biasanya membalas dalam 1–2 hari.',
+      emailCta: 'Email saya langsung',
+      linkedinCta: 'Pesan lewat LinkedIn',
       emailLabel: 'Email',
       locationLabel: 'Berbasis di',
       locationValue: 'Bandung, Jawa Barat, Indonesia',

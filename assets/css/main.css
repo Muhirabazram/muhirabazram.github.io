@@ -1101,7 +1101,8 @@ html[data-theme='light'] .theme-toggle .icon-sun {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 44s linear infinite;
+  will-change: transform;
+  animation: marquee 28s linear infinite;
 }
 
 .marquee:hover .marquee-track {
@@ -2373,13 +2374,26 @@ html[data-theme='light'] .theme-toggle .icon-sun {
 .contact-grid {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(32px, 5vw, 72px);
+  gap: clamp(28px, 4vw, 48px);
+  max-width: 980px;
+  margin-inline: auto;
 }
 
 .contact-info {
   min-width: 0;
+}
+
+.contact-direct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -4px 0 26px;
+}
+
+.contact-direct-actions .btn {
+  min-height: 50px;
 }
 
 .contact-lead {
@@ -2392,8 +2406,9 @@ html[data-theme='light'] .theme-toggle .icon-sun {
 
 .contact-cards {
   display: grid;
-  gap: 11px;
-  margin-bottom: 26px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
 }
 
 .contact-card {
@@ -3557,15 +3572,20 @@ dialog::backdrop {
 
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 34px;
   }
 
   .contact-info {
-    max-width: 680px;
+    max-width: 720px;
+    margin-inline: auto;
   }
 
-  .contact-form-card {
-    max-width: 720px;
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-direct-actions .btn {
+    flex: 1 1 220px;
   }
 
   .footer-grid {
@@ -4270,7 +4290,86 @@ dialog::backdrop {
   .hero-visual.is-visible .hero-card,
   .js .hero-title.is-visible .hero-title-line,
   .contact-cards.is-visible .contact-card,
-  .contact-socials.is-visible .social-link {
+  .contact-socials.is-visible .social-link,
+  .about-facts.is-visible .about-fact,
+  .skills-panel.is-visible .skills-tab {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Scroll choreography v2.2 — assets enter with their section
+   ========================================================================== */
+.js .reveal {
+  transition-duration: 0.82s;
+  transition-timing-function: cubic-bezier(0.18, 0.82, 0.22, 1);
+}
+
+.js .section-label.reveal {
+  transition-duration: 0.62s;
+}
+
+.js .section-title.reveal {
+  transition-duration: 0.9s;
+}
+
+/* About facts appear one-by-one after the about block enters. */
+.about-facts.is-visible .about-fact {
+  animation: scrollCardIn 0.62s var(--ease) backwards;
+}
+.about-facts.is-visible .about-fact:nth-child(2) { animation-delay: 90ms; }
+.about-facts.is-visible .about-fact:nth-child(3) { animation-delay: 180ms; }
+.about-facts.is-visible .about-fact:nth-child(4) { animation-delay: 270ms; }
+
+/* Skill tabs settle in after the panel is revealed. */
+.skills-panel.is-visible .skills-tab {
+  animation: scrollTabIn 0.52s var(--ease-spring) backwards;
+}
+.skills-panel.is-visible .skills-tab:nth-child(2) { animation-delay: 70ms; }
+.skills-panel.is-visible .skills-tab:nth-child(3) { animation-delay: 140ms; }
+.skills-panel.is-visible .skills-tab:nth-child(4) { animation-delay: 210ms; }
+
+@keyframes scrollCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes scrollTabIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Progressive enhancement: true scroll-driven title/image motion in Chromium.
+   Other browsers keep the IntersectionObserver reveal above. */
+@supports (animation-timeline: view()) {
+  .js .section-title.reveal {
+    animation: scrollTitleReveal linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% entry 58%;
+  }
+
+  .about-frame img {
+    animation: scrollImageSettle linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% cover 38%;
+  }
+
+  @keyframes scrollTitleReveal {
+    from { opacity: 0.15; transform: translateY(34px); letter-spacing: -0.055em; }
+    to { opacity: 1; transform: translateY(0); letter-spacing: -0.035em; }
+  }
+
+  @keyframes scrollImageSettle {
+    from { transform: scale(1.13) translateY(-1.5%); }
+    to { transform: scale(1) translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-facts.is-visible .about-fact,
+  .skills-panel.is-visible .skills-tab,
+  .js .section-title.reveal,
+  .about-frame img {
     animation: none !important;
   }
 }

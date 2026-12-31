@@ -537,9 +537,9 @@
 
   function revealNodesNearViewport() {
     revealFallbackFrame = 0;
-    // A slightly generous line also catches short last-section elements and
+    // Reveal once the top edge actually enters the viewport. This also catches
     // fast scroll jumps that can skip an IntersectionObserver threshold.
-    const triggerLine = window.innerHeight * 1.06;
+    const triggerLine = window.innerHeight * 0.995;
     $$('.reveal:not(.is-visible)').forEach((node) => {
       const rect = node.getBoundingClientRect();
       if (rect.top < triggerLine) node.classList.add('is-visible');

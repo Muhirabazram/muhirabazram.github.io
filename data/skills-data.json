@@ -6,20 +6,16 @@
     "icon": "bi-code-slash",
     "items": [
       {
-        "name": "HTML & CSS",
-        "level": 80
+        "name": "HTML & CSS"
       },
       {
-        "name": "JavaScript",
-        "level": 65
+        "name": "JavaScript"
       },
       {
-        "name": "PHP",
-        "level": 60
+        "name": "PHP"
       },
       {
-        "name": "Laravel",
-        "level": 70
+        "name": "Laravel"
       }
     ]
   },
@@ -30,20 +26,16 @@
     "icon": "bi-bezier2",
     "items": [
       {
-        "name": "Photoshop",
-        "level": 65
+        "name": "Photoshop"
       },
       {
-        "name": "Adobe Illustrator",
-        "level": 65
+        "name": "Adobe Illustrator"
       },
       {
-        "name": "CorelDRAW",
-        "level": 75
+        "name": "CorelDRAW"
       },
       {
-        "name": "Canva",
-        "level": 100
+        "name": "Canva"
       }
     ]
   },
@@ -54,20 +46,16 @@
     "icon": "bi-camera-reels",
     "items": [
       {
-        "name": "Adobe Lightroom",
-        "level": 70
+        "name": "Adobe Lightroom"
       },
       {
-        "name": "Adobe Premiere",
-        "level": 65
+        "name": "Adobe Premiere"
       },
       {
-        "name": "Adobe After Effects",
-        "level": 65
+        "name": "Adobe After Effects"
       },
       {
-        "name": "CapCut",
-        "level": 100
+        "name": "CapCut"
       }
     ]
   },
@@ -78,20 +66,16 @@
     "icon": "bi-vector-pen",
     "items": [
       {
-        "name": "Blender",
-        "level": 80
+        "name": "Blender"
       },
       {
-        "name": "Adobe Animate",
-        "level": 65
+        "name": "Adobe Animate"
       },
       {
-        "name": "IbisPaint",
-        "level": 90
+        "name": "IbisPaint"
       },
       {
-        "name": "PixelLab",
-        "level": 90
+        "name": "PixelLab"
       }
     ]
   }

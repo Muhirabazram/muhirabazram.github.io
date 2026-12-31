@@ -92,11 +92,6 @@
     const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
     return m ? m[1] : '';
   }
-  function clampLevel(value) {
-    const n = Number(value);
-    if (!Number.isFinite(n)) return 0;
-    return Math.min(100, Math.max(0, Math.round(n)));
-  }
   function formatBytes(bytes) {
     const n = Number(bytes) || 0;
     if (n < 1024) return `${n} B`;
@@ -240,8 +235,7 @@
   function cleanSkillCategory(raw) {
     const c = raw && typeof raw === 'object' ? raw : {};
     const items = (Array.isArray(c.items) ? c.items : []).map((it) => ({
-      name: str(it && it.name).trim(),
-      level: clampLevel(it && it.level)
+      name: str(it && it.name).trim()
     })).filter((it) => it.name);
     return {
       id: str(c.id).trim(),
@@ -2089,12 +2083,10 @@
             <div class="adm-skill-row-head">
               <span class="adm-skill-row-name">${esc(it.name)}</span>
               <span class="adm-skill-row-side">
-                <span class="adm-level-badge">${it.level}%</span>
                 <button type="button" class="adm-mini-btn" data-skill-action="edit-item" data-cat="${ci}" data-item="${ii}" title="Edit ${esc(it.name)}" aria-label="Edit ${esc(it.name)}"><i class="bi bi-pencil"></i></button>
                 <button type="button" class="adm-mini-btn is-danger" data-skill-action="delete-item" data-cat="${ci}" data-item="${ii}" title="Hapus ${esc(it.name)}" aria-label="Hapus ${esc(it.name)}"><i class="bi bi-x-lg"></i></button>
               </span>
             </div>
-            <div class="adm-skill-bar" role="presentation"><div class="adm-skill-fill" style="width:${clampLevel(it.level)}%"></div></div>
           </div>`).join('')
         : '<div class="adm-skill-empty">Belum ada item keahlian di kategori ini.</div>';
       return `<article class="adm-skill-card" data-cat-index="${ci}">
@@ -2174,9 +2166,6 @@
     $('#skillDialogTitle').textContent = editing ? 'Edit keahlian' : 'Tambah keahlian';
     $('#skillDialogSub').textContent = `Kategori: ${cat.title_id || cat.title_en}`;
     $('#skillName').value = item ? item.name : '';
-    const level = item ? clampLevel(item.level) : 80;
-    $('#skillLevel').value = String(level);
-    $('#skillLevelOutput').textContent = `${level}%`;
     openDialog($('#skillDialog'));
     setTimeout(() => { const f = $('#skillName'); if (f) f.focus(); }, 40);
   }
@@ -2188,15 +2177,14 @@
     const cat = state.skills[catIndex];
     if (!cat) { closeDialog($('#skillDialog')); return; }
     const name = $('#skillName').value.trim();
-    const level = clampLevel($('#skillLevel').value);
     if (!name) { toast('Nama alat atau keahlian wajib diisi.', 'error'); $('#skillName').focus(); return; }
     if (cat.items.some((it, i) => i !== editIndex && it.name.toLowerCase() === name.toLowerCase())) {
       toast(`“${name}” sudah ada di kategori ini.`, 'error');
       $('#skillName').focus();
       return;
     }
-    if (editIndex >= 0 && editIndex < cat.items.length) cat.items[editIndex] = { name, level };
-    else cat.items.push({ name, level });
+    if (editIndex >= 0 && editIndex < cat.items.length) cat.items[editIndex] = { name };
+    else cat.items.push({ name });
     closeDialog($('#skillDialog'));
     recomputeDirty();
     renderSkills();
@@ -2211,7 +2199,7 @@
     if (!item) return;
     const ok = await askConfirm({
       title: 'Hapus item keahlian?',
-      html: `<p>Item <strong>${esc(item.name)}</strong> (${item.level}%) akan dihapus dari kategori <strong>${esc(cat.title_id || cat.title_en)}</strong> pada draf.</p>`,
+      html: `<p>Item <strong>${esc(item.name)}</strong> akan dihapus dari kategori <strong>${esc(cat.title_id || cat.title_en)}</strong> pada draf.</p>`,
       confirmLabel: 'Hapus item', danger: true
     });
     if (!ok) return;
@@ -2628,6 +2616,53 @@
         </table>
       </div>`;
     renderAnalyticsCharts({ series, browsers, referrers, languages, oses });
+  }
+
+  function csvCell(value) {
+    const text = value == null ? '' : String(value);
+    return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  }
+
+  function exportAnalyticsCsvFile() {
+    if (!state.analytics.loaded) {
+      toast('Data analitik belum dimuat. Muat ulang analitik terlebih dahulu.', 'warn');
+      return;
+    }
+    if (state.analytics.error) {
+      toast('Analitik sedang error. Perbaiki/muat ulang sebelum mengekspor.', 'error');
+      return;
+    }
+    const rows = filteredAnalyticsLogs();
+    if (!rows.length) {
+      toast('Tidak ada log pada rentang dan bahasa aktif untuk diekspor.', 'warn');
+      return;
+    }
+
+    const headers = [
+      'Waktu Lokal', 'Waktu ISO', 'Halaman', 'Browser', 'Sistem Operasi',
+      'Referrer', 'Zona Waktu', 'Locale', 'Bahasa', 'Pengunjung Baru', 'ID Log'
+    ];
+    const lines = [headers.map(csvCell).join(',')];
+    rows.forEach((log) => {
+      lines.push([
+        formatDateTime(log.timestamp),
+        log.timestamp instanceof Date && !Number.isNaN(log.timestamp.getTime()) ? log.timestamp.toISOString() : '',
+        log.page,
+        log.browser,
+        log.os,
+        log.referrer,
+        log.timezone,
+        log.localeRegion,
+        log.language,
+        log.isNew ? 'Baru' : 'Kembali',
+        log.id
+      ].map(csvCell).join(','));
+    });
+
+    // BOM membantu Excel membaca UTF-8 (termasuk karakter Indonesia) dengan benar.
+    const csv = `﻿${lines.join('\r\n')}\r\n`;
+    downloadTextFile(`muhirabazram-visitor-logs-${timestampSlug()}.csv`, csv, 'text/csv');
+    toast(`${formatNumber(rows.length)} log kunjungan diekspor sebagai CSV/Excel.`, 'success', 4200);
   }
 
   /* ------------------------------------------------------------------------
@@ -3381,8 +3416,6 @@
     const categoryForm = $('#categoryForm'); if (categoryForm) categoryForm.addEventListener('submit', onCategorySubmit);
     const skillForm = $('#skillForm'); if (skillForm) skillForm.addEventListener('submit', onSkillSubmit);
     const catIcon = $('#catIcon'); if (catIcon) catIcon.addEventListener('input', () => updateCategoryIconPreview(catIcon.value));
-    const skillLevel = $('#skillLevel');
-    if (skillLevel) skillLevel.addEventListener('input', () => { const out = $('#skillLevelOutput'); if (out) out.textContent = `${clampLevel(skillLevel.value)}%`; });
 
     // Analytics
     $$('.adm-range-btn').forEach((btn) => btn.addEventListener('click', () => {
@@ -3393,6 +3426,7 @@
     const analyticsLang = $('#analyticsLang');
     if (analyticsLang) analyticsLang.addEventListener('change', () => { state.analytics.lang = analyticsLang.value; renderAnalytics(); });
     const refreshAnalytics = $('#btnRefreshAnalytics'); if (refreshAnalytics) refreshAnalytics.addEventListener('click', () => loadAnalytics());
+    const exportAnalyticsCsv = $('#btnExportAnalyticsCsv'); if (exportAnalyticsCsv) exportAnalyticsCsv.addEventListener('click', exportAnalyticsCsvFile);
     const analyticsContent = $('#analyticsContent');
     if (analyticsContent) analyticsContent.addEventListener('click', (event) => {
       const btn = event.target.closest('[data-analytics-action]');

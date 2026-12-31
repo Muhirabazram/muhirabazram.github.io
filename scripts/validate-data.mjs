@@ -197,8 +197,10 @@ if (Array.isArray(skills)) {
     if (!Array.isArray(category.items)) fail(`${ctx}: items harus array`);
     else category.items.forEach((item, i) => {
       if (!isNonEmptyString(item?.name)) fail(`${ctx}: items[${i}].name kosong`);
-      const level = Number(item?.level);
-      if (!Number.isFinite(level) || level < 0 || level > 100) fail(`${ctx}: items[${i}].level harus 0–100`);
+      if (item?.level !== undefined) {
+        const level = Number(item.level);
+        if (!Number.isFinite(level) || level < 0 || level > 100) fail(`${ctx}: items[${i}].level, bila ada, harus 0–100`);
+      }
     });
   });
 }

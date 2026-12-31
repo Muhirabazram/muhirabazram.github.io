@@ -30,7 +30,7 @@ Situs live: <https://muhirabazram.github.io/>
   - deep link `#project/<id>`,
   - salin tautan proyek.
 - Animasi ringan berbasis IntersectionObserver dan menghormati `prefers-reduced-motion`.
-- Form kontak Web3Forms, salin email, toast, dan fallback gambar rusak.
+- Kontak langsung lewat email/LinkedIn, salin email, toast, dan fallback gambar rusak.
 - SEO lengkap: canonical, Open Graph, Twitter Card, JSON-LD, `robots.txt`, dan `sitemap.xml`.
 - Halaman 404 mandiri yang tetap bergaya situs.
 
@@ -50,7 +50,7 @@ Situs live: <https://muhirabazram.github.io/>
 - Publikasi atomik ke GitHub melalui Git Data API:
   - semua data + aset dikirim dalam satu commit,
   - deteksi konflik remote sebelum menimpa perubahan orang lain.
-- Backup JSON, ekspor `portfolio-data.json`/`skills-data.json`, dan impor dengan validasi.
+- Backup JSON, ekspor `portfolio-data.json`/`skills-data.json`, ekspor log kunjungan CSV/Excel, dan impor dengan validasi.
 - Analitik privasi-safe dengan Chart.js.
 - Penyimpanan token GitHub default di `sessionStorage`, dengan opsi “ingat di perangkat ini” (`localStorage`).
 - Idle timeout dan peringatan sebelum meninggalkan halaman saat ada draf.
@@ -65,7 +65,6 @@ Situs live: <https://muhirabazram.github.io/>
 - [Chart.js](https://www.chartjs.org/) `4.4.7` via CDN untuk grafik admin.
 - [Bootstrap Icons](https://icons.getbootstrap.com/) di-host lokal untuk admin.
 - GitHub Pages + GitHub Git Data API untuk publikasi admin.
-- Web3Forms untuk form kontak.
 - Font variable self-host:
   - Space Grotesk,
   - Plus Jakarta Sans.
@@ -208,12 +207,12 @@ Aturan:
   "title_id": "Pengembangan Web, Frontend & Backend",
   "icon": "bi-code-slash",
   "items": [
-    { "name": "JavaScript", "level": 65 }
+    { "name": "JavaScript" }
   ]
 }
 ```
 
-`level` bernilai 0–100.
+Item keahlian hanya menyimpan nama alat/kemampuan; persentase tidak ditampilkan di situs maupun admin.
 
 ---
 
