@@ -88,7 +88,7 @@ Tidak ada langkah `npm install` atau build untuk menjalankan situs.
 ├── firestore.rules             # Aturan Firestore untuk analytics
 ├── data/
 │   ├── portfolio-data.json     # 31 proyek, skema v2
-│   └── skills-data.json        # 4 kategori keahlian
+│   └── skills-data.json        # 5 kategori keahlian
 ├── assets/
 │   ├── css/
 │   │   ├── main.css            # Style situs publik

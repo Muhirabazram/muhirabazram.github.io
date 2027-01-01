@@ -5,18 +5,36 @@
     "title_id": "Pengembangan Web, Frontend & Backend",
     "icon": "bi-code-slash",
     "items": [
-      {
-        "name": "HTML & CSS"
-      },
-      {
-        "name": "JavaScript"
-      },
-      {
-        "name": "PHP"
-      },
-      {
-        "name": "Laravel"
-      }
+      { "name": "HTML5 & CSS3" },
+      { "name": "JavaScript" },
+      { "name": "PHP" },
+      { "name": "Laravel" },
+      { "name": "React" },
+      { "name": "Tailwind CSS" },
+      { "name": "Vite" },
+      { "name": "PostgreSQL" },
+      { "name": "REST API" },
+      { "name": "Laravel Sanctum" },
+      { "name": "Firebase Authentication & Cloud Firestore" },
+      { "name": "Web Audio API" },
+      { "name": "JSON" },
+      { "name": "Git & GitHub" },
+      { "name": "Maatwebsite Excel & PHPWord" }
+    ]
+  },
+  {
+    "id": "mobile-dev",
+    "title_en": "Mobile & Android Development",
+    "title_id": "Pengembangan Mobile & Android",
+    "icon": "bi-phone",
+    "items": [
+      { "name": "Android Studio" },
+      { "name": "Kotlin" },
+      { "name": "XML Layout" },
+      { "name": "Material Components" },
+      { "name": "Gradle" },
+      { "name": "SharedPreferences" },
+      { "name": "Gson" }
     ]
   },
   {
@@ -25,18 +43,10 @@
     "title_id": "Desain & Seni Vektor",
     "icon": "bi-bezier2",
     "items": [
-      {
-        "name": "Photoshop"
-      },
-      {
-        "name": "Adobe Illustrator"
-      },
-      {
-        "name": "CorelDRAW"
-      },
-      {
-        "name": "Canva"
-      }
+      { "name": "Photoshop" },
+      { "name": "Adobe Illustrator" },
+      { "name": "CorelDRAW" },
+      { "name": "Canva" }
     ]
   },
   {
@@ -45,18 +55,10 @@
     "title_id": "Produksi Media & Video",
     "icon": "bi-camera-reels",
     "items": [
-      {
-        "name": "Adobe Lightroom"
-      },
-      {
-        "name": "Adobe Premiere"
-      },
-      {
-        "name": "Adobe After Effects"
-      },
-      {
-        "name": "CapCut"
-      }
+      { "name": "Adobe Lightroom" },
+      { "name": "Adobe Premiere" },
+      { "name": "Adobe After Effects" },
+      { "name": "CapCut" }
     ]
   },
   {
@@ -65,18 +67,11 @@
     "title_id": "3D & Kreatif",
     "icon": "bi-vector-pen",
     "items": [
-      {
-        "name": "Blender"
-      },
-      {
-        "name": "Adobe Animate"
-      },
-      {
-        "name": "IbisPaint"
-      },
-      {
-        "name": "PixelLab"
-      }
+      { "name": "Blender" },
+      { "name": "Adobe Animate" },
+      { "name": "IbisPaint" },
+      { "name": "PixelLab" },
+      { "name": "Mixamo" }
     ]
   }
 ]

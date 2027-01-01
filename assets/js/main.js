@@ -20,6 +20,7 @@
   });
   const SKILL_ICONS = {
     'web-dev': 'code',
+    'mobile-dev': 'phone',
     'design-art': 'palette',
     'media-video': 'film',
     'three-d-creative': 'cube',
