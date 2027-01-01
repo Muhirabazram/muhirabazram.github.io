@@ -28,16 +28,16 @@
     ],
     "date": "2026-12-23",
     "featured": false,
-    "thumbnail": "assets/img/portfolio/kemasdulu-thumb-v2.webp",
+    "thumbnail": "assets/img/portfolio/kemasdulu-thumb-v3.webp",
     "media_type": "image",
-    "media_url": "assets/img/portfolio/kemasdulu-large-v2.webp",
+    "media_url": "assets/img/portfolio/kemasdulu-large-v3.webp",
     "gallery": [
-      "assets/img/portfolio/kemasdulu-gallery-01-v2.webp",
-      "assets/img/portfolio/kemasdulu-gallery-02-v2.webp",
-      "assets/img/portfolio/kemasdulu-gallery-03-v2.webp",
-      "assets/img/portfolio/kemasdulu-gallery-04-v2.webp",
-      "assets/img/portfolio/kemasdulu-gallery-05-v2.webp",
-      "assets/img/portfolio/kemasdulu-gallery-06-v2.webp"
+      "assets/img/portfolio/kemasdulu-gallery-01-v3.webp",
+      "assets/img/portfolio/kemasdulu-gallery-02-v3.webp",
+      "assets/img/portfolio/kemasdulu-gallery-03-v3.webp",
+      "assets/img/portfolio/kemasdulu-gallery-04-v3.webp",
+      "assets/img/portfolio/kemasdulu-gallery-05-v3.webp",
+      "assets/img/portfolio/kemasdulu-gallery-06-v3.webp"
     ],
     "project_url": "https://github.com/alexaagmeliaa/KemasDulu"
   },
