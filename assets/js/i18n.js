@@ -42,6 +42,7 @@ window.PortfolioI18n = {
       chip3d: '3D / Motion',
       chipWeb: 'Web / Code',
       chipPhoto: 'Photo / Design',
+      chipMobile: 'Mobile / App',
       visualLabel: 'Collage of selected creative work',
     },
     marquee: {
@@ -58,7 +59,7 @@ window.PortfolioI18n = {
         focus: 'Focus',
         status: 'Status',
         locationValue: 'Bandung, West Java, Indonesia',
-        focusValue: 'Web, 3D, Design, Photo & Video',
+        focusValue: 'Web, 3D, Mobile, Design, Photo & Video',
         statusValue: 'Open for opportunities',
       },
       portraitAlt: 'Portrait of Muhammad Irfan Abdul Aziz Ramdani',
@@ -69,7 +70,7 @@ window.PortfolioI18n = {
     work: {
       label: '02 — Selected work',
       title: 'Featured projects, picked for range.',
-      desc: 'A quick look at four projects that show how I move between 3D, code, design, and video.',
+      desc: 'A quick look at five projects that show how I move between video, code, design, 3D, and mobile.',
       viewAll: 'View all projects',
       featuredBadge: 'Featured',
     },
@@ -257,6 +258,7 @@ window.PortfolioI18n = {
       chip3d: '3D / Motion',
       chipWeb: 'Web / Kode',
       chipPhoto: 'Foto / Desain',
+      chipMobile: 'Mobile / Aplikasi',
       visualLabel: 'Kolase karya kreatif terpilih',
     },
     marquee: {
@@ -273,7 +275,7 @@ window.PortfolioI18n = {
         focus: 'Fokus',
         status: 'Status',
         locationValue: 'Bandung, Jawa Barat, Indonesia',
-        focusValue: 'Web, 3D, Desain, Foto & Video',
+        focusValue: 'Web, 3D, Mobile, Desain, Foto & Video',
         statusValue: 'Terbuka untuk peluang',
       },
       portraitAlt: 'Foto Muhammad Irfan Abdul Aziz Ramdani',
@@ -284,7 +286,7 @@ window.PortfolioI18n = {
     work: {
       label: '02 — Karya unggulan',
       title: 'Proyek pilihan yang mewakili ragam karya.',
-      desc: 'Sekilas empat proyek yang menunjukkan cara saya berpindah antara 3D, kode, desain, dan video.',
+      desc: 'Sekilas lima proyek yang menunjukkan cara saya berpindah antara video, kode, desain, 3D, dan mobile.',
       viewAll: 'Lihat semua proyek',
       featuredBadge: 'Unggulan',
     },

@@ -12,6 +12,8 @@
   const EMAIL = 'muhammadirfanaar@gmail.com';
   const PAGE_SIZE = 9;
   const CATEGORY_ORDER = ['design', '3ddesign', 'web', 'mobile', 'video', 'photo'];
+  const FEATURED_ORDER = ['babakaran-sate', 'jobportal', 'kartini-poster', 'red-gaming-room', 'kemasdulu'];
+  const HERO_COLLAGE_IDS = ['babakaran-sate', 'jobportal', 'kemasdulu'];
   const SKILL_ICONS = {
     'web-dev': 'code',
     'design-art': 'palette',
@@ -872,26 +874,33 @@
     });
   }
 
-  function getFeaturedFour() {
+  function getFeaturedProjects() {
     const featured = state.projects.filter((p) => p.featured);
-    const rest = sortByDateDesc(state.projects.filter((p) => !p.featured));
-    return featured.concat(rest).slice(0, 4);
+    const ordered = featured.slice().sort((a, b) => {
+      const ai = FEATURED_ORDER.indexOf(a.id);
+      const bi = FEATURED_ORDER.indexOf(b.id);
+      if (ai !== -1 || bi !== -1) {
+        return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+      }
+      return String(b.date || '').localeCompare(String(a.date || ''));
+    });
+    if (ordered.length) return ordered;
+    return sortByDateDesc(state.projects).slice(0, 5);
   }
 
   function updateHeroFromData() {
-    const items = getFeaturedFour();
     const heroImages = [els.heroImgA, els.heroImgB, els.heroImgC];
-    if (items.length) {
-      heroImages.forEach((img, i) => {
-        if (!img) return;
-        const project = items[i % items.length];
-        if (project && project.thumbnail) {
-          img.src = project.thumbnail;
-          delete img.dataset.fallbackApplied;
-          img.classList.remove('img-broken');
-        }
-      });
-    }
+    const fallback = getFeaturedProjects();
+    heroImages.forEach((img, i) => {
+      if (!img) return;
+      const wantedId = HERO_COLLAGE_IDS[i];
+      const project = state.projects.find((p) => p.id === wantedId) || fallback[i % fallback.length];
+      if (project && project.thumbnail) {
+        img.src = project.thumbnail;
+        delete img.dataset.fallbackApplied;
+        img.classList.remove('img-broken');
+      }
+    });
     if (els.statProjects) els.statProjects.textContent = String(state.projects.length);
     if (els.heroProjectCount) els.heroProjectCount.textContent = String(state.projects.length);
     if (els.statDisciplines) {
@@ -916,7 +925,7 @@
         '</div>';
       return;
     }
-    const items = getFeaturedFour();
+    const items = getFeaturedProjects();
     if (!items.length) {
       container.innerHTML =
         '<div class="grid-state" style="grid-column: 1 / -1">' +

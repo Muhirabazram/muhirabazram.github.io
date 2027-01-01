@@ -1009,8 +1009,8 @@
 
     const featured = state.projects.filter((p) => p.featured).length;
     items.push({
-      ok: featured >= 1 && featured <= 4,
-      label: featured === 0 ? 'Belum ada proyek unggulan' : (featured > 4 ? `${featured} proyek unggulan (bento memakai 4 pertama)` : `${featured} proyek unggulan aktif`),
+      ok: featured >= 1 && featured <= 5,
+      label: featured === 0 ? 'Belum ada proyek unggulan' : (featured > 5 ? `${featured} proyek unggulan (bento memakai 5 pertama)` : `${featured} proyek unggulan aktif`),
       detail: featured === 0 ? 'Tandai 1–4 proyek sebagai unggulan agar bento “Karya pilihan” terisi.' : 'Bento unggulan dan prioritas hero mengikuti tanda bintang.'
     });
 

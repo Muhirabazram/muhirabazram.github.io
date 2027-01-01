@@ -178,8 +178,8 @@ if (Array.isArray(projects)) {
   }
 
   const featured = projects.filter((p) => p.featured).length;
-  if (featured < 4) warn(`Jumlah proyek unggulan hanya ${featured}; desain bento menampilkan 4.`);
-  if (featured > 4) warn(`Jumlah proyek unggulan ${featured}; bento utama dirancang untuk 4.`);
+  if (featured < 5) warn(`Jumlah proyek unggulan ${featured}; desain bento menampilkan hingga 5.`);
+  if (featured > 5) warn(`Jumlah proyek unggulan ${featured}; bento utama menampilkan 5 pertama.`);
 }
 
 if (Array.isArray(skills)) {
