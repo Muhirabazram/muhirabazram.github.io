@@ -14,6 +14,10 @@
   const CATEGORY_ORDER = ['design', '3ddesign', 'web', 'mobile', 'video', 'photo'];
   const FEATURED_ORDER = ['babakaran-sate', 'jobportal', 'kartini-poster', 'red-gaming-room', 'kemasdulu'];
   const HERO_COLLAGE_IDS = ['babakaran-sate', 'jobportal', 'kemasdulu'];
+  // Only CamoHunt has a playable demo link shown as an extra button in the modal.
+  const PROJECT_DEMO_URLS = Object.freeze({
+    camohunt: 'https://muhirabazram.github.io/CamoHunt/'
+  });
   const SKILL_ICONS = {
     'web-dev': 'code',
     'design-art': 'palette',
@@ -22,10 +26,8 @@
   };
 
   const root = document.documentElement;
-  const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  let prefersReducedMotion = root.dataset.motion
-    ? root.dataset.motion === 'reduced'
-    : Boolean(reduceMotionQuery && reduceMotionQuery.matches);
+  // Animasi selalu aktif penuh saat halaman dibuka; tidak ada tombol on/off.
+  const prefersReducedMotion = false;
 
   const state = {
     lang: root.dataset.lang === 'id' ? 'id' : 'en',
@@ -378,7 +380,6 @@
     }
 
     updateThemeUI();
-    updateMotionUI();
 
     // Re-render dynamic sections in the new language
     if (state.projectsLoaded || state.loadError) {
@@ -423,27 +424,6 @@
     updateThemeUI();
   }
 
-  function updateMotionUI() {
-    if (!els.motionToggle) return;
-    const motionEnabled = root.dataset.motion !== 'reduced';
-    const label = motionEnabled ? t('a11y.motionOff') : t('a11y.motionOn');
-    els.motionToggle.setAttribute('aria-pressed', String(motionEnabled));
-    els.motionToggle.setAttribute('aria-label', label);
-    els.motionToggle.setAttribute('title', label);
-    els.motionToggle.classList.toggle('is-off', !motionEnabled);
-  }
-
-  function initMotionToggle() {
-    updateMotionUI();
-    if (!els.motionToggle) return;
-    els.motionToggle.addEventListener('click', () => {
-      const next = root.dataset.motion === 'reduced' ? 'full' : 'reduced';
-      try { localStorage.setItem('mira_motion', next); } catch (err) { /* ignore */ }
-      root.dataset.motion = next;
-      window.location.reload();
-    });
-  }
-
   /* ---------- Role ticker ---------- */
   function initRoleTicker() {
     window.clearInterval(state.roleTimer);
@@ -481,7 +461,6 @@
     els.mobileNav = document.getElementById('mobileNav');
     els.mobileBackdrop = document.getElementById('mobileBackdrop');
     els.themeToggle = document.getElementById('themeToggle');
-    els.motionToggle = document.getElementById('motionToggle');
     els.backToTop = document.getElementById('backToTop');
     els.toastRegion = document.getElementById('toastRegion');
     els.heroStage = document.getElementById('heroStage');
@@ -681,7 +660,6 @@
     if (els.themeToggle) {
       els.themeToggle.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark', true));
     }
-    initMotionToggle();
     $$('[data-lang-btn]').forEach((btn) => {
       btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
     });
@@ -1599,8 +1577,14 @@
       ? '<div class="modal-fact"><dt>' + escapeHTML(t('modal.categories')) + '</dt><dd>' + escapeHTML(catLabels.join(', ')) + '</dd></div>'
       : '';
 
+    const demoUrl = PROJECT_DEMO_URLS[p.id] || '';
+    const demoLinkMarkup = demoUrl
+      ? '<a class="btn btn-primary" href="' + escapeHTML(demoUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          icon('play') + '<span>' + escapeHTML(t('modal.demoLink')) + '</span>' +
+        '</a>'
+      : '';
     const projectLinkMarkup = p.project_url
-      ? '<a class="btn btn-primary" href="' + escapeHTML(p.project_url) + '" target="_blank" rel="noopener noreferrer">' +
+      ? '<a class="btn ' + (demoUrl ? 'btn-outline' : 'btn-primary') + '" href="' + escapeHTML(p.project_url) + '" target="_blank" rel="noopener noreferrer">' +
           escapeHTML(t('modal.projectLink')) + icon('external') +
         '</a>'
       : '';
@@ -1635,6 +1619,7 @@
             tagsMarkup +
           '</dl>' +
           '<div class="modal-actions">' +
+            demoLinkMarkup +
             projectLinkMarkup +
             '<button type="button" class="btn btn-outline" data-modal-action="copy-link">' + icon('copy') + '<span>' + escapeHTML(t('modal.copyLink')) + '</span></button>' +
           '</div>' +
@@ -2085,13 +2070,6 @@
 
     loadProjects({ initial: true }).catch(() => {}).finally(() => animateHeroStats());
     loadSkills();
-
-    if (reduceMotionQuery && typeof reduceMotionQuery.addEventListener === 'function') {
-      reduceMotionQuery.addEventListener('change', (event) => {
-        prefersReducedMotion = event.matches;
-        initRoleTicker();
-      });
-    }
   }
 
   if (document.readyState === 'loading') {

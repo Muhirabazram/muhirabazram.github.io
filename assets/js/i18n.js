@@ -4,7 +4,7 @@ window.PortfolioI18n = {
   en: {
     meta: {
       title: 'Muhammad Irfan Abdul Aziz Ramdani — Creative Portfolio',
-      description: 'Portfolio of Muhammad Irfan Abdul Aziz Ramdani (Muhirabazram): web development, 3D design, graphic design, photography, and video editing based in Bandung, Indonesia.',
+      description: 'Portfolio of Muhammad Irfan Abdul Aziz Ramdani (Muhirabazram): web and mobile app development, 3D design, graphic design, photography, and video editing based in Bandung, Indonesia.',
     },
     a11y: {
       skip: 'Skip to main content',
@@ -12,8 +12,6 @@ window.PortfolioI18n = {
       closeMenu: 'Close navigation menu',
       themeToLight: 'Switch to light mode',
       themeToDark: 'Switch to dark mode',
-      motionOn: 'Turn animations on',
-      motionOff: 'Turn animations off',
       switchLang: 'Switch language',
       scrollProgress: 'Page reading progress',
     },
@@ -123,6 +121,7 @@ window.PortfolioI18n = {
       categories: 'Categories',
       tools: 'Tools used',
       tags: 'Tags',
+      demoLink: 'Play the game',
       projectLink: 'Open project',
       openOriginal: 'Open original source',
       copyLink: 'Copy link',
@@ -220,7 +219,7 @@ window.PortfolioI18n = {
   id: {
     meta: {
       title: 'Muhammad Irfan Abdul Aziz Ramdani — Portofolio Kreatif',
-      description: 'Portofolio Muhammad Irfan Abdul Aziz Ramdani (Muhirabazram): pengembangan web, desain 3D, desain grafis, fotografi, dan editing video. Berbasis di Bandung, Indonesia.',
+      description: 'Portofolio Muhammad Irfan Abdul Aziz Ramdani (Muhirabazram): pengembangan web dan aplikasi mobile, desain 3D, desain grafis, fotografi, dan editing video. Berbasis di Bandung, Indonesia.',
     },
     a11y: {
       skip: 'Lewati ke konten utama',
@@ -228,8 +227,6 @@ window.PortfolioI18n = {
       closeMenu: 'Tutup menu navigasi',
       themeToLight: 'Ganti ke mode terang',
       themeToDark: 'Ganti ke mode gelap',
-      motionOn: 'Aktifkan animasi',
-      motionOff: 'Matikan animasi',
       switchLang: 'Ganti bahasa',
       scrollProgress: 'Kemajuan bacaan halaman',
     },
@@ -339,6 +336,7 @@ window.PortfolioI18n = {
       categories: 'Kategori',
       tools: 'Alat yang digunakan',
       tags: 'Tag',
+      demoLink: 'Mainkan game',
       projectLink: 'Buka proyek',
       openOriginal: 'Buka sumber asli',
       copyLink: 'Salin tautan',

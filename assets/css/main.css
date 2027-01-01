@@ -601,30 +601,6 @@ html[data-theme='light'] .theme-toggle .icon-sun {
   display: none;
 }
 
-.motion-toggle {
-  position: relative;
-}
-
-.motion-toggle.is-off {
-  color: var(--text-soft);
-  border-style: dashed;
-}
-
-.motion-toggle.is-off .icon {
-  opacity: 0.62;
-}
-
-.motion-toggle.is-off::after {
-  content: '';
-  position: absolute;
-  width: 21px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  transform: rotate(-42deg);
-  pointer-events: none;
-}
-
 .menu-toggle {
   display: none;
 }

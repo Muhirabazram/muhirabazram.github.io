@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhammad Irfan Abdul Aziz Ramdani — Creative Portfolio</title>
-  <meta id="metaDescription" name="description" content="Portfolio of Muhammad Irfan Abdul Aziz Ramdani (Muhirabazram): web development, 3D design, graphic design, photography, and video editing based in Bandung, Indonesia.">
+  <meta id="metaDescription" name="description" content="Portfolio of Muhammad Irfan Abdul Aziz Ramdani (Muhirabazram): web and mobile app development, 3D design, graphic design, photography, and video editing based in Bandung, Indonesia.">
+  <meta http-equiv="Cache-Control" content="no-cache">
   <meta name="author" content="Muhammad Irfan Abdul Aziz Ramdani">
-  <meta name="keywords" content="Muhammad Irfan Abdul Aziz Ramdani, Muhirabazram, portfolio, web developer, 3D designer, graphic designer, photographer, video editor, Bandung, Indonesia">
+  <meta name="keywords" content="Muhammad Irfan Abdul Aziz Ramdani, Muhirabazram, portfolio, web developer, mobile developer, Android developer, 3D designer, graphic designer, photographer, video editor, Bandung, Indonesia">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" id="themeColorMeta" content="#080b0a">
   <link rel="canonical" id="canonicalLink" href="https://muhirabazram.github.io/">
@@ -18,7 +19,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Muhirabazram Portfolio">
   <meta property="og:title" id="ogTitle" content="Muhammad Irfan Abdul Aziz Ramdani — Creative Portfolio">
-  <meta property="og:description" id="ogDescription" content="Web development, 3D design, graphic design, photography, and video editing from Bandung, Indonesia.">
+  <meta property="og:description" id="ogDescription" content="Web and mobile app development, 3D design, graphic design, photography, and video editing from Bandung, Indonesia.">
   <meta property="og:url" id="ogUrl" content="https://muhirabazram.github.io/">
   <meta property="og:image" content="https://muhirabazram.github.io/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,7 +29,7 @@
   <meta property="og:locale:alternate" id="ogLocaleAlt" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" id="twitterTitle" content="Muhammad Irfan Abdul Aziz Ramdani — Creative Portfolio">
-  <meta name="twitter:description" id="twitterDescription" content="Web development, 3D design, graphic design, photography, and video editing from Bandung, Indonesia.">
+  <meta name="twitter:description" id="twitterDescription" content="Web and mobile app development, 3D design, graphic design, photography, and video editing from Bandung, Indonesia.">
   <meta name="twitter:image" content="https://muhirabazram.github.io/assets/img/og-image.jpg">
 
   <link rel="icon" type="image/png" href="assets/img/favicon2.png">
@@ -36,7 +37,7 @@
 
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=2.2.4">
+  <link rel="stylesheet" href="assets/css/main.css?v=2.2.6">
 
   <!-- Set theme and language before first paint to avoid flashes -->
   <script>
@@ -50,10 +51,8 @@
       root.setAttribute('data-theme', theme);
       root.classList.add('js');
 
-      var motion = null;
-      try { motion = localStorage.getItem('mira_motion'); } catch (e) {}
-      if (motion !== 'full' && motion !== 'reduced') motion = 'full';
-      root.setAttribute('data-motion', motion);
+      // Animasi selalu penuh sejak halaman dibuka (tanpa tombol on/off).
+      root.setAttribute('data-motion', 'full');
 
       var params = new URLSearchParams(window.location.search);
       var langParam = params.get('lang');
@@ -83,7 +82,7 @@
       "addressRegion": "West Java",
       "addressCountry": "ID"
     },
-    "knowsAbout": ["Web Development", "3D Design", "Graphic Design", "Photography", "Video Editing"],
+    "knowsAbout": ["Web Development", "Mobile App Development", "Android Development", "3D Design", "Graphic Design", "Photography", "Video Editing"],
     "sameAs": [
       "https://github.com/Muhirabazram",
       "https://www.instagram.com/muhirabazram/",
@@ -110,7 +109,6 @@
     <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
-    <symbol id="i-motion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5c2.2 0 2.2 3 4.4 3s2.2-3 4.4-3 2.2 3 4.4 3 2.2-3 4.4-3"/><path d="M2.5 15.5c2.2 0 2.2 3 4.4 3s2.2-3 4.4-3 2.2 3 4.4 3 2.2-3 4.4-3"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -164,9 +162,6 @@
           <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="false">ID</button>
         </div>
-        <button type="button" class="icon-btn motion-toggle" id="motionToggle" aria-pressed="true" aria-label="Turn animations off" title="Turn animations off">
-          <svg class="icon" aria-hidden="true"><use href="#i-motion"></use></svg>
-        </button>
         <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light mode" data-i18n-aria="a11y.themeToLight">
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
@@ -692,8 +687,8 @@
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </dialog>
 
-  <script src="assets/js/i18n.js?v=2.2.4" defer></script>
-  <script src="assets/js/main.js?v=2.2.4" defer></script>
-  <script src="assets/js/analytics.js?v=2.2.4" defer></script>
+  <script src="assets/js/i18n.js?v=2.2.6" defer></script>
+  <script src="assets/js/main.js?v=2.2.6" defer></script>
+  <script src="assets/js/analytics.js?v=2.2.6" defer></script>
 </body>
 </html>
