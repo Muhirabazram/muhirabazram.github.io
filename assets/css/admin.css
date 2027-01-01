@@ -1263,3 +1263,46 @@ dialog.adm-dialog[open] { animation: adm-dialog-in 0.26s var(--ease); }
 .adm-project-thumb { cursor: pointer; }
 .adm-analytics-table-wrap .adm-table td { vertical-align: top; }
 
+/* ==========================================================================
+   CV Generator (client-side, local-only)
+   ========================================================================== */
+.adm-cv-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 14px; }
+.adm-cv-grid > .adm-card { min-width: 0; }
+.adm-cv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.adm-cv-form { display: grid; gap: 13px; }
+.cv-privacy { margin-top: 14px; }
+.adm-cv-editor {
+  min-height: 520px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.62;
+  resize: vertical;
+}
+.adm-cv-preview {
+  background: #fff;
+  color: #14181b;
+  padding: clamp(22px, 3.2vw, 46px);
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+.adm-cv-preview h1 { font-family: var(--font-display); font-size: 1.85rem; line-height: 1.15; margin: 0 0 4px; letter-spacing: -0.03em; color: #111; }
+.adm-cv-preview h2 { font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #1f4d35; border-bottom: 1px solid #cbd5cf; padding-bottom: 5px; margin: 22px 0 10px; }
+.adm-cv-preview h3 { font-family: var(--font-display); font-size: 1rem; margin: 14px 0 4px; color: #111; }
+.adm-cv-preview p { margin: 0 0 8px; }
+.adm-cv-preview .cv-head-contact { font-family: var(--font-body); font-size: 0.78rem; color: #415049; display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 4px; }
+.adm-cv-preview .cv-role { font-family: var(--font-display); font-size: 0.95rem; color: #1f4d35; margin-bottom: 12px; }
+.adm-cv-preview ul { margin: 0 0 8px; padding-left: 18px; }
+.adm-cv-preview li { margin-bottom: 4px; }
+.adm-cv-preview li.cv-sub { list-style: none; margin-left: -14px; color: #4b5752; font-size: 0.94rem; }
+.adm-cv-preview a { color: #1f4d35; text-decoration: underline; text-underline-offset: 2px; }
+.adm-cv-preview hr { border: 0; border-top: 1px solid #d6ded9; margin: 16px 0; }
+.adm-cv-preview .cv-empty { color: #9aa5a0; font-style: italic; }
+@media (max-width: 980px) {
+  .adm-cv-grid { grid-template-columns: 1fr; }
+  .adm-cv-editor { min-height: 380px; }
+}
+

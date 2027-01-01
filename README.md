@@ -51,6 +51,7 @@ Situs live: <https://muhirabazram.github.io/>
   - semua data + aset dikirim dalam satu commit,
   - deteksi konflik remote sebelum menimpa perubahan orang lain.
 - Backup JSON, ekspor `portfolio-data.json`/`skills-data.json`, ekspor log kunjungan CSV/Excel, dan impor dengan validasi.
+- Generator CV lokal: menyusun CV dari data web + template kosong untuk field umum, dapat diedit serta diunduh sebagai `.md`/`.html` atau dicetak ke PDF; data pribadi tidak pernah dipublikasikan.
 - Analitik privasi-safe dengan Chart.js.
 - Penyimpanan token GitHub default di `sessionStorage`, dengan opsi “ingat di perangkat ini” (`localStorage`).
 - Idle timeout dan peringatan sebelum meninggalkan halaman saat ada draf.

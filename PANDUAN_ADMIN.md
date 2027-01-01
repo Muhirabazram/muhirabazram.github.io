@@ -60,13 +60,14 @@ Jika modul Firebase gagal dimuat karena koneksi/CDN, halaman login tetap tampil 
 
 ## 3. Peta halaman admin
 
-Admin memiliki lima tab utama:
+Admin memiliki enam tab utama:
 
 1. **Dashboard** — ringkasan jumlah proyek, kategori, keahlian, status draf, kesehatan data, proyek terbaru, dan riwayat publikasi.
 2. **Proyek** — daftar, pencarian, filter kategori, tambah, edit, duplikat, hapus, dan tandai unggulan.
 3. **Keahlian** — kelola kategori skill dan daftar nama alat/kemampuan.
 4. **Analitik** — grafik, tabel, dan ekspor CSV kunjungan privasi-safe.
-5. **Pengaturan** — koneksi GitHub, publikasi, sinkronisasi remote, backup, ekspor, dan impor.
+5. **CV** — buat, edit, dan unduh CV otomatis dari data web + isian pribadi lokal.
+6. **Pengaturan** — koneksi GitHub, publikasi, sinkronisasi remote, backup, ekspor, dan impor.
 
 Di layar kecil, gunakan tombol menu di kiri atas untuk membuka sidebar.
 
@@ -366,7 +367,26 @@ Aturan mengizinkan pembuatan `visitor_logs` oleh pengunjung dengan field terbata
 
 ---
 
-## 13. Backup, ekspor, impor, dan reset
+## 13. Generator CV (lokal & pribadi)
+
+Tab **CV** menyusun CV otomatis dari data publik di situs (nama, email, kontak sosial, proyek unggulan, dan daftar keahlian), lalu menambahkan **template kosong** untuk informasi CV umum yang belum ada di web: pendidikan SD/SMP/SMA‑SMK/Perguruan Tinggi, pengalaman/organisasi, telepon, dan sertifikat.
+
+Cara pakai:
+
+1. Pilih **Bahasa CV** (Indonesia / English) dan isi kolom tambahan yang Anda ketahui. Kolom yang dikosongkan tetap muncul sebagai placeholder kosong di draf.
+2. Klik **Terapkan kolom ke draf CV** atau **Isi ulang dari data web** untuk men-generate draf Markdown.
+3. Edit teks CV langsung di kotak **Draf CV (Markdown)**; perubahan tersimpan otomatis di browser dan pratinjau ikut berubah.
+4. Pilih keluaran:
+   - **Unduh .md** — berkas Markdown siap dipakai di aplikasi lain.
+   - **Unduh .html** — berkas HTML mandiri tanpa skrip/link eksternal, siap dibuka atau dicetak.
+   - **Cetak / Simpan PDF** — membuka jendela cetak browser, lalu pilih *Save as PDF*.
+   - **Hapus draf lokal** — menghapus draf & isian tambahan di perangkat ini, lalu membuat ulang CV dari data web.
+
+**Keamanan:** seluruh isian tambahan dan draf CV hanya disimpan di `localStorage` perangkat ini (`mira_cv_profile`, `mira_cv_markdown`). Tidak pernah diunggah ke GitHub, tidak masuk `portfolio-data.json`, dan tidak memengaruhi status draf/publikasi. Jangan memasukkan NIK, kata sandi, token, atau data sensitif lain.
+
+---
+
+## 14. Backup, ekspor, impor, dan reset
 
 ### Backup lengkap
 
@@ -407,7 +427,7 @@ Mengambil dua file JSON langsung dari branch target GitHub dan menjadikannya bas
 
 ---
 
-## 14. Pemeriksaan sebelum publikasi
+## 15. Pemeriksaan sebelum publikasi
 
 Sebelum klik **Publikasikan**, periksa:
 
@@ -431,7 +451,7 @@ node scripts/validate-data.mjs
 
 ---
 
-## 15. Pemecahan masalah
+## 16. Pemecahan masalah
 
 ### Tombol publikasi nonaktif
 

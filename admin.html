@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/admin.css?v=2.2.4">
+  <link rel="stylesheet" href="assets/css/admin.css?v=2.2.5">
 </head>
 <body class="adm-body">
 
@@ -125,6 +125,9 @@
         </button>
         <button type="button" class="adm-nav-link" data-tab="analytics">
           <i class="bi bi-graph-up-arrow"></i><span>Analitik</span>
+        </button>
+        <button type="button" class="adm-nav-link" data-tab="cv">
+          <i class="bi bi-file-earmark-person"></i><span>CV</span>
         </button>
         <div class="adm-nav-sep"></div>
         <p class="adm-nav-label">Sistem</p>
@@ -690,6 +693,98 @@
           </div>
         </section>
 
+        <!-- ============ CV GENERATOR ============ -->
+        <section class="adm-panel" data-panel="cv" aria-label="Generator CV" hidden>
+          <div class="adm-cv-grid">
+            <article class="adm-card adm-card--span2">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Dokumen pribadi</p>
+                  <h2>Generator CV otomatis</h2>
+                  <p class="adm-card-desc">Disusun dari data publik di situs, ditambah kolom kosong untuk informasi CV umum yang belum tercantum.</p>
+                </div>
+                <span class="adm-chip adm-chip--success"><i class="bi bi-shield-lock"></i> Lokal di browser</span>
+              </div>
+              <div class="adm-privacy-note cv-privacy">
+                <i class="bi bi-shield-check"></i>
+                <p><strong>Privasi &amp; keamanan:</strong> seluruh isian tambahan dan draf CV hanya tersimpan di <code>localStorage</code> perangkat ini. <strong>Tidak pernah</strong> diunggah ke GitHub, tidak masuk <code>portfolio-data.json</code>, dan tidak dikirim ke layanan pihak ketiga. Jangan masukkan NIK, kata sandi, token, atau data sensitif lainnya.</p>
+              </div>
+              <div class="adm-cv-actions">
+                <button type="button" class="adm-btn adm-btn--primary" id="btnCvGenerate"><i class="bi bi-magic"></i><span>Isi ulang dari data web</span></button>
+                <button type="button" class="adm-btn adm-btn--outline" id="btnCvDownloadMd"><i class="bi bi-filetype-md"></i><span>Unduh .md</span></button>
+                <button type="button" class="adm-btn adm-btn--outline" id="btnCvDownloadHtml"><i class="bi bi-filetype-html"></i><span>Unduh .html</span></button>
+                <button type="button" class="adm-btn adm-btn--soft" id="btnCvPrint"><i class="bi bi-printer"></i><span>Cetak / Simpan PDF</span></button>
+                <button type="button" class="adm-btn adm-btn--ghost adm-btn--danger-text" id="btnCvClear"><i class="bi bi-eraser"></i><span>Hapus draf lokal</span></button>
+              </div>
+              <p class="adm-hint" id="cvStatus" style="margin-top:10px">Belum ada draf lokal.</p>
+            </article>
+
+            <article class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Isian tambahan</p>
+                  <h2>Data yang belum ada di web</h2>
+                  <p class="adm-card-desc">Kosongkan bila belum diisi; template kosong tetap disertakan di CV.</p>
+                </div>
+              </div>
+              <div class="adm-cv-form">
+                <div class="adm-form-grid adm-form-grid--2">
+                  <div class="adm-field">
+                    <label for="cvLang">Bahasa CV</label>
+                    <select id="cvLang" class="adm-select">
+                      <option value="id">Bahasa Indonesia</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                  <div class="adm-field">
+                    <label for="cvPhone">Telepon / WhatsApp</label>
+                    <input type="text" id="cvPhone" class="adm-input" placeholder="08xx-xxxx-xxxx" autocomplete="off">
+                  </div>
+                </div>
+                <div class="adm-field">
+                  <label for="cvSummary">Ringkasan profil</label>
+                  <textarea id="cvSummary" class="adm-input adm-textarea" rows="3" placeholder="Kosongkan untuk memakai ringkasan dari halaman About."></textarea>
+                </div>
+                <div class="adm-field">
+                  <label for="cvEducation">Pendidikan <small>(satu per baris, format: Jenjang | Nama sekolah | Tahun)</small></label>
+                  <textarea id="cvEducation" class="adm-input adm-textarea" rows="6" placeholder="SD | Nama SD | 2008 - 2014&#10;SMP | Nama SMP | 2014 - 2017&#10;SMA/SMK | Nama SMA | 2017 - 2020&#10;S1 | STMIK Bandung | 2020 - 2024"></textarea>
+                </div>
+                <div class="adm-field">
+                  <label for="cvExperience">Pengalaman / Organisasi <small>(satu per baris)</small></label>
+                  <textarea id="cvExperience" class="adm-input adm-textarea" rows="5" placeholder="Posisi | Organisasi | 2023 - 2024 | Deskripsi singkat"></textarea>
+                </div>
+                <div class="adm-field">
+                  <label for="cvCertifications">Sertifikat / Penghargaan <small>(opsional, satu per baris)</small></label>
+                  <textarea id="cvCertifications" class="adm-input adm-textarea" rows="3" placeholder="Nama sertifikat | Penerbit | Tahun"></textarea>
+                </div>
+                <button type="button" class="adm-btn adm-btn--soft adm-btn--sm" id="btnCvApplyFields"><i class="bi bi-arrow-repeat"></i><span>Terapkan kolom ke draf CV</span></button>
+              </div>
+            </article>
+
+            <article class="adm-card">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Edit langsung</p>
+                  <h2>Draf CV (Markdown)</h2>
+                  <p class="adm-card-desc">Ubah teks sesuka Anda; pratinjau &amp; berkas unduhan mengikuti draf ini.</p>
+                </div>
+              </div>
+              <textarea id="cvMarkdown" class="adm-input adm-textarea adm-cv-editor" spellcheck="false" aria-label="Draf CV dalam format Markdown"></textarea>
+              <p class="adm-hint">Tersimpan otomatis di browser ini. Klik “Isi ulang dari data web” untuk men-generate ulang dari data portofolio.</p>
+            </article>
+
+            <article class="adm-card adm-card--span2">
+              <div class="adm-card-head">
+                <div>
+                  <p class="adm-eyebrow">Pratinjau</p>
+                  <h2>Tampilan CV</h2>
+                </div>
+              </div>
+              <div id="cvPreview" class="adm-cv-preview"></div>
+            </article>
+          </div>
+        </section>
+
       </main>
     </div>
   </div>
@@ -814,6 +909,6 @@
   <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="assets/js/admin.js?v=2.2.4"></script>
+  <script src="assets/js/admin.js?v=2.2.5"></script>
 </body>
 </html>

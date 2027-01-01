@@ -34,14 +34,59 @@
   const GH_DEFAULTS = { owner: 'Muhirabazram', repo: 'muhirabazram.github.io', branch: 'main' };
   const STORAGE_KEYS = {
     owner: 'mira_gh_owner', repo: 'mira_gh_repo', branch: 'mira_gh_branch',
-    token: 'mira_gh_token', remember: 'mira_gh_remember', lastPublish: 'mira_last_publish'
+    token: 'mira_gh_token', remember: 'mira_gh_remember', lastPublish: 'mira_last_publish',
+    cvProfile: 'mira_cv_profile', cvMarkdown: 'mira_cv_markdown'
   };
   const TAB_META = {
     dashboard: { kicker: 'Overview', title: 'Dashboard', subtitle: 'Ringkasan kondisi portofolio dan status publikasi.' },
     projects: { kicker: 'Konten', title: 'Proyek', subtitle: 'Kelola studi kasus, media, dan metadata proyek portofolio.' },
     skills: { kicker: 'Konten', title: 'Keahlian', subtitle: 'Atur kategori kemampuan, alat, dan level penguasaan.' },
     analytics: { kicker: 'Insight', title: 'Analitik', subtitle: 'Pantau kunjungan situs dengan data agregat yang privasi-safe.' },
+    cv: { kicker: 'Dokumen', title: 'Generator CV', subtitle: 'Buat, edit, dan unduh CV dari data portofolio secara lokal di browser.' },
     settings: { kicker: 'Sistem', title: 'Pengaturan', subtitle: 'Koneksi GitHub, publikasi atomik, backup, dan keamanan.' }
+  };
+  const CV_OWNER = {
+    name: 'Muhammad Irfan Abdul Aziz Ramdani',
+    email: 'muhammadirfanaar@gmail.com',
+    site: 'https://muhirabazram.github.io/',
+    location: 'Bandung, West Java, Indonesia',
+    socials: [
+      { label: 'GitHub', url: 'https://github.com/Muhirabazram' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/muhammad-irfan-abdul-aziz-ramdani-657498261/' },
+      { label: 'Instagram', url: 'https://www.instagram.com/muhirabazram/' },
+      { label: 'YouTube', url: 'https://www.youtube.com/@muhirabazram' }
+    ]
+  };
+  const CV_FEATURED_ORDER = ['babakaran-sate', 'jobportal', 'kartini-poster', 'red-gaming-room', 'kemasdulu'];
+  const CV_COPY = {
+    id: {
+      role: 'Web & Mobile Developer · Creative Technologist',
+      summary: 'Mahasiswa Teknik Informatika STMIK Bandung yang aktif mengembangkan aplikasi web, mobile, desain visual, 3D, dan produksi video. Terbiasa bekerja dalam tim, cepat mempelajari teknologi baru, dan fokus menghasilkan karya yang rapi serta fungsional.',
+      summaryLabel: 'Ringkasan Profil', education: 'Pendidikan', experience: 'Pengalaman & Organisasi',
+      certificates: 'Sertifikat & Penghargaan', projects: 'Proyek Pilihan', skills: 'Keahlian & Perangkat',
+      contact: 'Kontak', notFilled: '(belum diisi)', school: 'Nama sekolah / institusi', year: 'Tahun',
+      roleBlank: 'Posisi / Peran', orgBlank: 'Nama organisasi / perusahaan', descBlank: 'Deskripsi singkat',
+      levels: [
+        { key: 'SD', label: 'SD' },
+        { key: 'SMP', label: 'SMP' },
+        { key: 'SMA', label: 'SMA / SMK' },
+        { key: 'PT', label: 'Perguruan Tinggi (S1 / D3)' }
+      ]
+    },
+    en: {
+      role: 'Web & Mobile Developer · Creative Technologist',
+      summary: 'Informatics student at STMIK Bandung working across web and mobile development, visual design, 3D, and video production. Comfortable collaborating in teams, quick to learn new tools, and focused on polished, functional results.',
+      summaryLabel: 'Profile Summary', education: 'Education', experience: 'Experience & Organizations',
+      certificates: 'Certificates & Awards', projects: 'Selected Projects', skills: 'Skills & Tools',
+      contact: 'Contact', notFilled: '(not filled yet)', school: 'School / institution name', year: 'Year',
+      roleBlank: 'Role / Position', orgBlank: 'Organization / company', descBlank: 'Short description',
+      levels: [
+        { key: 'SD', label: 'Primary School (SD)' },
+        { key: 'SMP', label: 'Junior High (SMP)' },
+        { key: 'SMA', label: 'Senior High / Vocational' },
+        { key: 'PT', label: 'University (B.Sc / Diploma)' }
+      ]
+    }
   };
 
   /* ------------------------------------------------------------------------
@@ -197,6 +242,7 @@
     publishBusy: false,
     lastPublish: null,
     analytics: { loaded: false, loading: false, error: null, logs: [], range: 30, lang: 'all', charts: {}, updatedAt: null },
+    cv: { initialized: false, saveTimer: null },
     confirmResolver: null,
     idleTimer: null,
     activityBound: false,
@@ -913,6 +959,7 @@
     if (tab === 'dashboard') renderDashboard();
     else if (tab === 'projects') { syncProjectsView(); renderProjectsList(); }
     else if (tab === 'skills') renderSkills();
+    else if (tab === 'cv') renderCv();
     else if (tab === 'settings') renderSettings();
     else if (tab === 'analytics') {
       if (!state.analytics.loaded && !state.analytics.loading) loadAnalytics();
@@ -945,6 +992,7 @@
     renderProjectsList();
     renderSkills();
     renderSettings();
+    if (state.tab === 'cv') renderCv();
     if (state.tab === 'analytics') renderAnalytics();
   }
 
@@ -3318,6 +3366,340 @@
   }
 
   /* ------------------------------------------------------------------------
+     CV generator — 100% client-side, local-only private fields
+     ------------------------------------------------------------------------ */
+  const DEFAULT_CV_PROFILE = {
+    lang: 'id', phone: '', summary: '', education: '', experience: '', certifications: ''
+  };
+
+  function cvLang() {
+    const sel = $('#cvLang');
+    const v = sel ? sel.value : 'id';
+    return v === 'en' ? 'en' : 'id';
+  }
+  function cvText(value) {
+    return String(value == null ? '' : value)
+      .replace(/\r/g, '')
+      .replace(/[\[\]<>]/g, '')
+      .trim();
+  }
+  function cvSafeUrl(value) {
+    const v = str(value).trim();
+    if (/^mailto:[^\s@]+@[^\s@]+$/i.test(v)) return v;
+    return isValidHttpUrl(v) ? v : '';
+  }
+  function cvLines(value) {
+    return String(value || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  }
+  function cvLoadProfile() {
+    const saved = safeGetJson(STORAGE_KEYS.cvProfile) || {};
+    return Object.assign({}, DEFAULT_CV_PROFILE, saved);
+  }
+  function cvSaveProfile(profile) {
+    safeSetJson(STORAGE_KEYS.cvProfile, profile);
+  }
+  function cvPopulateForm() {
+    const p = cvLoadProfile();
+    const set = (id, value) => { const el = $('#' + id); if (el) el.value = value == null ? '' : String(value); };
+    set('cvLang', p.lang);
+    set('cvPhone', p.phone);
+    set('cvSummary', p.summary);
+    set('cvEducation', p.education);
+    set('cvExperience', p.experience);
+    set('cvCertifications', p.certifications);
+  }
+  function cvProfileFromForm() {
+    return {
+      lang: cvLang(),
+      phone: ($('#cvPhone')?.value || '').trim(),
+      summary: ($('#cvSummary')?.value || '').trim(),
+      education: ($('#cvEducation')?.value || '').trim(),
+      experience: ($('#cvExperience')?.value || '').trim(),
+      certifications: ($('#cvCertifications')?.value || '').trim()
+    };
+  }
+  function cvMapEducation(raw) {
+    const map = { SD: null, SMP: null, SMA: null, PT: null };
+    const extra = [];
+    cvLines(raw).forEach((line) => {
+      const parts = line.split('|').map((s) => s.trim());
+      const head = (parts[0] || '').toUpperCase();
+      const entry = { label: parts[0] || '', school: parts[1] || '', year: parts[2] || '' };
+      if (/^SD\b/.test(head)) map.SD = entry;
+      else if (/^SMP\b/.test(head)) map.SMP = entry;
+      else if (/^(SMA|SMK)\b/.test(head)) map.SMA = entry;
+      else if (/^(S1|D3|D4|S2|PT|PERGURUAN)\b/.test(head)) map.PT = entry;
+      else extra.push(entry);
+    });
+    return { map, extra };
+  }
+  function buildCvMarkdown() {
+    const profile = cvProfileFromForm();
+    const lang = profile.lang === 'en' ? 'en' : 'id';
+    const copy = CV_COPY[lang];
+    const lines = [];
+
+    lines.push(`# ${CV_OWNER.name}`);
+    lines.push(copy.role);
+    const contacts = [
+      `[${CV_OWNER.email}](mailto:${CV_OWNER.email})`,
+      `[muhirabazram.github.io](${CV_OWNER.site})`
+    ];
+    if (profile.phone) contacts.push(cvText(profile.phone));
+    contacts.push(cvText(CV_OWNER.location));
+    CV_OWNER.socials.forEach((s) => {
+      const url = cvSafeUrl(s.url);
+      if (url) contacts.push(`[${s.label}](${url})`);
+    });
+    lines.push(contacts.join(' · '));
+    lines.push('');
+
+    lines.push(`## ${copy.summaryLabel}`);
+    lines.push(profile.summary ? cvText(profile.summary) : copy.summary);
+    lines.push('');
+
+    lines.push(`## ${copy.education}`);
+    const { map, extra } = cvMapEducation(profile.education);
+    copy.levels.forEach((level) => {
+      const item = map[level.key];
+      lines.push(`- **${level.label}**`);
+      lines.push(`  - ${copy.school}: ${item ? cvText(item.school) : ''}`.trimEnd());
+      lines.push(`  - ${copy.year}: ${item ? cvText(item.year) : ''}`.trimEnd());
+    });
+    extra.forEach((item) => {
+      lines.push(`- **${cvText(item.label) || 'Lainnya'}**`);
+      lines.push(`  - ${copy.school}: ${cvText(item.school)}`.trimEnd());
+      lines.push(`  - ${copy.year}: ${cvText(item.year)}`.trimEnd());
+    });
+    lines.push('');
+
+    lines.push(`## ${copy.experience}`);
+    const expLines = cvLines(profile.experience);
+    if (expLines.length) {
+      expLines.forEach((line) => {
+        const parts = line.split('|').map((s) => s.trim());
+        const head = cvText(parts[0]);
+        const org = parts[1] ? cvText(parts[1]) : copy.orgBlank;
+        const year = parts[2] ? ` (${cvText(parts[2])})` : '';
+        const detail = parts[3] ? ` — ${cvText(parts[3])}` : '';
+        lines.push(`- **${head || copy.roleBlank}** — ${org}${year}${detail}`);
+      });
+    } else {
+      lines.push(`- **${copy.roleBlank}** — ${copy.orgBlank} | ${copy.year}: `);
+      lines.push(`  - ${copy.descBlank}: `);
+      lines.push(`- **${copy.roleBlank}** — ${copy.orgBlank} | ${copy.year}: `);
+      lines.push(`  - ${copy.descBlank}: `);
+    }
+    lines.push('');
+
+    lines.push(`## ${copy.projects}`);
+    const featured = state.projects
+      .filter((p) => p.featured)
+      .sort((a, b) => {
+        const ai = CV_FEATURED_ORDER.indexOf(a.id);
+        const bi = CV_FEATURED_ORDER.indexOf(b.id);
+        if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
+    const projects = (featured.length ? featured : sortByDateDesc(state.projects)).slice(0, 5);
+    if (projects.length) {
+      projects.forEach((p) => {
+        const title = cvText(lang === 'en' ? (p.title_en || p.title_id) : (p.title_id || p.title_en));
+        const desc = cvText(lang === 'en' ? (p.desc_en || p.desc_id) : (p.desc_id || p.desc_en));
+        const tools = (p.tools || []).slice(0, 4).map(cvText).filter(Boolean).join(', ');
+        const url = cvSafeUrl(p.project_url);
+        const suffix = [p.date ? cvText(p.date) : '', tools ? `Tools: ${tools}` : '', url ? `[Link](${url})` : ''].filter(Boolean).join(' · ');
+        lines.push(`- **${title}**${suffix ? ` (${suffix})` : ''}`);
+        if (desc) lines.push(`  - ${desc}`);
+      });
+    } else {
+      lines.push(`- ${copy.notFilled}`);
+    }
+    lines.push('');
+
+    lines.push(`## ${copy.skills}`);
+    if (state.skills.length) {
+      state.skills.forEach((c) => {
+        const label = cvText(lang === 'en' ? (c.title_en || c.title_id) : (c.title_id || c.title_en));
+        const items = (c.items || []).map((it) => cvText(it.name)).filter(Boolean).join(', ');
+        if (label && items) lines.push(`- **${label}:** ${items}`);
+      });
+    } else {
+      lines.push(`- ${copy.notFilled}`);
+    }
+    lines.push('');
+
+    lines.push(`## ${copy.certificates}`);
+    const certs = cvLines(profile.certifications);
+    if (certs.length) certs.forEach((line) => lines.push(`- ${cvText(line)}`));
+    else lines.push(`- ${copy.notFilled}`);
+
+    return `${lines.join('\n')}\n`;
+  }
+  function cvInline(raw) {
+    let text = esc(raw);
+    text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, rawUrl) => {
+      const url = String(rawUrl).replace(/&amp;/g, '&');
+      if (!cvSafeUrl(url)) return label;
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    });
+    text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return text;
+  }
+  function renderCvMarkdownToHtml(md) {
+    const lines = String(md || '').split(/\r?\n/);
+    let html = '';
+    let inList = false;
+    let afterTitle = false;
+    const closeList = () => { if (inList) { html += '</ul>'; inList = false; } };
+    lines.forEach((raw) => {
+      const line = raw.trimEnd();
+      if (!line.trim()) { closeList(); return; }
+      const heading = line.match(/^(#{1,3})\s+(.+)$/);
+      if (heading) {
+        closeList();
+        const level = heading[1].length;
+        html += `<h${level}>${cvInline(heading[2])}</h${level}>`;
+        if (level === 1) afterTitle = true;
+        return;
+      }
+      if (/^---+\s*$/.test(line)) { closeList(); html += '<hr>'; return; }
+      const bullet = line.match(/^(\s*)-\s+(.+)$/);
+      if (bullet) {
+        if (!inList) { html += '<ul>'; inList = true; }
+        html += `<li${bullet[1].length >= 2 ? ' class="cv-sub"' : ''}>${cvInline(bullet[2])}</li>`;
+        return;
+      }
+      closeList();
+      const isContact = afterTitle && /mailto:|muhirabazram\.github\.io/i.test(line);
+      html += `<p${isContact ? ' class="cv-head-contact"' : ''}>${cvInline(line)}</p>`;
+    });
+    closeList();
+    return html;
+  }
+  function cvStandaloneHtml(bodyHtml, lang) {
+    const docLang = lang === 'en' ? 'en' : 'id';
+    return `<!doctype html><html lang="${docLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CV — ${esc(CV_OWNER.name)}</title><style>
+      *{box-sizing:border-box}body{margin:0;background:#eef1ef;color:#14181b;font-family:Georgia,'Times New Roman',serif;line-height:1.62}
+      main{max-width:820px;margin:24px auto;background:#fff;padding:48px 54px;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+      h1{font-family:Arial,Helvetica,sans-serif;font-size:1.9rem;margin:0 0 4px;letter-spacing:-.03em}
+      h2{font-family:Arial,Helvetica,sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:#1f4d35;border-bottom:1px solid #cbd5cf;padding-bottom:5px;margin:24px 0 10px}
+      h3{font-family:Arial,Helvetica,sans-serif;font-size:1rem;margin:14px 0 4px}
+      p{margin:0 0 8px}.cv-head-contact{font-family:Arial,Helvetica,sans-serif;font-size:.78rem;color:#415049}
+      ul{margin:0 0 8px;padding-left:18px}li{margin-bottom:4px}li.cv-sub{list-style:none;margin-left:-14px;color:#4b5752;font-size:.94rem}
+      a{color:#1f4d35;text-decoration:underline}hr{border:0;border-top:1px solid #d6ded9;margin:16px 0}
+      @media print{body{background:#fff}main{box-shadow:none;margin:0;max-width:none;padding:0}}
+    </style></head><body><main>${bodyHtml}</main></body></html>`;
+  }
+  function cvSetStatus(message) {
+    const el = $('#cvStatus');
+    if (el) el.textContent = message || '';
+  }
+  function cvSaveCurrentMarkdown() {
+    const editor = $('#cvMarkdown');
+    if (!editor) return '';
+    const value = editor.value;
+    try { localStorage.setItem(STORAGE_KEYS.cvMarkdown, value); } catch { /* ignore */ }
+    cvSetStatus(`Draf tersimpan lokal pukul ${formatDateTime(new Date())}. Tidak dipublikasikan ke repositori.`);
+    return value;
+  }
+  function renderCvPreview() {
+    const editor = $('#cvMarkdown');
+    const preview = $('#cvPreview');
+    if (!editor || !preview) return;
+    preview.innerHTML = renderCvMarkdownToHtml(editor.value);
+  }
+  function ensureCvLoaded(force = false) {
+    if (!state.cv.initialized) { cvPopulateForm(); state.cv.initialized = true; }
+    const editor = $('#cvMarkdown');
+    if (!editor) return;
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEYS.cvMarkdown); } catch { /* ignore */ }
+    if (force || !editor.value) {
+      editor.value = (force ? '' : saved) || buildCvMarkdown();
+      if (!force && !saved) {
+        try { localStorage.setItem(STORAGE_KEYS.cvMarkdown, editor.value); } catch { /* ignore */ }
+        cvSetStatus('CV otomatis dibuat dari data web + template kosong. Tersimpan lokal di browser ini.');
+      } else if (force) {
+        cvSaveCurrentMarkdown();
+      }
+    }
+    renderCvPreview();
+  }
+  function renderCv() { ensureCvLoaded(false); }
+  function cvApplyFields() {
+    cvSaveProfile(cvProfileFromForm());
+    ensureCvLoaded(true);
+    toast('Kolom tambahan diterapkan ke draf CV (tersimpan lokal).', 'success', 3200);
+  }
+  async function cvRegenerate() {
+    const ok = await askConfirm({
+      title: 'Isi ulang CV?',
+      html: '<p>Draf CV yang sedang Anda edit akan diganti dengan versi terbaru dari data portofolio dan kolom tambahan. Data pribadi tambahan tetap tersimpan lokal.</p>',
+      confirmLabel: 'Isi ulang'
+    });
+    if (!ok) return;
+    cvApplyFields();
+  }
+  async function cvClearDraft() {
+    const ok = await askConfirm({
+      title: 'Hapus draf CV lokal?',
+      html: '<p>Draf CV dan isian tambahan di perangkat ini akan dihapus, lalu CV baru dibuat ulang dari data web. Data di GitHub tidak berubah.</p>',
+      confirmLabel: 'Hapus draf', danger: true
+    });
+    if (!ok) return;
+    try { localStorage.removeItem(STORAGE_KEYS.cvMarkdown); localStorage.removeItem(STORAGE_KEYS.cvProfile); } catch { /* ignore */ }
+    cvPopulateForm();
+    ensureCvLoaded(true);
+    toast('Draf lokal dihapus dan CV dibuat ulang dari data web.', 'info', 3200);
+  }
+  function cvDownload(kind) {
+    const md = $('#cvMarkdown')?.value || '';
+    if (!md.trim()) { toast('Draf CV masih kosong.', 'warn'); return; }
+    const base = 'cv-muhammad-irfan-abdul-aziz-ramdani';
+    if (kind === 'md') {
+      downloadTextFile(`${base}.md`, md, 'text/plain');
+    } else {
+      const html = cvStandaloneHtml(renderCvMarkdownToHtml(md), cvLang());
+      downloadTextFile(`${base}.html`, html, 'text/html');
+    }
+    toast(`Berkas CV .${kind} diunduh ke perangkat ini.`, 'success', 3200);
+  }
+  function cvPrint() {
+    const md = $('#cvMarkdown')?.value || '';
+    if (!md.trim()) { toast('Draf CV masih kosong.', 'warn'); return; }
+    const html = cvStandaloneHtml(renderCvMarkdownToHtml(md), cvLang());
+    const win = window.open('', '_blank');
+    if (!win) { toast('Popup diblokir browser. Izinkan popup atau gunakan tombol Unduh .html.', 'error', 4200); return; }
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+    window.setTimeout(() => { try { win.focus(); win.print(); } catch { /* ignore */ } }, 250);
+  }
+  function initCvEvents() {
+    ['cvLang', 'cvPhone', 'cvSummary', 'cvEducation', 'cvExperience', 'cvCertifications'].forEach((id) => {
+      const el = $('#' + id);
+      if (el) el.addEventListener('input', () => {
+        cvSaveProfile(cvProfileFromForm());
+        cvSetStatus('Isian tambahan tersimpan lokal. Klik “Terapkan kolom ke draf CV” untuk memperbarui draf.');
+      });
+    });
+    const editor = $('#cvMarkdown');
+    if (editor) editor.addEventListener('input', () => {
+      renderCvPreview();
+      window.clearTimeout(state.cv.saveTimer);
+      state.cv.saveTimer = window.setTimeout(cvSaveCurrentMarkdown, 450);
+    });
+    const bind = (id, fn) => { const el = $('#' + id); if (el) el.addEventListener('click', fn); };
+    bind('btnCvGenerate', cvRegenerate);
+    bind('btnCvApplyFields', cvApplyFields);
+    bind('btnCvDownloadMd', () => cvDownload('md'));
+    bind('btnCvDownloadHtml', () => cvDownload('html'));
+    bind('btnCvPrint', cvPrint);
+    bind('btnCvClear', cvClearDraft);
+  }
+
+  /* ------------------------------------------------------------------------
      Event bindings
      ------------------------------------------------------------------------ */
   function bindEvents() {
@@ -3435,6 +3817,9 @@
       if (action === 'retry') loadAnalytics();
       else if (action === 'reset-filter') { state.analytics.range = 30; state.analytics.lang = 'all'; renderAnalytics(); }
     });
+
+    // CV generator (local-only)
+    initCvEvents();
 
     // Settings
     const githubForm = $('#githubForm');
