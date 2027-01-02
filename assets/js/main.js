@@ -594,7 +594,7 @@
 
   function initPointerSpotlight() {
     if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
-    const selector = '.work-card, .service-card, .contact-card, .skills-panel';
+    const selector = '.work-card, .service-card, .contact-card, .skills-content';
     let frame = 0;
     let pending = null;
 
@@ -1321,24 +1321,36 @@
         '<button type="button" class="skills-tab" role="tab" id="skill-tab-' + escapeHTML(cat.id) + '" aria-selected="' + (selected ? 'true' : 'false') + '" aria-controls="skillsContent" tabindex="' + (selected ? '0' : '-1') + '" data-skill-id="' + escapeHTML(cat.id) + '">' +
           icon(skillIconName(cat)) +
           '<span>' + escapeHTML(localSkillTitle(cat)) + '</span>' +
+          '<span class="skills-tab-count" aria-hidden="true">' + cat.items.length + '</span>' +
         '</button>'
       );
     }).join('');
 
     const active = state.skills.find((cat) => cat.id === state.activeSkill);
+    const activeIndex = state.skills.indexOf(active) + 1;
     els.skillsContent.setAttribute('aria-labelledby', 'skill-tab-' + active.id);
     els.skillsContent.innerHTML =
       '<div class="skills-panel-head">' +
         '<span class="skills-panel-icon">' + icon(skillIconName(active)) + '</span>' +
-        '<h3 class="skills-panel-title">' + escapeHTML(localSkillTitle(active)) + '</h3>' +
+        '<div class="skills-panel-heading">' +
+          '<h3 class="skills-panel-title">' + escapeHTML(localSkillTitle(active)) + '</h3>' +
+          '<p class="skills-panel-sub">' + escapeHTML(t('skills.toolCount', { count: active.items.length })) + '</p>' +
+        '</div>' +
+        '<span class="skills-panel-index" aria-hidden="true">' + String(activeIndex).padStart(2, '0') + '</span>' +
       '</div>' +
       '<div class="skills-grid" aria-label="' + escapeHTML(localSkillTitle(active)) + '">' +
-        active.items.map((item, index) => (
-          '<div class="skill-chip" style="--i:' + index + '">' +
-            '<span class="skill-chip-icon" aria-hidden="true">' + icon('check') + '</span>' +
-            '<span class="skill-name">' + escapeHTML(item.name) + '</span>' +
-          '</div>'
-        )).join('') +
+        active.items.map((item, index) => {
+          const featured = index === 0 || (index + 1) % 6 === 0;
+          return (
+            '<div class="skill-chip' + (featured ? ' skill-chip--accent' : '') + '" style="--i:' + index + '">' +
+              '<div class="skill-chip-top">' +
+                '<span class="skill-chip-index" aria-hidden="true">' + String(index + 1).padStart(2, '0') + '</span>' +
+                '<span class="skill-chip-icon" aria-hidden="true">' + icon('check') + '</span>' +
+              '</div>' +
+              '<span class="skill-name">' + escapeHTML(item.name) + '</span>' +
+            '</div>'
+          );
+        }).join('') +
       '</div>';
   }
 
