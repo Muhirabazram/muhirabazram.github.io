@@ -44,8 +44,27 @@
     sort: 'newest',
     visible: PAGE_SIZE,
     gridRenderedOnce: false,
-    activeSkill: null,
+    activeSkill: 'all',
     skillsVisible: false,
+    globe: {
+      items: [],
+      yaw: -0.35,
+      pitch: 0.16,
+      spin: 0.0026,
+      inertia: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      raf: 0,
+      visible: true,
+      canvas: null,
+      ctx: null,
+      dpr: 1,
+      width: 0,
+      height: 0,
+      colors: null,
+      theme: ''
+    },
     heroStatsAnimated: false,
     modalProjectId: null,
     modalHistoryOwned: false,
@@ -186,6 +205,10 @@
 
   function localSkillTitle(cat) {
     return state.lang === 'id' ? (cat.title_id || cat.title_en) : (cat.title_en || cat.title_id);
+  }
+
+  function skillIconName(cat) {
+    return SKILL_ICONS[cat.id] || 'sparkles';
   }
 
   function getYouTubeId(url) {
@@ -797,11 +820,11 @@
       state.skills = data.map(normalizeSkillCategory).filter(Boolean);
       state.skillsLoaded = true;
       state.skillsError = false;
-      if (!state.skills.some((cat) => cat.id === state.activeSkill)) {
-        state.activeSkill = state.skills.length ? state.skills[0].id : null;
+      if (state.activeSkill !== 'all' && !state.skills.some((cat) => cat.id === state.activeSkill)) {
+        state.activeSkill = 'all';
       }
+      buildGlobeItems();
       renderSkills();
-      if (state.skillsVisible) animateSkillBars();
     } catch (err) {
       console.error('[Portfolio] Unable to load skills:', err);
       state.skills = [];
@@ -1286,15 +1309,356 @@
     }
   }
 
-  /* ---------- Skills ---------- */
-  function skillIconName(cat) {
-    return SKILL_ICONS[cat.id] || 'sparkles';
+  const GLOBE_LATITUDES = [-0.78, -0.4, 0, 0.4, 0.78];
+
+  function buildGlobeItems() {
+    const items = [];
+    state.skills.forEach((cat, ci) => {
+      const lat = GLOBE_LATITUDES[ci % GLOBE_LATITUDES.length];
+      const count = cat.items.length || 1;
+      cat.items.forEach((entry, ii) => {
+        const lon = (ii / count) * Math.PI * 2 + ci * 2.39996;
+        const x = Math.cos(lat) * Math.sin(lon);
+        const y = Math.sin(lat);
+        const z = Math.cos(lat) * Math.cos(lon);
+        items.push({
+          name: entry.name,
+          catId: cat.id,
+          catTitle: localSkillTitle(cat),
+          lat,
+          lon,
+          base: { x, y, z },
+          cur: { x, y, z },
+          order: ii,
+          total: count
+        });
+      });
+    });
+    state.globe.items = items;
+    state.globe.theme = '';
+  }
+
+  function globeColors() {
+    const g = state.globe;
+    if (g.colors && g.theme === state.theme) return g.colors;
+    const cs = window.getComputedStyle(root);
+    const get = (name) => cs.getPropertyValue(name).trim();
+    g.colors = {
+      accent: get('--accent') || '#c8ff4d',
+      accentInk: get('--accent-ink') || '#0b1006',
+      surface: get('--surface') || '#111714',
+      surface2: get('--surface-2') || '#161e1a',
+      textStrong: get('--text-strong') || '#f3f5ef',
+      textMuted: get('--text-muted') || '#98a49c',
+      border: get('--border-strong') || 'rgba(255,255,255,0.16)'
+    };
+    g.theme = state.theme;
+    return g.colors;
+  }
+
+  function rotateGlobePoint(p, yaw, pitch) {
+    const x1 = p.x * Math.cos(yaw) + p.z * Math.sin(yaw);
+    const z1 = -p.x * Math.sin(yaw) + p.z * Math.cos(yaw);
+    const y2 = p.y * Math.cos(pitch) - z1 * Math.sin(pitch);
+    const z2 = p.y * Math.sin(pitch) + z1 * Math.cos(pitch);
+    return { x: x1, y: y2, z: z2 };
+  }
+
+  function layoutGlobeCluster(items, ctx, R, compact) {
+    const count = items.length || 1;
+    const fontPx = compact
+      ? (count > 10 ? 9.5 : count > 7 ? 10.5 : 11.5)
+      : (count > 10 ? 11 : count > 7 ? 12.5 : 14);
+    const padX = compact ? 8 : 11;
+    const padY = compact ? 5 : 7;
+    const persp = 3.3 / (3.3 - 0.92);
+    ctx.font = `700 ${fontPx}px "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif`;
+    const dims = items.map((item) => ({
+      item,
+      w: ctx.measureText(item.name).width + padX * 2,
+      h: fontPx + padY * 2
+    }));
+    const maxRowW = Math.min(R * (compact ? 1.65 : 1.75), compact ? 290 : 430);
+    const gapX = compact ? 6 : 9;
+    const gapY = compact ? 6 : 8;
+    const rows = [];
+    let row = [];
+    let rowW = 0;
+    dims.forEach((d) => {
+      const nextW = row.length ? rowW + gapX + d.w : d.w;
+      if (row.length && nextW > maxRowW) {
+        rows.push({ items: row, width: rowW });
+        row = [d];
+        rowW = d.w;
+      } else {
+        row.push(d);
+        rowW = nextW;
+      }
+    });
+    if (row.length) rows.push({ items: row, width: rowW });
+
+    const rowH = fontPx + padY * 2;
+    const totalH = rows.length * rowH + (rows.length - 1) * gapY;
+    const map = new Map();
+    rows.forEach((r, ri) => {
+      let x = -r.width / 2;
+      const y = -totalH / 2 + ri * (rowH + gapY) + rowH / 2;
+      r.items.forEach((d) => {
+        map.set(d.item, {
+          x: (x + d.w / 2) / (R * persp),
+          y: y / (R * persp),
+          z: 0.92
+        });
+        x += d.w + gapX;
+      });
+    });
+    return { map, fontPx, padX, padY };
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function drawGlobeGuides(ctx, cx, cy, R, F, yaw, pitch, colors, filtered) {
+    ctx.save();
+    const grad = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.25);
+    grad.addColorStop(0, 'rgba(200,255,77,0.075)');
+    grad.addColorStop(0.55, 'rgba(64,196,160,0.035)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 1.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = colors.border;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = filtered ? 0.45 : 0.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 1.02, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Curved latitude bands — the spherical "text sphere" structure.
+    GLOBE_LATITUDES.forEach((lat) => {
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= 72; i++) {
+        const lon = (i / 72) * Math.PI * 2;
+        const p = rotateGlobePoint({
+          x: Math.cos(lat) * Math.sin(lon),
+          y: Math.sin(lat),
+          z: Math.cos(lat) * Math.cos(lon)
+        }, yaw, pitch);
+        const s = F / (F - p.z * R);
+        const sx = cx + p.x * R * s;
+        const sy = cy + p.y * R * s;
+        if (!started) { ctx.moveTo(sx, sy); started = true; }
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+    });
+
+    // Two meridian arcs for depth.
+    [0, Math.PI / 2].forEach((lon) => {
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const lat = -Math.PI / 2 + (i / 48) * Math.PI;
+        const p = rotateGlobePoint({
+          x: Math.cos(lat) * Math.sin(lon),
+          y: Math.sin(lat),
+          z: Math.cos(lat) * Math.cos(lon)
+        }, yaw, pitch);
+        const s = F / (F - p.z * R);
+        const sx = cx + p.x * R * s;
+        const sy = cy + p.y * R * s;
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function drawSkillsGlobe() {
+    const g = state.globe;
+    const canvas = g.canvas;
+    if (!canvas || !g.ctx) return;
+    const ctx = g.ctx;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
+    if (g.width !== w || g.height !== h || g.dpr !== dpr) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      g.width = w; g.height = h; g.dpr = dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const colors = globeColors();
+    const cx = w / 2;
+    const cy = h / 2;
+    const R = Math.min(w * 0.42, h * 0.44);
+    const F = R * 3.3;
+    const filtered = state.activeSkill !== 'all';
+    const compact = w < 520;
+
+    if (!g.dragging) {
+      g.yaw += g.spin + g.inertia;
+      g.inertia *= 0.93;
+      if (Math.abs(g.inertia) < 0.00005) g.inertia = 0;
+    }
+
+    drawGlobeGuides(ctx, cx, cy, R, F, g.yaw, g.pitch, colors, filtered);
+
+    const visible = g.items.filter((item) => !filtered || item.catId === state.activeSkill);
+    const layoutKey = filtered ? `${state.activeSkill}|${w}|${compact}` : '';
+    if (filtered && g.layoutKey !== layoutKey) {
+      g.clusterLayout = layoutGlobeCluster(visible, ctx, R, compact);
+      g.layoutKey = layoutKey;
+    }
+    const drawList = [];
+
+    visible.forEach((item) => {
+      const clusterTargetPos = filtered && g.clusterLayout ? g.clusterLayout.map.get(item) : null;
+      const target = filtered && clusterTargetPos
+        ? clusterTargetPos
+        : rotateGlobePoint(item.base, g.yaw, g.pitch);
+      if (!filtered && target.z < -0.05) return;
+      const ease = filtered ? 0.14 : 0.35;
+      item.cur.x += (target.x - item.cur.x) * ease;
+      item.cur.y += (target.y - item.cur.y) * ease;
+      item.cur.z += (target.z - item.cur.z) * ease;
+
+      const p = item.cur;
+      const s = F / (F - p.z * R);
+      if (s <= 0.15) return;
+      drawList.push({
+        item,
+        sx: cx + p.x * R * s,
+        sy: cy + p.y * R * s,
+        z: p.z,
+        s
+      });
+    });
+
+    drawList.sort((a, b) => a.z - b.z);
+
+    const baseFont = compact ? 10.5 : 12;
+    drawList.forEach((entry, idx) => {
+      const depth = clamp((entry.z + 1) / 2, 0, 1);
+      const size = filtered
+        ? Math.round((g.clusterLayout ? g.clusterLayout.fontPx : 14) * (entry.item.order === 0 ? 1.08 : 1))
+        : Math.round(baseFont * (0.8 + clamp(entry.s, 0.7, 1.5) * 0.32));
+      const weight = filtered ? '700' : '600';
+      ctx.font = `${weight} ${size}px "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif`;
+      const padX = filtered && g.clusterLayout ? g.clusterLayout.padX : 8;
+      const padY = filtered && g.clusterLayout ? g.clusterLayout.padY : 4;
+      const textW = ctx.measureText(entry.item.name).width;
+      const boxW = textW + padX * 2;
+      const boxH = size + padY * 2;
+      const x = entry.sx - boxW / 2;
+      const y = entry.sy - boxH / 2;
+
+      ctx.save();
+      ctx.globalAlpha = filtered ? 1 : 0.22 + clamp((entry.z + 0.05) / 1.05, 0, 1) * 0.78;
+
+      if (filtered) {
+        ctx.shadowColor = 'rgba(200,255,77,0.38)';
+        ctx.shadowBlur = 8 + depth * 6;
+        ctx.fillStyle = colors.accent;
+        roundRectPath(ctx, x, y, boxW, boxH, boxH / 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = colors.accentInk;
+      } else {
+        ctx.fillStyle = colors.surface;
+        roundRectPath(ctx, x, y, boxW, boxH, boxH / 2);
+        ctx.fill();
+        ctx.strokeStyle = depth > 0.62 ? colors.border : 'rgba(140,155,145,0.12)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = depth > 0.55 ? colors.textStrong : colors.textMuted;
+      }
+
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.fillText(entry.item.name, entry.sx, entry.sy + 0.5);
+      ctx.restore();
+    });
+  }
+
+  function startSkillsGlobe() {
+    const g = state.globe;
+    if (g.raf || !g.visible || !g.canvas) return;
+    const frame = () => {
+      drawSkillsGlobe();
+      g.raf = window.requestAnimationFrame(frame);
+    };
+    g.raf = window.requestAnimationFrame(frame);
+  }
+
+  function stopSkillsGlobe() {
+    const g = state.globe;
+    if (g.raf) {
+      window.cancelAnimationFrame(g.raf);
+      g.raf = 0;
+    }
+  }
+
+  function initSkillsGlobe() {
+    const g = state.globe;
+    if (g.canvas) return;
+    const canvas = document.getElementById('skillsGlobeCanvas');
+    if (!canvas) return;
+    g.canvas = canvas;
+    g.ctx = canvas.getContext('2d');
+    g.colors = null;
+
+    const setAngles = (event) => {
+      const dx = event.clientX - g.lastX;
+      const dy = event.clientY - g.lastY;
+      g.lastX = event.clientX;
+      g.lastY = event.clientY;
+      g.yaw += dx * 0.008;
+      g.pitch = clamp(g.pitch + dy * 0.004, -0.65, 0.65);
+      g.inertia = clamp(dx * 0.00035, -0.025, 0.025);
+    };
+
+    canvas.addEventListener('pointerdown', (event) => {
+      g.dragging = true;
+      g.lastX = event.clientX;
+      g.lastY = event.clientY;
+      g.inertia = 0;
+      canvas.classList.add('is-dragging');
+      try { canvas.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+    });
+    canvas.addEventListener('pointermove', (event) => { if (g.dragging) setAngles(event); });
+    const endDrag = () => { g.dragging = false; canvas.classList.remove('is-dragging'); };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('lostpointercapture', endDrag);
+
+    g.visible = true;
+    startSkillsGlobe();
   }
 
   function renderSkills() {
     if (!els.skillsTabs || !els.skillsContent) return;
 
     if (state.skillsError) {
+      stopSkillsGlobe();
       els.skillsTabs.innerHTML = '';
       els.skillsContent.removeAttribute('aria-labelledby');
       els.skillsContent.innerHTML =
@@ -1307,15 +1671,27 @@
       return;
     }
 
-    if (!state.skillsLoaded || !state.skills.length) {
-      return;
+    if (!state.skillsLoaded || !state.skills.length) return;
+    if (state.activeSkill !== 'all' && !state.skills.some((cat) => cat.id === state.activeSkill)) {
+      state.activeSkill = 'all';
     }
 
-    if (!state.skills.some((cat) => cat.id === state.activeSkill)) {
-      state.activeSkill = state.skills[0].id;
-    }
+    const totalItems = state.skills.reduce((sum, cat) => sum + cat.items.length, 0);
+    const allSelected = state.activeSkill === 'all';
+    const active = state.skills.find((cat) => cat.id === state.activeSkill) || null;
+    const activeIndex = active ? String(state.skills.indexOf(active) + 1).padStart(2, '0') : '00';
+    const visibleNames = active
+      ? active.items.map((item) => item.name)
+      : state.skills.flatMap((cat) => cat.items.map((item) => item.name));
 
-    els.skillsTabs.innerHTML = state.skills.map((cat) => {
+    const allTab =
+      '<button type="button" class="skills-tab" role="tab" id="skill-tab-all" aria-selected="' + (allSelected ? 'true' : 'false') + '" aria-controls="skillsContent" tabindex="' + (allSelected ? '0' : '-1') + '" data-skill-id="all">' +
+        icon('sparkles') +
+        '<span>' + escapeHTML(t('skills.all')) + '</span>' +
+        '<span class="skills-tab-count" aria-hidden="true">' + totalItems + '</span>' +
+      '</button>';
+
+    els.skillsTabs.innerHTML = allTab + state.skills.map((cat) => {
       const selected = cat.id === state.activeSkill;
       return (
         '<button type="button" class="skills-tab" role="tab" id="skill-tab-' + escapeHTML(cat.id) + '" aria-selected="' + (selected ? 'true' : 'false') + '" aria-controls="skillsContent" tabindex="' + (selected ? '0' : '-1') + '" data-skill-id="' + escapeHTML(cat.id) + '">' +
@@ -1326,46 +1702,40 @@
       );
     }).join('');
 
-    const active = state.skills.find((cat) => cat.id === state.activeSkill);
-    const activeIndex = state.skills.indexOf(active) + 1;
-    els.skillsContent.setAttribute('aria-labelledby', 'skill-tab-' + active.id);
+    stopSkillsGlobe();
+    state.globe.canvas = null;
+    state.globe.ctx = null;
+    state.globe.width = 0;
+    state.globe.height = 0;
+    state.globe.dpr = 0;
+    state.globe.layoutKey = '';
+
+    const title = active ? localSkillTitle(active) : t('skills.all');
+    const count = active ? active.items.length : totalItems;
+    els.skillsContent.setAttribute('aria-labelledby', 'skill-tab-' + state.activeSkill);
     els.skillsContent.innerHTML =
       '<div class="skills-panel-head">' +
-        '<span class="skills-panel-icon">' + icon(skillIconName(active)) + '</span>' +
+        '<span class="skills-panel-icon">' + icon(active ? skillIconName(active) : 'sparkles') + '</span>' +
         '<div class="skills-panel-heading">' +
-          '<h3 class="skills-panel-title">' + escapeHTML(localSkillTitle(active)) + '</h3>' +
-          '<p class="skills-panel-sub">' + escapeHTML(t('skills.toolCount', { count: active.items.length })) + '</p>' +
+          '<h3 class="skills-panel-title">' + escapeHTML(title) + '</h3>' +
+          '<p class="skills-panel-sub">' + escapeHTML(t('skills.visibleCount', { count })) + '</p>' +
         '</div>' +
-        '<span class="skills-panel-index" aria-hidden="true">' + String(activeIndex).padStart(2, '0') + '</span>' +
+        '<span class="skills-panel-index" aria-hidden="true">' + activeIndex + '</span>' +
       '</div>' +
-      '<div class="skills-grid" aria-label="' + escapeHTML(localSkillTitle(active)) + '">' +
-        active.items.map((item, index) => {
-          const featured = index === 0 || (index + 1) % 6 === 0;
-          return (
-            '<div class="skill-chip' + (featured ? ' skill-chip--accent' : '') + '" style="--i:' + index + '">' +
-              '<div class="skill-chip-top">' +
-                '<span class="skill-chip-index" aria-hidden="true">' + String(index + 1).padStart(2, '0') + '</span>' +
-                '<span class="skill-chip-icon" aria-hidden="true">' + icon('check') + '</span>' +
-              '</div>' +
-              '<span class="skill-name">' + escapeHTML(item.name) + '</span>' +
-            '</div>'
-          );
-        }).join('') +
+      '<div class="skills-globe-wrap">' +
+        '<canvas id="skillsGlobeCanvas" class="skills-globe-canvas" role="img" aria-label="' + escapeHTML(t('skills.globeLabel')) + '"></canvas>' +
+        '<p class="skills-globe-caption">' + icon('arrow-right') + '<span>' + escapeHTML(t('skills.globeHint')) + '</span></p>' +
+        '<ul class="sr-only" aria-label="' + escapeHTML(title) + '">' +
+          visibleNames.map((name) => '<li>' + escapeHTML(name) + '</li>').join('') +
+        '</ul>' +
       '</div>';
+
+    initSkillsGlobe();
+    startSkillsGlobe();
   }
 
   function animateSkillBars() {
-    if (!els.skillsContent) return;
-    // Chip entrance is handled by CSS. This class keeps the animation replay
-    // explicit when a category becomes visible or changes via keyboard.
-    els.skillsContent.classList.remove('is-animated');
-    if (prefersReducedMotion) {
-      els.skillsContent.classList.add('is-animated');
-      return;
-    }
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => els.skillsContent && els.skillsContent.classList.add('is-animated'));
-    });
+    // Globe animation is managed by its own requestAnimationFrame loop.
   }
 
   function initSkillsEvents() {
