@@ -2190,15 +2190,20 @@ html[data-theme='light'] .theme-toggle .icon-sun {
   overflow: visible;
 }
 
+.skills-tabs-shell {
+  position: relative;
+  margin-bottom: 20px;
+}
+
 .skills-tabs {
   position: relative;
   display: flex;
   flex-wrap: nowrap;
   gap: 5px;
   width: 100%;
-  margin: 0 0 20px;
   padding: 7px;
   overflow-x: auto;
+  scroll-behavior: smooth;
   scrollbar-width: none;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -2208,9 +2213,45 @@ html[data-theme='light'] .theme-toggle .icon-sun {
   box-shadow: 0 16px 40px -30px rgba(0, 0, 0, 0.8);
 }
 
+.skills-tabs-shell.has-scroll .skills-tabs {
+  padding-inline: 44px;
+}
+
 .skills-tabs::-webkit-scrollbar {
   display: none;
 }
+
+.skills-tabs-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  transform: translateY(-50%);
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-text);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.7);
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s, color 0.2s;
+}
+
+.skills-tabs-arrow:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.skills-tabs-arrow .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.skills-tabs-arrow--prev { left: 5px; }
+.skills-tabs-arrow--next { right: 5px; }
+.skills-tabs-arrow[hidden] { display: none; }
 
 .skills-tab {
   display: inline-flex;

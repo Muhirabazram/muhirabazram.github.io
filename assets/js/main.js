@@ -63,7 +63,11 @@
       width: 0,
       height: 0,
       colors: null,
-      theme: ''
+      theme: '',
+      filterStart: 0,
+      filterHold: 1700,
+      scatterLayout: null,
+      scatterKey: ''
     },
     heroStatsAnimated: false,
     modalProjectId: null,
@@ -506,6 +510,9 @@
     els.loadMoreLabel = document.getElementById('loadMoreLabel');
     els.skillsTabs = document.getElementById('skillsTabs');
     els.skillsContent = document.getElementById('skillsContent');
+    els.tabsShell = document.getElementById('skillsTabsShell');
+    els.tabsPrev = document.getElementById('skillsTabsPrev');
+    els.tabsNext = document.getElementById('skillsTabsNext');
     els.contactForm = document.getElementById('contactForm');
     els.formStatus = document.getElementById('formStatus');
     els.contactSubmit = document.getElementById('contactSubmit');
@@ -1311,31 +1318,50 @@
 
   const GLOBE_LATITUDES = [-0.78, -0.4, 0, 0.4, 0.78];
 
+  function seededRand(seed) {
+    let t = (seed + 0x6d2b79f5) | 0;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
   function buildGlobeItems() {
-    const items = [];
-    state.skills.forEach((cat, ci) => {
-      const lat = GLOBE_LATITUDES[ci % GLOBE_LATITUDES.length];
-      const count = cat.items.length || 1;
-      cat.items.forEach((entry, ii) => {
-        const lon = (ii / count) * Math.PI * 2 + ci * 2.39996;
-        const x = Math.cos(lat) * Math.sin(lon);
-        const y = Math.sin(lat);
-        const z = Math.cos(lat) * Math.cos(lon);
-        items.push({
-          name: entry.name,
-          catId: cat.id,
-          catTitle: localSkillTitle(cat),
-          lat,
-          lon,
-          base: { x, y, z },
-          cur: { x, y, z },
-          order: ii,
-          total: count
-        });
-      });
+    const flat = [];
+    state.skills.forEach((cat) => {
+      cat.items.forEach((entry) => flat.push({ name: entry.name, catId: cat.id, catTitle: localSkillTitle(cat) }));
+    });
+    const total = flat.length || 1;
+    // Fibonacci sphere gives even coverage; a seeded shuffle assigns positions
+    // randomly while staying identical across reloads (no category banding).
+    const points = [];
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < total; i++) {
+      const y = 1 - (i / Math.max(1, total - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = golden * i;
+      points.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
+    }
+    for (let i = points.length - 1; i > 0; i--) {
+      const j = Math.floor(seededRand(20260102 + i * 37) * (i + 1));
+      const tmp = points[i]; points[i] = points[j]; points[j] = tmp;
+    }
+    const items = flat.map((entry, i) => {
+      const base = points[i] || { x: 0, y: 0, z: 1 };
+      return {
+        name: entry.name,
+        catId: entry.catId,
+        catTitle: entry.catTitle,
+        base: { x: base.x, y: base.y, z: base.z },
+        cur: { x: base.x, y: base.y, z: base.z },
+        scatterAngle: seededRand(7001 + i * 53) * Math.PI * 2,
+        scatterRadius: Math.sqrt(0.08 + seededRand(9001 + i * 71) * 0.92),
+        order: i,
+        total
+      };
     });
     state.globe.items = items;
     state.globe.theme = '';
+    state.globe.scatterKey = '';
   }
 
   function globeColors() {
@@ -1364,52 +1390,60 @@
     return { x: x1, y: y2, z: z2 };
   }
 
-  function layoutGlobeCluster(items, ctx, R, compact) {
+  function layoutGlobeScatter(items, ctx, R, compact) {
     const count = items.length || 1;
     const fontPx = compact
-      ? (count > 10 ? 9.5 : count > 7 ? 10.5 : 11.5)
-      : (count > 10 ? 11 : count > 7 ? 12.5 : 14);
-    const padX = compact ? 8 : 11;
-    const padY = compact ? 5 : 7;
-    const persp = 3.3 / (3.3 - 0.92);
+      ? (count > 10 ? 10.5 : count > 7 ? 11.5 : 12.5)
+      : (count > 10 ? 12.5 : count > 7 ? 14 : 15.5);
+    const padX = compact ? 9 : 12;
+    const padY = compact ? 6 : 8;
+    const persp = 3.3 / (3.3 - 0.78);
     ctx.font = `700 ${fontPx}px "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif`;
-    const dims = items.map((item) => ({
-      item,
-      w: ctx.measureText(item.name).width + padX * 2,
-      h: fontPx + padY * 2
-    }));
-    const maxRowW = Math.min(R * (compact ? 1.65 : 1.75), compact ? 290 : 430);
-    const gapX = compact ? 6 : 9;
-    const gapY = compact ? 6 : 8;
-    const rows = [];
-    let row = [];
-    let rowW = 0;
-    dims.forEach((d) => {
-      const nextW = row.length ? rowW + gapX + d.w : d.w;
-      if (row.length && nextW > maxRowW) {
-        rows.push({ items: row, width: rowW });
-        row = [d];
-        rowW = d.w;
-      } else {
-        row.push(d);
-        rowW = nextW;
-      }
+    const boxes = items.map((item) => {
+      const rad = item.scatterRadius * R * (compact ? 0.56 : 0.66);
+      return {
+        item,
+        w: ctx.measureText(item.name).width + padX * 2,
+        h: fontPx + padY * 2,
+        x: Math.cos(item.scatterAngle) * rad,
+        y: Math.sin(item.scatterAngle) * rad
+      };
     });
-    if (row.length) rows.push({ items: row, width: rowW });
-
-    const rowH = fontPx + padY * 2;
-    const totalH = rows.length * rowH + (rows.length - 1) * gapY;
+    const maxDist = R * (compact ? 0.68 : 0.74);
+    for (let iter = 0; iter < 90; iter++) {
+      for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i];
+          const b = boxes[j];
+          const dx = b.x - a.x || 0.01;
+          const dy = b.y - a.y || 0.01;
+          const ox = (a.w + b.w) / 2 + 7 - Math.abs(dx);
+          const oy = (a.h + b.h) / 2 + 6 - Math.abs(dy);
+          if (ox > 0 && oy > 0) {
+            if (ox < oy) {
+              const push = (ox / 2 + 1) * (dx >= 0 ? 1 : -1);
+              a.x -= push; b.x += push;
+            } else {
+              const push = (oy / 2 + 1) * (dy >= 0 ? 1 : -1);
+              a.y -= push; b.y += push;
+            }
+          }
+        }
+      }
+      boxes.forEach((b) => {
+        b.x *= 0.996;
+        b.y *= 0.996;
+        const d = Math.hypot(b.x, b.y);
+        if (d > maxDist) { b.x = (b.x / d) * maxDist; b.y = (b.y / d) * maxDist; }
+      });
+    }
     const map = new Map();
-    rows.forEach((r, ri) => {
-      let x = -r.width / 2;
-      const y = -totalH / 2 + ri * (rowH + gapY) + rowH / 2;
-      r.items.forEach((d) => {
-        map.set(d.item, {
-          x: (x + d.w / 2) / (R * persp),
-          y: y / (R * persp),
-          z: 0.92
-        });
-        x += d.w + gapX;
+    boxes.forEach((b) => {
+      const rr = Math.min(0.82, Math.hypot(b.x, b.y) / R);
+      map.set(b.item, {
+        x: b.x / (R * persp),
+        y: b.y / (R * persp),
+        z: Math.sqrt(1 - rr * rr)
       });
     });
     return { map, fontPx, padX, padY };
@@ -1510,6 +1544,7 @@
     const F = R * 3.3;
     const filtered = state.activeSkill !== 'all';
     const compact = w < 520;
+    const gathering = filtered && (performance.now() - g.filterStart < g.filterHold);
 
     if (!g.dragging) {
       g.yaw += g.spin + g.inertia;
@@ -1521,19 +1556,19 @@
 
     const visible = g.items.filter((item) => !filtered || item.catId === state.activeSkill);
     const layoutKey = filtered ? `${state.activeSkill}|${w}|${compact}` : '';
-    if (filtered && g.layoutKey !== layoutKey) {
-      g.clusterLayout = layoutGlobeCluster(visible, ctx, R, compact);
-      g.layoutKey = layoutKey;
+    if (filtered && g.scatterKey !== layoutKey) {
+      g.scatterLayout = layoutGlobeScatter(visible, ctx, R, compact);
+      g.scatterKey = layoutKey;
     }
     const drawList = [];
 
     visible.forEach((item) => {
-      const clusterTargetPos = filtered && g.clusterLayout ? g.clusterLayout.map.get(item) : null;
-      const target = filtered && clusterTargetPos
-        ? clusterTargetPos
+      const frontPos = gathering && g.scatterLayout ? g.scatterLayout.map.get(item) : null;
+      const target = frontPos
+        ? frontPos
         : rotateGlobePoint(item.base, g.yaw, g.pitch);
-      if (!filtered && target.z < -0.05) return;
-      const ease = filtered ? 0.14 : 0.35;
+      if (!gathering && target.z < -0.05) return;
+      const ease = gathering ? 0.13 : 0.3;
       item.cur.x += (target.x - item.cur.x) * ease;
       item.cur.y += (target.y - item.cur.y) * ease;
       item.cur.z += (target.z - item.cur.z) * ease;
@@ -1552,16 +1587,16 @@
 
     drawList.sort((a, b) => a.z - b.z);
 
-    const baseFont = compact ? 10.5 : 12;
-    drawList.forEach((entry, idx) => {
+    const baseFont = compact ? 11.5 : 13.5;
+    drawList.forEach((entry) => {
       const depth = clamp((entry.z + 1) / 2, 0, 1);
       const size = filtered
-        ? Math.round((g.clusterLayout ? g.clusterLayout.fontPx : 14) * (entry.item.order === 0 ? 1.08 : 1))
-        : Math.round(baseFont * (0.8 + clamp(entry.s, 0.7, 1.5) * 0.32));
+        ? Math.round((g.scatterLayout ? g.scatterLayout.fontPx : 14.5) * (0.88 + clamp(entry.s, 0.7, 1.5) * 0.14))
+        : Math.round(baseFont * (0.82 + clamp(entry.s, 0.7, 1.5) * 0.3));
       const weight = filtered ? '700' : '600';
       ctx.font = `${weight} ${size}px "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif`;
-      const padX = filtered && g.clusterLayout ? g.clusterLayout.padX : 8;
-      const padY = filtered && g.clusterLayout ? g.clusterLayout.padY : 4;
+      const padX = filtered ? (gathering && g.scatterLayout ? g.scatterLayout.padX : 10) : 9;
+      const padY = filtered ? (gathering && g.scatterLayout ? g.scatterLayout.padY : 7) : 5;
       const textW = ctx.measureText(entry.item.name).width;
       const boxW = textW + padX * 2;
       const boxH = size + padY * 2;
@@ -1569,7 +1604,7 @@
       const y = entry.sy - boxH / 2;
 
       ctx.save();
-      ctx.globalAlpha = filtered ? 1 : 0.22 + clamp((entry.z + 0.05) / 1.05, 0, 1) * 0.78;
+      ctx.globalAlpha = gathering ? 1 : 0.28 + clamp((entry.z + 0.05) / 1.05, 0, 1) * 0.72;
 
       if (filtered) {
         ctx.shadowColor = 'rgba(200,255,77,0.38)';
@@ -1732,6 +1767,7 @@
 
     initSkillsGlobe();
     startSkillsGlobe();
+    updateTabsArrows();
   }
 
   function animateSkillBars() {
@@ -1744,10 +1780,7 @@
         const tab = event.target.closest('.skills-tab');
         if (!tab || !tab.dataset.skillId) return;
         if (itemIsActiveTab(tab)) return;
-        state.activeSkill = tab.dataset.skillId;
-        renderSkills();
-        if (state.skillsVisible) animateSkillBars();
-        focusActiveSkillTab();
+        setSkillFilter(tab.dataset.skillId);
       });
       els.skillsTabs.addEventListener('keydown', (event) => {
         const tab = event.target.closest('.skills-tab');
@@ -1763,11 +1796,7 @@
         else if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
         else if (event.key === 'Home') nextIndex = 0;
         else if (event.key === 'End') nextIndex = tabs.length - 1;
-        const nextId = tabs[nextIndex].dataset.skillId;
-        state.activeSkill = nextId;
-        renderSkills();
-        if (state.skillsVisible) animateSkillBars();
-        focusActiveSkillTab();
+        setSkillFilter(tabs[nextIndex].dataset.skillId);
       });
     }
     if (els.skillsContent) {
@@ -1775,10 +1804,51 @@
         if (event.target.closest('[data-action="retry-skills"]')) loadSkills();
       });
     }
+    initTabsArrows();
+  }
+
+  function setSkillFilter(id) {
+    state.activeSkill = id;
+    state.globe.filterStart = performance.now();
+    state.globe.scatterKey = '';
+    renderSkills();
+    if (state.skillsVisible) animateSkillBars();
+    focusActiveSkillTab();
+    updateTabsArrows();
   }
 
   function itemIsActiveTab(tab) {
     return tab.dataset.skillId === state.activeSkill;
+  }
+
+  function updateTabsArrows() {
+    const tabs = els.skillsTabs;
+    const shell = els.tabsShell;
+    const prev = els.tabsPrev;
+    const next = els.tabsNext;
+    if (!tabs || !shell || !prev || !next) return;
+    const maxScroll = tabs.scrollWidth - tabs.clientWidth;
+    const show = maxScroll > 4;
+    const atStart = tabs.scrollLeft <= 4;
+    const atEnd = tabs.scrollLeft >= maxScroll - 4;
+    prev.hidden = !show || atStart;
+    next.hidden = !show || atEnd;
+    shell.classList.toggle('has-scroll', show);
+    shell.classList.toggle('at-start', atStart);
+    shell.classList.toggle('at-end', atEnd);
+  }
+
+  function initTabsArrows() {
+    const tabs = els.skillsTabs;
+    const prev = els.tabsPrev;
+    const next = els.tabsNext;
+    if (!tabs || !prev || !next) return;
+    const step = () => Math.max(180, Math.round(tabs.clientWidth * 0.62));
+    prev.addEventListener('click', () => tabs.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => tabs.scrollBy({ left: step(), behavior: 'smooth' }));
+    tabs.addEventListener('scroll', updateTabsArrows, { passive: true });
+    window.addEventListener('resize', updateTabsArrows);
+    updateTabsArrows();
   }
 
   function focusActiveSkillTab() {
